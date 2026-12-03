@@ -5,8 +5,9 @@ templates and rendered client-side by app.js; the form is converted to plain HTM
 """
 import json, re, pathlib
 
-SRC = pathlib.Path('/home/claude/design/project')
-OUT = pathlib.Path('/home/claude/academy-site')
+import os
+SRC = pathlib.Path(os.environ.get('DC_SRC', '/home/claude/design/project'))
+OUT = pathlib.Path(os.environ.get('DC_OUT', '/home/claude/academy-site'))
 ACCENT = '#E3000E'
 
 FONT_MAP = {
@@ -26,8 +27,9 @@ IMG_MAP = {
     '413b82c12150378e1505d1b708756e0c': '/assets/img/emre-yildirim.jpg',
 }
 
-DESC = ('B2B satış ekipleri için yetkinlik ölçümü, eğitim ve gelişim. 36 saha vakası ve '
-        '6 satış matematiği sorusuyla ekibinizin gelişim ihtiyaçlarını ölçün.')
+DESC = ('Satış ekibinizin gelişim ihtiyacını yönetici gözlemi ve yapay zekâ destekli görev '
+        'simülasyonlarıyla ölçün; eğitimi sonuçlara göre planlayın. Kurucu Firma Programı\'na '
+        'seçilen 5 firma ölçümü ücretsiz alır. Son başvuru 31 Aralık 2026.')
 
 
 def common(s):
@@ -120,8 +122,9 @@ def build_main():
     body = body.replace('<button type="submit"', honeypot + '<button type="submit"', 1)
 
     # loose dynamic element outside any block: wrap so it becomes a region
-    btn = re.search(r'<button type="button" onClick="\{\{ reveal \}\}".*?</button>', body, re.S).group(0)
-    body = body.replace(btn, '<sc-if value="{{ true }}">' + btn + '</sc-if>')
+    m = re.search(r'<button type="button" onClick="\{\{ reveal \}\}".*?</button>', body, re.S)
+    if m:
+        body = body.replace(m.group(0), '<sc-if value="{{ true }}">' + m.group(0) + '</sc-if>')
 
     # remaining top-level sc-for / sc-if -> client-rendered regions
     regions = []
