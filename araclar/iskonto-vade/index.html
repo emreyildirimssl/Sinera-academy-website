@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İskonto ve Vade Hesabı · Sinera Sales Lab Academy</title>
+<meta name="description" content="Verdiğiniz iskonto ve vadenin kârınıza etkisini hesaplayın.">
+<meta property="og:title" content="İskonto ve Vade Hesabı">
+<meta property="og:description" content="Verdiğiniz iskonto ve vadenin kârınıza etkisini hesaplayın.">
+<meta property="og:locale" content="tr_TR">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="canonical" href="https://sinerasaleslab.academy/araclar/iskonto-vade/">
+<link rel="stylesheet" href="/assets/araclar.css">
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="/" aria-label="Sinera Sales Lab Academy"><img src="/assets/img/sinera-logo.png" alt=""><span>ACADEMY</span></a></div></header>
+<main>
+<h1>Bu iskonto ve vade size kaça mal oluyor?</h1>
+<p class="lead">Kendi rakamlarınızı yazın, kârınızdan ne kaldığını görün.</p>
+<div class="tool">
+<form id="f" novalidate>
+<div class="f"><label for="s">Satış tutarı</label><small id="s-h">Liste fiyatıyla, KDV hariç</small><div class="in"><input type="text" id="s" inputmode="decimal" autocomplete="off" aria-describedby="s-h" value="1.000.000"><b>TL</b></div></div>
+<div class="f"><label for="m">Brüt kâr oranı</label><small id="m-h">Liste fiyatı üzerinden</small><div class="in s"><input type="text" id="m" inputmode="decimal" autocomplete="off" aria-describedby="m-h" value="25"><b>%</b></div></div>
+<div class="f"><label for="d">İskonto</label><div class="in s"><input type="text" id="d" inputmode="decimal" autocomplete="off" value="5"><b>%</b><input type="range" id="d-r" min="0" max="30" step="0.5" value="5" aria-label="İskonto, yüzde"></div></div>
+<div class="f"><label for="g">Vade</label><div class="in s"><input type="text" id="g" inputmode="numeric" autocomplete="off" value="60"><b>gün</b><input type="range" id="g-r" min="0" max="180" step="5" value="60" aria-label="Vade, gün"></div></div>
+<div class="f"><label for="r">Aylık finansman maliyeti</label><small id="r-h">Bankanızın size uyguladığı aylık oran</small><div class="in s"><input type="text" id="r" inputmode="decimal" autocomplete="off" aria-describedby="r-h" value="3,5"><b>%</b></div></div>
+<p class="err" id="e" role="alert" hidden></p>
+</form>
+<section class="out" aria-labelledby="o-h">
+<h2 id="o-h">Aynı kâr için</h2>
+<p class="big" id="big" aria-live="polite"></p>
+<div class="split" aria-hidden="true"><i class="k" id="bk"></i><i class="i" id="bi"></i><i class="v" id="bv"></i></div>
+<dl>
+<div><dt>İskontosuz, peşin satıştaki kâr</dt><dd id="o0"></dd></div>
+<div><dt><i class="i"></i>İskontonun götürdüğü</dt><dd id="oi"></dd></div>
+<div><dt><i class="v"></i>Vadenin götürdüğü</dt><dd id="ov"></dd></div>
+<div><dt><i class="k"></i>Elinizde kalan kâr</dt><dd id="ok"></dd></div>
+<div><dt>Toplamda kaç iskontoya denk</dt><dd id="ot"></dd></div>
+</dl>
+</section>
+</div>
+<div class="note">
+<p><strong>Yazdığınız rakamlar cihazınızda kalır, bize gönderilmez.</strong></p>
+<p>Vade etkisi, paranın geç gelmesinin bugünkü karşılığıdır ve aylık bileşik hesaplanır. Ek satış, aynı fiyat ve koşullarla yapılacak satıştır; sabit giderler değişmez kabul edilir.</p>
+<button type="button" class="copy" id="copy">Bağlantıyı kopyala</button>
+</div>
+</main>
+<footer><div><span>Emre Yildirim · Sinera Sales Lab Academy</span><a href="/gizlilik/">Gizlilik ve KVKK Aydınlatma Metni</a></div></footer>
+<script src="/assets/iskonto-vade.js"></script>
+</body>
+</html>
