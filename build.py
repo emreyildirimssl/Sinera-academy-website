@@ -29,7 +29,7 @@ IMG_MAP = {
 
 DESC = ('Satış ekibinizin gelişim ihtiyacını yönetici gözlemi ve yapay zekâ destekli görev '
         'simülasyonlarıyla ölçün; eğitimi sonuçlara göre planlayın. Kurucu Firma Programı\'na '
-        'seçilen 5 firma ölçümü ücretsiz alır. Son başvuru 31 Aralık 2026.')
+        'seçilen 5 firma ölçümü ücretsiz alır. Son başvuru 23 Ocak 2027.')
 
 
 def common(s):
