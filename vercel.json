@@ -37,6 +37,14 @@
     {
       "source": "/sb/rest/v1/site_applications/",
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/site_applications"
+    },
+    {
+      "source": "/sb/rest/v1/survey_responses/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/survey_responses"
+    },
+    {
+      "source": "/sb/rest/v1/survey_contacts/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/survey_contacts"
     }
   ]
 }
