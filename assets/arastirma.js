@@ -159,11 +159,12 @@
   function show(i, focus) {
     cur = i;
     var s = STEPS[i], n = QN[s.id];
-    document.getElementById('step').textContent = n ? 'Soru ' + n + ' / 9' : '';
-    document.getElementById('prog').style.width = (n ? (n - 1) / 9 * 100 : s.id === 'intro' ? 0 : 100) + '%';
+    var pct = n ? Math.round(n / 9 * 100) : 100;
+    var bar = n ? '<div class="pbar"><div class="pbar-top"><span>Soru ' + n + ' / 9</span><span>%' + pct + '</span></div>' +
+      '<div class="pbar-track" role="progressbar" aria-label="İlerleme" aria-valuemin="0" aria-valuemax="9" aria-valuenow="' + n + '"><i style="width:' + pct + '%"></i></div></div>' : '';
     var nav = s.next === false ? '' : '<div class="nav">' + (i > 0 && s.back !== false ? '<button type="button" class="back" id="back">← Geri</button>' : '<span></span>') +
       '<button type="submit" class="btn" id="next">' + (s.next || 'Devam') + '</button></div>';
-    f.innerHTML = s.render() + '<p class="err" id="err" role="alert" hidden></p>' + nav;
+    f.innerHTML = bar + s.render() + '<p class="err" id="err" role="alert" hidden></p>' + nav;
     if (s.after) s.after();
     update();
     var b = document.getElementById('back');
