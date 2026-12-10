@@ -129,7 +129,7 @@
       }
       return '<h2>Sizi ve ekibinizi kısaca tanıyalım</h2><p class="hint">Bu bilgiler yalnızca sonuçları gruplamak için kullanılır.</p>' +
         sel('rol', 'Göreviniz', [['gm', 'Genel müdür ya da firma sahibi'], ['gmy', 'Satıştan sorumlu genel müdür yardımcısı'], ['direktor', 'Satış direktörü'], ['mudur', 'Satış müdürü'], ['bolge', 'Bölge ya da takım yöneticisi'], ['diger', 'Diğer']]) +
-        sel('sektor', 'Sektör', [['uretim', 'Üretim'], ['dagitim', 'Endüstriyel dağıtım'], ['hizmet', 'B2B hizmet'], ['teknoloji', 'Teknoloji'], ['diger', 'Diğer']]) +
+        sel('sektor', 'Sektör', [['uretim', 'Üretim'], ['dagitim', 'Endüstriyel dağıtım ve ithalat'], ['hizmet', 'B2B hizmet'], ['teknoloji', 'Yazılım ve BT'], ['diger', 'Diğer']]) +
         sel('ekip', 'Satıcı sayısı', [['1-4', '1–4'], ['5-9', '5–9'], ['10-24', '10–24'], ['25-49', '25–49'], ['50+', '50 ve üzeri']]);
     }, next: 'Cevaplarımı gönder', ok: function () { return A.rol && A.sektor && A.ekip; }, submit: sendResponse },
 

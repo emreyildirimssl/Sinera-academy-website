@@ -163,7 +163,7 @@ def build_privacy():
     s = common((SRC / 'Gizlilik.dc.html').read_text())
     title, style, body = split(s)
     body = body.replace(' ICO kayıt numarası: [ICO KAYIT NO].', '')
-    body = body.replace('Son güncelleme: [TARİH]', 'Son güncelleme: 20 Kasım 2026')
+    body = body.replace('Son güncelleme: [TARİH]', 'Son güncelleme: 10 Aralık 2026')
     assert '{{' not in body and '[' not in body.replace('[stated]','')
     html = page(title, style, body,
                 extra_head='<link rel="canonical" href="https://sinerasaleslab.academy/gizlilik/">\n<meta name="robots" content="noindex">\n')
