@@ -3,6 +3,7 @@ main{max-width:860px}
 .card+.card,.grp+.card,.card+.grp,.grp+.grp{margin-top:18px}
 .intro p{margin:0 0 12px}
 .meta{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:4px 0 16px}
+.obs{margin:0;display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;color:#252A34}
 .meta label,.two label{margin:0;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#252A34}
 .row textarea{min-height:64px}
 .meta input,.row textarea{width:100%;box-sizing:border-box;border:1px solid #D5D8DD;border-radius:8px;padding:9px 11px;font-size:15px;background:#fff;color:#1A1A1A;resize:vertical}
@@ -28,7 +29,7 @@ main{max-width:860px}
 .q{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .q legend{float:left;padding:0;font-size:15px;color:#252A34}
 .q.off{display:none}
-.is-g .two,.is-g .qs{opacity:.35;pointer-events:none}
+.is-g .obs,.is-g .qs{opacity:.35;pointer-events:none}
 .yn{display:inline-flex;border:1px solid #D5D8DD;border-radius:8px;overflow:hidden;flex:none}
 .yn label{position:relative;cursor:pointer;margin:0;display:block}
 .yn input{position:absolute;opacity:0;pointer-events:none}
@@ -49,7 +50,7 @@ main{max-width:860px}
 .acts a{font-size:14px}
 .link{border:0;background:none;padding:0;font-size:14px;color:#8B9099;text-decoration:underline;cursor:pointer}
 @media (max-width:640px){
-  .meta,.two{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr}
   .row{padding:18px 16px}
   .rh{flex-wrap:wrap}.pri{order:3;margin-left:30px}
   .q{flex-direction:column;align-items:flex-start}
@@ -71,12 +72,12 @@ main{max-width:860px}
   .rh{margin-bottom:6px}.rh h3{font-size:13px}.beh{font-size:10px}
   .pri{padding:2px 8px;font-size:10px}
   .row textarea{font-size:10px;padding:4px 6px;min-height:34px;resize:none}
-  .two label{font-size:10px;gap:3px}
+  .obs{font-size:11px;gap:3px}
   .g{margin:6px 0 2px;font-size:10px}
   .qs{gap:3px;margin-top:4px}.q legend{font-size:11px}
   .q.off{display:flex}
   .yn span{padding:2px 8px;font-size:10px}
-  .is-g .two,.is-g .qs{opacity:.4}
+  .is-g .obs,.is-g .qs{opacity:.4}
   .res{margin-top:6px;padding:4px 8px;font-size:10px}
   .res:empty{display:block;min-height:14px;background:none;border:1px dashed #BBB}
   .res:empty::before{content:"Olası müdahale:";color:#888}

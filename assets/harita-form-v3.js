@@ -24,19 +24,19 @@
     D: 'Fırsat ve çalışma yönetimi', E: 'İlişki ve güven'
   };
   var Y = [
-    ['A', 'Portföy ve Hedef Planlama', 'Dönem hedefini hesap bazlı öngörülere çevirir; müşterileri kanıtla önceliklendirir.'],
-    ['A', 'Yeni Müşteri Kazanma ve Randevu Alma', 'Güçlü adayları seçer; müşterinin gündemiyle temas nedeni kurar ve görüşmeye dönüştürür.'],
-    ['A', 'Fırsat Değerlendirme ve Nitelendirme', 'Problem, aciliyet, karar ve finansman kanıtını tartar; kaynağı kanıta göre ayırır.'],
-    ['B', 'İhtiyaç Analizi ve Etkin Soru Sorma', 'Mevcut durumu, hedef sonucu ve değişim ihtiyacını sorularla açığa çıkarır; anlayışını doğrulatır.'],
-    ['B', 'Karar Vericilere Ulaşma ve Paydaş Yönetimi', 'Kararı biçimlendiren kişileri haritalar; farklı beklentileri ortak karar zemininde buluşturur.'],
-    ['B', 'Pazar, Rakip ve Müşteri İşi Bilgisi', 'Müşterinin ekonomisini ve gerçek alternatiflerini kanıtla yorumlar; yorumunu müşteriyle sınar.'],
-    ['C', 'Satış Sunumu ve Değer İletişimi', 'Değeri dinleyicinin karar ölçütüne göre kurgular; iddialarını kanıtla destekler.'],
-    ['C', 'İknanın Psikolojisi ve İtirazları Karşılama', 'Çekincenin kaynağını anlar; baskı veya yapay aciliyet yaratmadan kanıta dayalı yanıt verir.'],
-    ['C', 'Müzakere ve Taahhüt Alma', 'Her ödünü karşılıklı taahhüde bağlar; anlaşmayı tarihli aksiyonlarla tamamlar.'],
-    ['D', 'Fırsat Yönetimi ve Satış Problemi Çözümü', 'İlerlemeyi müşteri kanıtıyla izler; tıkanmanın kaynağını bulur ve tahmini günceller.'],
-    ['D', 'Satış Matematiği', 'Hedef, dönüşüm, marj, indirim, vade ve müşteri değeri hesaplarını doğru kurar.'],
-    ['D', 'Çalışma Düzeni ve Aksiyon Planlama', 'Kritik zaman bloklarını korur; taahhütleri izler ve çalışma yaklaşımını sonuçlara göre düzeltir.'],
-    ['E', 'Yakınlık, Güven ve İlişki Geliştirme', 'Müşteri ve şirket yararını dengeler; satış dışı dönemlerde de değerli temas sürdürür.']
+    ['A', 'Portföy ve Hedef Planlama', 'Dönem hedefini hesap bazlı öngörülere çevirir; müşterileri kanıtla önceliklendirir.', 'Satıcılar dönem başında hangi müşteriye ne kadar zaman ayıracaklarına nasıl karar veriyor?'],
+    ['A', 'Yeni Müşteri Kazanma ve Randevu Alma', 'Güçlü adayları seçer; müşterinin gündemiyle temas nedeni kurar ve görüşmeye dönüştürür.', 'Yeni bir adayla ilk temasta satıcılar ne söylüyor; bu temasların ne kadarı randevuya dönüyor?'],
+    ['A', 'Fırsat Değerlendirme ve Nitelendirme', 'Problem, aciliyet, karar ve finansman kanıtını tartar; kaynağı kanıta göre ayırır.', 'Satıcılar bir fırsatın peşinden gidip gitmeyeceğine neye bakarak karar veriyor?'],
+    ['B', 'İhtiyaç Analizi ve Etkin Soru Sorma', 'Mevcut durumu, hedef sonucu ve değişim ihtiyacını sorularla açığa çıkarır; anlayışını doğrulatır.', 'Son görüşmelerde satıcılar müşteriye ne sordu, ne kadar dinledi?'],
+    ['B', 'Karar Vericilere Ulaşma ve Paydaş Yönetimi', 'Kararı biçimlendiren kişileri haritalar; farklı beklentileri ortak karar zemininde buluşturur.', 'Satıcılar kararı kimin verdiğini ne zaman ve nasıl öğreniyor?'],
+    ['B', 'Pazar, Rakip ve Müşteri İşi Bilgisi', 'Müşterinin ekonomisini ve gerçek alternatiflerini kanıtla yorumlar; yorumunu müşteriyle sınar.', 'Satıcılar müşterinin işi ve rakipler hakkında bildiklerini görüşmede nasıl kullanıyor?'],
+    ['C', 'Satış Sunumu ve Değer İletişimi', 'Değeri dinleyicinin karar ölçütüne göre kurgular; iddialarını kanıtla destekler.', 'Satıcılar ürünü anlatırken onu müşterinin hangi önceliğine bağlıyor?'],
+    ['C', 'İknanın Psikolojisi ve İtirazları Karşılama', 'Çekincenin kaynağını anlar; baskı veya yapay aciliyet yaratmadan kanıta dayalı yanıt verir.', 'Müşteri bir çekince söylediğinde satıcılar ilk ne yapıyor?'],
+    ['C', 'Müzakere ve Taahhüt Alma', 'Her ödünü karşılıklı taahhüde bağlar; anlaşmayı tarihli aksiyonlarla tamamlar.', 'Satıcılar indirim ya da vade verdiklerinde karşılığında ne alıyor?'],
+    ['D', 'Fırsat Yönetimi ve Satış Problemi Çözümü', 'İlerlemeyi müşteri kanıtıyla izler; tıkanmanın kaynağını bulur ve tahmini günceller.', 'Bir fırsat tıkandığında satıcılar ne yapıyor, tahmini nasıl güncelliyor?'],
+    ['D', 'Satış Matematiği', 'Hedef, dönüşüm, marj, indirim, vade ve müşteri değeri hesaplarını doğru kurar.', 'Satıcılar indirim, vade ve marjın etkisini teklif vermeden önce hesaplıyor mu?'],
+    ['D', 'Çalışma Düzeni ve Aksiyon Planlama', 'Kritik zaman bloklarını korur; taahhütleri izler ve çalışma yaklaşımını sonuçlara göre düzeltir.', 'Satıcıların haftası nasıl geçiyor; önemli işlere zaman kalıyor mu?'],
+    ['E', 'Yakınlık, Güven ve İlişki Geliştirme', 'Müşteri ve şirket yararını dengeler; satış dışı dönemlerde de değerli temas sürdürür.', 'Satış olmayan dönemlerde satıcılar müşteriyle nasıl temas kuruyor?']
   ];
   var Q = [
     ['q1', 'Satıcılar bunu nasıl yapacaklarını biliyor mu?'],
@@ -65,7 +65,7 @@
       return { c: p[0].c, t: p.map(function (x) { return x.t; }).join(' + '), d: p.map(function (x) { return x.d; }).join('; ') + '.' };
     }
     var eksik = !q1 || !q3 || (q1 === 'e' && !q2);
-    if (q1 === 'b' || q2 === 'b' || q3 === 'b') return { c: 'belirsiz', t: 'Belirsiz', d: 'Bu varsayımı gerçekçi bir satış görevindeki davranış kanıtıyla sınayın.' };
+    if (q1 === 'b' || q2 === 'b' || q3 === 'b') return { c: 'belirsiz', t: 'Belirsiz', d: 'Bu varsayımı satıcıların gerçekçi bir satış görevindeki davranışıyla sınayın.' };
     if (eksik) return { c: 'eksik', t: 'Cevapları tamamlayın', d: '' };
     return { c: 'yok', t: 'Belirgin ihtiyaç görünmüyor', d: 'Bilgi var, uygulanıyor ve sistem engellemiyor. Bu alanı güç olarak not edin.' };
   }
@@ -82,8 +82,7 @@
     html += '<article class="card row" id="r' + i + '" data-i="' + i + '">' +
       '<div class="rh"><span class="no">' + n + '</span><div><h3>' + y[1] + '</h3><p class="beh">' + y[2] + '</p></div>' +
       '<label class="pri"><input type="checkbox" data-f="p"><span>Öncelik</span></label></div>' +
-      '<div class="two"><label>Ekipte ne görüyorsunuz?<textarea rows="2" data-f="gozlem" maxlength="600" placeholder="Tekrar eden davranış. Satıcı adı gerekmez."></textarea></label>' +
-      '<label>Somut örnek ya da kanıt<textarea rows="2" data-f="kanit" maxlength="600" placeholder="Hangi görüşme, teklif ya da kayıt?"></textarea></label></div>' +
+      '<label class="obs">' + y[3] + '<textarea rows="3" data-f="gozlem" maxlength="800" placeholder="Son görüşmelerden, tekliflerden ya da toplantılardan aklınızda kalan tekrar eden bir davranış. Satıcı adı gerekmez."></textarea></label>' +
       '<label class="g"><input type="checkbox" data-f="g"><span>Gözlemlemedim</span></label>' +
       '<div class="qs">';
     Q.forEach(function (q) {
@@ -139,7 +138,7 @@
       if (pri.length) {
         h += '<h3>Öncelikleriniz</h3><ol class="pl">';
         pri.forEach(function (p) {
-          h += '<li><b>' + p.y[1] + '</b>: ' + (p.s && p.s.c !== 'eksik' ? p.s.t : 'cevaplar eksik') + (row(p.i).kanit ? '<br><span>Kanıt: ' + esc(row(p.i).kanit) + '</span>' : '') + '</li>';
+          h += '<li><b>' + p.y[1] + '</b>: ' + (p.s && p.s.c !== 'eksik' ? p.s.t : 'cevaplar eksik') + (row(p.i).gozlem ? '<br><span>Gözleminiz: ' + esc(row(p.i).gozlem) + '</span>' : '') + '</li>';
         });
         h += '</ol>';
       } else {
