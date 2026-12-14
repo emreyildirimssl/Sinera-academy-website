@@ -86,7 +86,7 @@
     F.forEach(function (f) {
       html += '<label' + (f[0] === 'g' ? ' class="gl"' : '') + '><input type="radio" name="f_' + i + '" value="' + f[0] + '" data-f="f"><span>' + f[1] + '</span></label>';
     });
-    html += '</div></fieldset><div class="qs"><p class="qh">Neden az görülüyor?</p>';
+    html += '</div></fieldset><p class="ipq">Seyrek görüyorsanız üç kısa soru açılacak.</p><div class="qs"><p class="qh">Neden az görülüyor?</p>';
     Q.forEach(function (q) {
       html += '<fieldset class="q" data-q="' + q[0] + '"><legend>' + q[1] + '</legend><div class="yn">';
       CEV.forEach(function (c) {
@@ -108,6 +108,7 @@
     });
     if (r.not) el.querySelector('.nt').open = true;
     el.classList.toggle('show-q', zayif(r));
+    el.classList.toggle('secildi', !!r.f);
     el.querySelector('[data-q="q2"]').classList.toggle('off', r.q1 !== 'e');
     var s = sonuc(r), res = el.querySelector('.res');
     res.className = 'res' + (s ? ' r-' + s.c : '');
