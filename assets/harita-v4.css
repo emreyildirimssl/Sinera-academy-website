@@ -89,3 +89,30 @@ main{max-width:860px}
   .q[data-q=q2] legend::after{content:" (1. soruya Evet ise)";color:#888}
 }
 #ozet{margin-top:24px}
+
+.yt{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8B9099}
+.rh h3{font-size:17px;font-weight:600}
+.fq{border:0;margin:0;padding:0}
+.fq legend{padding:0;margin:0 0 8px;font-size:14px;color:#545454}
+.yn-f{display:flex;flex-wrap:wrap}
+.yn-f .gl span{background:#F6F7F9;color:#545454}
+.yn-f .gl input:checked+span{background:#545454;color:#fff}
+.qs{display:none;margin-top:14px;padding-top:12px;border-top:1px dashed #E3E5E8}
+.show-q .qs{display:grid}
+.qh{margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#252A34}
+.nt{margin-top:10px;font-size:14px}
+.nt summary{cursor:pointer;color:#8B9099}
+.nt textarea{margin-top:8px;min-height:56px}
+.fa{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#FFF1F1;color:#C0000C;font-size:12px;font-weight:700}
+.sub{font-size:14px;margin:0 0 8px}
+.dolu{font-size:14px;margin:0 0 8px}
+@media (max-width:640px){.yn-f span{padding:7px 9px;font-size:12px}}
+@media print{
+  .qs{display:grid!important}
+  .qh::after{content:" (Hiç, Nadiren ya da Bazen ise)";font-weight:400;text-transform:none;letter-spacing:0;color:#888}
+  .nt{display:none}
+  .yt{font-size:9px}.rh h3{font-size:12px}
+  .fq legend{font-size:10px;margin-bottom:3px}
+  .qh{font-size:9px}
+  .qs{margin-top:5px;padding-top:4px}
+}
