@@ -12,6 +12,15 @@
       ]
     },
     {
+      "source": "/harita/(.*).pdf",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
@@ -45,6 +54,10 @@
     {
       "source": "/sb/rest/v1/survey_contacts/",
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/survey_contacts"
+    },
+    {
+      "source": "/sb/rest/v1/harita_olaylari/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/harita_olaylari"
     }
   ]
 }
