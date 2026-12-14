@@ -4,43 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Satış Ekibi Gelişim Haritası · Sinera Sales Lab Academy</title>
-<meta name="description" content="13 satış yetkinliğinde gözlem, kanıt ve gelişim önceliklerini tek sayfada toplayan ücretsiz harita. Kayıt gerekmez.">
+<meta name="description" content="13 satış yetkinliğinde gözlem ve kanıtınızı yazın, üç kısa soruyu cevaplayın; harita eğitim mi, koçluk mu, süreç mi gerektiğini gösterir. Kayıt gerekmez.">
 <meta property="og:title" content="Satış Ekibi Gelişim Haritası">
-<meta property="og:description" content="Hangi satıcıya hangi eğitim, ya da koçluk? 13 yetkinlik, tek sayfa, kayıt yok.">
+<meta property="og:description" content="Hangi satıcıya hangi eğitim, ya da koçluk? 13 yetkinlik, kayıt yok.">
 <meta property="og:locale" content="tr_TR">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="stylesheet" href="/assets/arastirma.css">
-<style>
-.pv{display:block;margin:22px 0 24px;border:1px solid #E3E5E8;border-radius:8px;overflow:hidden}
-.pv img{display:block;width:100%;height:auto}
-.acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:0 0 24px}
-a.btn{display:inline-flex;align-items:center;text-decoration:none}
-.steps{margin:0 0 20px;padding-left:22px}
-.steps li{margin:0 0 8px}
-.note{font-size:14px;margin:0}
-</style>
+<link rel="stylesheet" href="/assets/harita.css">
 </head>
 <body>
-<header><div class="bar"><a class="brand" href="/" aria-label="Sinera Sales Lab Academy"><img src="/assets/img/sinera-logo.png" alt=""><span>ACADEMY</span></a></div></header>
-<main><div class="card">
+<header><div class="bar"><a class="brand" href="/" aria-label="Sinera Sales Lab Academy"><img src="/assets/img/sinera-logo.png" alt=""><span>ACADEMY</span></a><span class="step noprint" id="sayac"></span></div></header>
+<main>
+<section class="card intro">
 <p class="kicker">Ücretsiz · Kayıt yok</p>
 <h1>Satış Ekibi Gelişim Haritası</h1>
-<p>Aynı teklif kaybı üç farklı nedenden doğabilir: eksik ihtiyaç analizi, değerin yanlış anlatılması ya da bilinen bir davranışın sahada yapılmaması. Üçü aynı eğitimle çözülmez.</p>
-<p>Bu harita 13 satış yetkinliğini tek sayfada topluyor. Her satır için ekipte ne gözlemlediğinizi, elinizdeki kanıtı ve eğitim mi, koçluk mu, süreç mi gerektiğini not ediyorsunuz.</p>
-<a class="pv" href="/harita/satis-ekibi-gelisim-haritasi.pdf" data-olay="onizleme"><img src="/assets/img/harita-onizleme.jpg" width="1287" height="909" alt="Satış Ekibi Gelişim Haritası, A4 yatay, 13 yetkinlik satırı"></a>
-<div class="acts">
-<a class="btn" href="/harita/satis-ekibi-gelisim-haritasi.pdf" download data-olay="indirme">PDF'i indirin</a>
-<span class="note">A4 yatay, tek sayfa, 115 KB</span>
-</div>
-<h2>Nasıl kullanılır?</h2>
-<ol class="steps">
-<li>Ekipte tekrar eden davranışı yazın. Satıcı adı kullanmanız gerekmez.</li>
-<li>Somut örneği not edin. Davranışı görmediyseniz “Gözlemlemedim” kutusunu işaretleyin; bu, eğitim ihtiyacından önce bir görünürlük açığına işaret eder.</li>
-<li>Bir müdahale seçin ve en fazla üç satırı öncelik olarak işaretleyin.</li>
-</ol>
-<p class="note">Yaklaşık 10 dakika. Yazdırıp elle ya da PDF üzerinde doldurabilirsiniz. Harita kesin bir teşhis ya da puan vermez; yönetici gözlemini düzenler ve hangi varsayımların sınanması gerektiğini gösterir.</p>
-</div></main>
+<p>Aynı teklif kaybı üç farklı nedenden doğabilir: satıcı işi nasıl yapacağını bilmiyordur, biliyordur ama sahada yapmıyordur ya da süreç, hedef veya araçlar onu engelliyordur. Üçü aynı müdahaleyle çözülmez.</p>
+<p>Her yetkinlik için ekipte ne gördüğünüzü ve kanıtınızı yazın, sonra üç kısa soruyu cevaplayın. Eğitim mi, koçluk mu, süreç mi gerektiğine siz karar vermiyorsunuz; harita cevaplarınızdan olası müdahaleyi kendisi çıkarıyor.</p>
+<p class="onlyprint"><b>Okuma anahtarı:</b> 1. soruya Hayır = Eğitim. 1. ve 2. soruya Evet = Koçluk ve takip. 3. soruya Evet = Süreç / sistem. Gözlemlemedim = Gözlem açığı. Emin değilim = Varsayımı davranış kanıtıyla sınayın. Web sürümü bu sonucu sizin için kendisi çıkarır: sinerasaleslab.academy/harita</p>
+<ul class="facts"><li>13 yetkinlik</li><li>Yaklaşık 10 dakika</li><li>Yazdıklarınız yalnızca bu tarayıcıda kalır</li></ul>
+<div class="meta"><label>Ekip / birim<input id="m_ekip" maxlength="80"></label><label>Satıcı sayısı<input id="m_sayi" maxlength="10" inputmode="numeric"></label><label>Tarih<input id="m_tarih" maxlength="20"></label></div>
+<p class="note">İpucu: Hepsini doldurmanız gerekmez. Son kaybedilen iki-üç teklifi düşünüp önce onlarla ilgili satırlardan başlayın. Bir davranışı görmediyseniz “Gözlemlemedim” deyin; bu da bir bulgudur.</p>
+</section>
+<div id="rows"></div>
+<section class="card" id="ozet">
+<h2>Özet</h2>
+<div id="ozet_icerik"></div>
+<div class="acts noprint"><button class="btn" type="button" id="yazdir">Yazdırın ya da PDF olarak kaydedin</button><a href="/harita/satis-ekibi-gelisim-haritasi.pdf" download data-olay="indirme">Boş formu PDF olarak indirin</a><button type="button" class="link" id="temizle">Formu temizleyin</button></div>
+<p class="note">Harita kesin bir teşhis ya da puan vermez. Yönetici gözlemini düzenler ve hangi varsayımların gerçekçi satış görevlerindeki davranış kanıtıyla sınanması gerektiğini gösterir.</p>
+</section>
+</main>
 <footer>Emre Yildirim · Sinera Sales Lab Academy · <a href="/gizlilik/">Gizlilik ve KVKK Aydınlatma Metni</a></footer>
 <script src="/assets/harita.js"></script>
 </body>
