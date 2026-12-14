@@ -11,7 +11,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="stylesheet" href="/assets/arastirma.css">
-<link rel="stylesheet" href="/assets/harita-v4.css">
+<link rel="stylesheet" href="/assets/harita-v5.css">
 </head>
 <body>
 <header><div class="bar"><a class="brand" href="/" aria-label="Sinera Sales Lab Academy"><img src="/assets/img/sinera-logo.png" alt=""><span>ACADEMY</span></a><span class="step noprint" id="sayac"></span></div></header>
@@ -23,18 +23,19 @@
 <p>Her satırda bir satış davranışı var. Ekibinizde onu ne sıklıkla gördüğünüzü işaretleyin; seyrek görülenlerde üç kısa soruyu cevaplayın. Eğitim mi, koçluk mu, süreç mi gerektiğine siz karar vermiyorsunuz; harita cevaplarınızdan olası müdahaleyi kendisi çıkarıyor.</p>
 <p class="onlyprint"><b>Okuma anahtarı:</b> Çoğunlukla ya da Her zaman = Güçlü alan. Hiç, Nadiren ya da Bazen ise üç soruyu cevaplayın: 1. soruya Hayır = Eğitim. 1. ve 2. soruya Evet = Koçluk ve takip. 3. soruya Evet = Süreç / sistem. Gözlemlemedim = Gözlem açığı. Emin değilim = Varsayımı gerçekçi bir satış görevinde sınayın. Web sürümü bu sonucu sizin için kendisi çıkarır: sinerasaleslab.academy/harita</p>
 <ul class="facts"><li>13 yetkinlik</li><li>Yaklaşık 5 dakika</li><li>Yazdıklarınız yalnızca bu tarayıcıda kalır</li></ul>
-<div class="meta"><label>Ekip / birim<input id="m_ekip" maxlength="80"></label><label>Satıcı sayısı<input id="m_sayi" maxlength="10" inputmode="numeric"></label><label>Tarih<input id="m_tarih" maxlength="20"></label></div>
 <p class="note">İpucu: Hepsini doldurmanız gerekmez. Son kaybedilen iki-üç teklifi düşünerek işaretleyin. Bir davranışı görmediyseniz “Gözlemlemedim” deyin; bu da bir bulgudur.</p>
 </section>
 <div id="rows"></div>
 <section class="card" id="ozet">
 <h2>Özet</h2>
 <div id="ozet_icerik"></div>
+<p class="mh">Çıktıya başlık olarak eklenir (isteğe bağlı)</p>
+<div class="meta"><label>Ekip / birim<input id="m_ekip" maxlength="80" placeholder="Örn. Ankara bölge satış ekibi"></label><label>Satıcı sayısı<input id="m_sayi" maxlength="10" inputmode="numeric"></label><label>Tarih<input id="m_tarih" maxlength="20"></label></div>
 <div class="acts noprint"><button class="btn" type="button" id="yazdir">Yazdırın ya da PDF olarak kaydedin</button><a href="/harita/satis-ekibi-gelisim-haritasi.pdf" download data-olay="indirme">Boş formu PDF olarak indirin</a><button type="button" class="link" id="temizle">Formu temizleyin</button></div>
 <p class="note">Harita kesin bir teşhis koymaz. Yönetici gözlemini düzenler ve hangi varsayımların satıcıların gerçekçi satış görevlerindeki davranışıyla sınanması gerektiğini gösterir.</p>
 </section>
 </main>
 <footer>Emre Yildirim · Sinera Sales Lab Academy · <a href="/gizlilik/">Gizlilik ve KVKK Aydınlatma Metni</a></footer>
-<script src="/assets/harita-form-v4.js"></script>
+<script src="/assets/harita-form-v5.js"></script>
 </body>
 </html>
