@@ -27,8 +27,8 @@ IMG_MAP = {
     '413b82c12150378e1505d1b708756e0c': '/assets/img/emre-yildirim.jpg',
 }
 
-DESC = ('Teklifler siparişe dönmüyor mu, fiyat baskısı kârı mı eritiyor? B2B satış ekipleri için soruna göre '
-        'seçilen eğitim. Satıcılar eğitimden önce ve sonra yapay zekâ destekli bir satış görevi çözer. Kurucu Firma '
+DESC = ('Teklifler siparişe dönmüyor mu, fiyat baskısı kârı mı eritiyor? B2B satış ekipleri için sizin sorununuzdan '
+        'başlayan eğitim. Satıcılar eğitimden önce ve sonra yapay zekâ destekli bir satış görevi çözer. Kurucu Firma '
         'Programı\'na seçilen 5 firma ölçümü ücretsiz alır. Son başvuru 23 Ocak 2027.')
 
 
