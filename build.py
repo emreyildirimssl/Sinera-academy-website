@@ -27,9 +27,9 @@ IMG_MAP = {
     '413b82c12150378e1505d1b708756e0c': '/assets/img/emre-yildirim.jpg',
 }
 
-DESC = ('Satış ekibinizin gelişim ihtiyacını yönetici gözlemi ve yapay zekâ destekli görev '
-        'simülasyonlarıyla ölçün; eğitimi sonuçlara göre planlayın. Kurucu Firma Programı\'na '
-        'seçilen 5 firma ölçümü ücretsiz alır. Son başvuru 23 Ocak 2027.')
+DESC = ('Teklifler siparişe dönmüyor mu, fiyat baskısı kârı mı eritiyor? B2B satış ekipleri için soruna göre '
+        'seçilen eğitim. Satıcılar eğitimden önce ve sonra yapay zekâ destekli bir satış görevi çözer. Kurucu Firma '
+        'Programı\'na seçilen 5 firma ilk eğitimi ücretsiz alır. Son başvuru 23 Ocak 2027.')
 
 
 def common(s):
@@ -146,7 +146,7 @@ def build_main():
 
     src = (SRC / 'Main.dc.html').read_text()
     logic = src.split('data-dc-script', 1)[1].split('>', 1)[1].rsplit('</script>', 1)[0]
-    (OUT / 'assets' / 'logic.js').write_text(
+    (OUT / 'assets' / 'logic-v2.js').write_text(
         '// Generated from Main.dc.html (Claude Design). Do not edit by hand.\n'
         'window.DC_REGIONS = ' + json.dumps(regions, ensure_ascii=False) + ';\n'
         'window.DC_COMPONENT = function (DCLogic) {\n' + logic + '\nreturn Component;\n};\n')
@@ -154,7 +154,7 @@ def build_main():
     html = page(title, style, body,
                 extra_head='<link rel="canonical" href="https://sinerasaleslab.academy/">\n'
                            '<link rel="preload" href="/assets/fonts/m-latin-700.woff2" as="font" type="font/woff2" crossorigin>\n',
-                scripts='<script src="/assets/logic.js"></script>\n<script src="/assets/app.js"></script>\n')
+                scripts='<script src="/assets/logic-v2.js"></script>\n<script src="/assets/app.js"></script>\n')
     (OUT / 'index.html').write_text(html)
     return len(regions)
 
