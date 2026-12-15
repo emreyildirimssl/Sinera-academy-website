@@ -16,7 +16,7 @@ class Component extends DCLogic {
     var accent = this.props.accent ?? '#E3000E';
     var self = this;
     var slide = this.state.slide;
-    var tabLabels = ['Ekip', 'Gözlem ve görev', 'Satıcı A', 'Eğitim mi?', 'Reçete'];
+    var tabLabels = ['Sorun', 'Önce', 'Atölye', 'Sonra', '90. gün'];
     var tabs = tabLabels.map(function (l, k) {
       var sel = k === slide;
       return {
