@@ -29,7 +29,7 @@ IMG_MAP = {
 
 DESC = ('Teklifler siparişe dönmüyor mu, fiyat baskısı kârı mı eritiyor? B2B satış ekipleri için soruna göre '
         'seçilen eğitim. Satıcılar eğitimden önce ve sonra yapay zekâ destekli bir satış görevi çözer. Kurucu Firma '
-        'Programı\'na seçilen 5 firma ilk eğitimi ücretsiz alır. Son başvuru 23 Ocak 2027.')
+        'Programı\'na seçilen 5 firma ölçümü ücretsiz alır. Son başvuru 23 Ocak 2027.')
 
 
 def common(s):
