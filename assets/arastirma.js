@@ -57,7 +57,7 @@
 
     { id: 'q1', render: function () {
       return '<h2>Satış ekibinizin performansında sizi en çok zorlayan konu hangisi?</h2><p class="hint">Tek seçim.</p><div class="opts">' +
-        [['yeni_musteri', 'Yeni müşteri kazanamamak'], ['teklif_siparis', 'Tekliflerin siparişe dönmemesi'], ['fiyat_kar', 'Fiyat baskısı ve kâr kaybı'],
+        [['yeni_musteri', 'Yeni müşteri kazanamamak'], ['teklif_siparis', 'Tekliflerin siparişe dönmemesi'], ['fiyat_kar', 'Fiyat baskısı ve kâr kaybı'], ['tahsilat', 'Tahsilatın gecikmesi ve vade riski'],
          ['mevcut_buyume', 'Mevcut müşterilerde büyüyememek'], ['tahmin', 'Satış tahminlerinin tutmaması'], ['performans_farki', 'Satıcılar arasındaki büyük performans farkı'],
          ['yeni_satici', 'Yeni satıcıdan geç verim alınması']].map(function (o) { return radio('q1', o[0], o[1]); }).join('') + '</div>';
     }, ok: function () { return !!A.q1; } },
