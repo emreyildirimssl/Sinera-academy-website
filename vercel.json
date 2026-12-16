@@ -58,6 +58,10 @@
     {
       "source": "/sb/rest/v1/harita_olaylari/",
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/harita_olaylari"
+    },
+    {
+      "source": "/sb/rest/v1/seminer_kayitlari/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/seminer_kayitlari"
     }
   ]
 }
