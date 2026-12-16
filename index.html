@@ -156,6 +156,24 @@ img{max-width:100%}
 #nera .nc-eyes{transform-box:fill-box;transform-origin:center;animation:nf-blink 4s infinite}
 #nera .nc-caret::after{content:"";display:inline-block;width:2px;height:1em;margin-left:1px;vertical-align:-2px;background:currentColor;animation:nc-caret 1s steps(1) infinite}
 @keyframes nc-caret{50%{opacity:0}}
+#nera .nc{display:grid!important;grid-template-columns:240px minmax(0,1fr);max-width:900px!important}
+#nera .nc-main{display:flex;flex-direction:column;min-width:0;border-left:1px solid #ECECEC}
+#nera .nc-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;background:#FAFAFA}
+#nera .nc-big{width:210px;height:210px}
+#nera .nc-state{margin:0;font-size:13px;font-weight:600;color:#6B6B6B;text-align:center;min-height:1.3em}
+#nera .nc2-eyes,#nera .nc2-mouth{transform-box:fill-box;transform-origin:center}
+#nera .nc2-eyes{animation:nf-blink 4.5s infinite,nf-gaze 8s ease-in-out infinite}
+#nera .nc2-cash{opacity:0;transition:opacity .25s}
+#nera .nc.st-wait .nc2-s{animation:nc-tail 1.8s ease-in-out infinite}
+#nera .nc.st-wait .nc2-eyes{animation:nf-blink 4.5s infinite,nc-watch 3s ease-in-out infinite}
+#nera .nc.st-talk .nc2-mouth{animation:nf-talk-fast 1.1s ease-in-out infinite}
+#nera .nc.st-eureka .nc2-eyes{opacity:0}
+#nera .nc.st-eureka .nc2-cash{opacity:1;animation:nc-pulse .6s ease-in-out infinite alternate}
+@keyframes nc-tail{0%,100%{stroke-dashoffset:0}50%{stroke-dashoffset:280}}
+@keyframes nc-watch{0%,100%{translate:-40px 6px}50%{translate:40px 6px}}
+@keyframes nc-pulse{from{opacity:.75}to{opacity:1}}
+@media (max-width:640px){#nera .nc{grid-template-columns:1fr}#nera .nc-main{border-left:0;border-top:1px solid #ECECEC}#nera .nc-side{flex-direction:row;padding:12px}#nera .nc-big{width:84px;height:84px}}
+@media (prefers-reduced-motion: reduce){#nera .nc2-eyes,#nera .nc2-s,#nera .nc2-mouth{animation:none!important}}
 #nera .nb{max-width:86%;padding:12px 16px;border-radius:16px;font-size:15px;line-height:1.55}
 #nera .nb-s{align-self:flex-end;background:#15284B;color:#FFFFFF;border-bottom-right-radius:4px}
 #nera .nb-n{align-self:flex-start;background:#F1F2F4;color:#1A1A1A;border-bottom-left-radius:4px}
@@ -180,9 +198,11 @@ img{max-width:100%}
 
 <p style="margin: 56px 0 16px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B5B5B5">Örnek konuşmalar · İhtiyaç Analizi eğitiminden sonra</p>
 <div class="nc" id="nera-chat">
-<div class="nc-head"><span class="nc-ico"><svg aria-hidden="true" viewBox="0 0 1024 1024" width="30" height="30"><path d="M 717 336 L 380 336 A 122 122 0 0 0 380 580 L 655 580 A 113 113 0 0 1 655 806 L 272 806" fill="none" stroke="#3E3836" stroke-width="96"/><g class="nc-eyes"><rect x="520" y="420" width="34" height="70" rx="8" fill="#3E3836"/><rect x="600" y="420" width="34" height="70" rx="8" fill="#3E3836"/><rect x="534" y="430" width="16" height="22" rx="4" fill="#FFFFFF"/><rect x="614" y="430" width="16" height="22" rx="4" fill="#FFFFFF"/></g><rect class="nc-mouth" x="582" y="648" width="88" height="88" fill="#E3000E"/></svg></span><span><strong>Nera</strong><br><span class="nc-st">satış pratiği koçu</span></span><span class="nc-tabs" role="tablist"><button type="button" data-i="0" aria-selected="true">Görüşmeden önce</button><button type="button" data-i="1" aria-selected="false">Görüşmeden sonra</button></span></div>
-<div class="nc-body"><div class="nc-conv" data-title="Görüşmeden önce"><p class="nc-day">Görüşmeden önce</p><div class="nb nb-s">Yarın bir hazır beton firmasının satın alma müdürüyle görüşmem var, fiyat konuşacağız.</div><div class="nb nb-n">Fiyat konuşacağını yazdın ama müşterinin bu alımla neyi değiştirmek istediğini yazmadın. Rakam masaya gelmeden bunu bilmek, fiyatı bir sonuca bağlamana yarar. Satın alma müdürü neden şimdi teklif istiyor?</div><div class="nb nb-s">Bilmiyorum. Mevcut tedarikçileri var. Bütçelerini ve karar vericiyi soracağım.</div><div class="nb nb-n">Tedarikçileri varken teklif istemeleri önemli bir ipucu. Bütçe yerine şöyle açabilirsin: "Şu an aldığınız tedarikte neyin daha iyi olmasını isterdiniz?" Bunu kendi müşterine göre nasıl sorarsın?</div></div><div class="nc-conv" data-title="Görüşmeden sonra"><p class="nc-day">Görüşmeden sonra</p><div class="nb nb-s">Teslimat gecikmelerini yüzde 10'un altına indirmek istiyorlar, şu an yüzde 18 civarındaymış. Bunu kendi ağzıyla söyledi.</div><div class="nb nb-n">Sonucu da ölçütü de müşterinin kendi ağzından, iki sayıyla getirmişsin. Teklifini bu cümleye dayandırabilirsin. Görüşmede takip sorusuyla açtığın bir ipucu oldu mu?</div><div class="nb nb-s">"Genel müdür de bu konuyu soruyor" dedi ama üstüne gitmedim.</div><div class="nb nb-n">Bunu kendin fark etmişsin, işin yarısı bu. Bir sonraki görüşmede şöyle açabilirsin: "Genel müdür bu konuda en çok hangi rakama bakıyor?"</div></div></div>
+<div class="nc-side"><svg role="img" aria-label="Nera" viewBox="0 0 1024 1024" class="nc-big"><defs><filter id="ncglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path class="nc2-s" pathLength="1000" stroke-dasharray="1000 1000" d="M 717 336 L 380 336 A 122 122 0 0 0 380 580 L 655 580 A 113 113 0 0 1 655 806 L 272 806" fill="none" stroke="#3E3836" stroke-width="96"/><g class="nc2-eyes"><rect x="520" y="420" width="34" height="70" rx="8" fill="#3E3836"/><rect x="600" y="420" width="34" height="70" rx="8" fill="#3E3836"/><rect x="534" y="430" width="16" height="22" rx="4" fill="#FFFFFF"/><rect x="614" y="430" width="16" height="22" rx="4" fill="#FFFFFF"/></g><g class="nc2-cash" filter="url(#ncglow)" fill="#E3000E" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="120" text-anchor="middle"><text x="537" y="497">$</text><text x="617" y="497">$</text></g><rect class="nc2-mouth" x="582" y="648" width="88" height="88" fill="#E3000E"/></svg><p class="nc-state">Nera dinliyor</p></div><div class="nc-main">
+<div class="nc-head"><span><strong>Nera</strong><br><span class="nc-st">satış pratiği koçu</span></span><span class="nc-tabs" role="tablist"><button type="button" data-i="0" aria-selected="true">Görüşmeden önce</button><button type="button" data-i="1" aria-selected="false">Görüşmeden sonra</button></span></div>
+<div class="nc-body"><div class="nc-conv" data-title="Görüşmeden önce"><p class="nc-day">Görüşmeden önce</p><div class="nb nb-s">Yarın bir hazır beton firmasının satın alma müdürüyle görüşmem var, fiyat konuşacağız.</div><div class="nb nb-n">Fiyat konuşacağını yazdın ama müşterinin bu alımla neyi değiştirmek istediğini yazmadın. Rakam masaya gelmeden bunu bilmek, fiyatı bir sonuca bağlamana yarar. Satın alma müdürü neden şimdi teklif istiyor?</div><div class="nb nb-s">Bilmiyorum. Mevcut tedarikçileri var. Bütçelerini ve karar vericiyi soracağım.</div><div class="nb nb-n">Tedarikçileri varken teklif istemeleri önemli bir ipucu. Bütçe yerine şöyle açabilirsin: "Şu an aldığınız tedarikte neyin daha iyi olmasını isterdiniz?" Bunu kendi müşterine göre nasıl sorarsın?</div></div><div class="nc-conv" data-title="Görüşmeden sonra"><p class="nc-day">Görüşmeden sonra</p><div class="nb nb-s">Teslimat gecikmelerini yüzde 10'un altına indirmek istiyorlar, şu an yüzde 18 civarındaymış. Bunu kendi ağzıyla söyledi.</div><div class="nb nb-n" data-eureka="1">Sonucu da ölçütü de müşterinin kendi ağzından, iki sayıyla getirmişsin. Teklifini bu cümleye dayandırabilirsin. Görüşmede takip sorusuyla açtığın bir ipucu oldu mu?</div><div class="nb nb-s">"Genel müdür de bu konuyu soruyor" dedi ama üstüne gitmedim.</div><div class="nb nb-n">Bunu kendin fark etmişsin, işin yarısı bu. Bir sonraki görüşmede şöyle açabilirsin: "Genel müdür bu konuda en çok hangi rakama bakıyor?"</div></div></div>
 <div class="nc-foot"><span class="nc-input">Mesajını yaz…</span><span class="nc-send" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+</div>
 </div>
 <p style="margin: 28px 0 0; font-size: 15px; color: #B5B5B5">Konuşmalar kurgusal örneklerdir. Nera müşteri ve firma adı istemez, satıcının yöneticisi konuşmaları görmez. Nera şu an sınırlı bir pilotla deneniyor.</p>
 </div>
@@ -194,9 +214,10 @@ var t;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInters
 (function(){
 var c=document.getElementById("nera-chat");if(!c)return;
 var body=c.querySelector(".nc-body"),inp=c.querySelector(".nc-input"),send=c.querySelector(".nc-send"),st=c.querySelector(".nc-st"),tabs=c.querySelectorAll(".nc-tabs button");
-var data=[].map.call(c.querySelectorAll(".nc-conv"),function(cv){return{title:cv.getAttribute("data-title"),msgs:[].map.call(cv.querySelectorAll(".nb"),function(b){return{n:b.classList.contains("nb-n"),t:b.textContent}})}});
+var data=[].map.call(c.querySelectorAll(".nc-conv"),function(cv){return{title:cv.getAttribute("data-title"),msgs:[].map.call(cv.querySelectorAll(".nb"),function(b){return{n:b.classList.contains("nb-n"),t:b.textContent,e:b.hasAttribute("data-eureka")}})}});
 if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-var run=0,started=false,cur=0;
+var run=0,started=false,cur=0,lab=c.querySelector(".nc-state");
+function mood(m,t){c.classList.remove("st-wait","st-talk","st-eureka","talk");if(m)c.classList.add("st-"+m);lab.textContent=t}
 function sleep(ms,id){return new Promise(function(r,x){setTimeout(function(){id===run?r():x()},ms)})}
 function bub(n){var d=document.createElement("div");d.className="nb "+(n?"nb-n":"nb-s");body.appendChild(d);return d}
 function down(){body.scrollTop=body.scrollHeight}
@@ -205,18 +226,18 @@ async function play(i,id){
   cur=i;sel(i);body.innerHTML="";var d=document.createElement("p");d.className="nc-day";d.textContent=data[i].title;body.appendChild(d);
   await sleep(600,id);
   for(var m of data[i].msgs){
-    if(!m.n){inp.textContent="";inp.classList.add("on","nc-caret");
+    if(!m.n){mood("wait","Satıcı yazıyor…");inp.textContent="";inp.classList.add("on","nc-caret");
       for(var k=1;k<=m.t.length;k++){inp.textContent=m.t.slice(0,k);await sleep(28+Math.random()*40,id)}
       inp.classList.remove("nc-caret");send.classList.add("on");await sleep(450,id);
       send.classList.remove("on");inp.textContent="Mesajını yaz…";inp.classList.remove("on");bub(false).textContent=m.t;down();await sleep(700,id);
-    }else{st.textContent="yazıyor…";var ty=document.createElement("div");ty.className="nc-typing";ty.textContent="Nera yazıyor…";body.appendChild(ty);down();
-      await sleep(1300,id);ty.remove();c.classList.add("talk");var b=bub(true),w=m.t.split(" ");
+    }else{mood("wait","Nera düşünüyor…");st.textContent="yazıyor…";var ty=document.createElement("div");ty.className="nc-typing";ty.textContent="Nera yazıyor…";body.appendChild(ty);down();
+      await sleep(1300,id);ty.remove();mood("talk","Nera yazıyor…");var b=bub(true),w=m.t.split(" ");
       for(var j=1;j<=w.length;j++){b.textContent=w.slice(0,j).join(" ");down();await sleep(70+Math.random()*60,id)}
-      c.classList.remove("talk");st.textContent="satış pratiği koçu";await sleep(1400,id);}
+      st.textContent="satış pratiği koçu";if(m.e){mood("eureka","Eureka!");await sleep(2600,id)}mood("","Nera dinliyor");await sleep(1200,id);}
   }
   await sleep(4000,id);
 }
-async function loop(start){var id=++run;c.classList.remove("talk");st.textContent="satış pratiği koçu";inp.textContent="Mesajını yaz…";inp.classList.remove("on","nc-caret");
+async function loop(start){var id=++run;mood("","Nera dinliyor");st.textContent="satış pratiği koçu";inp.textContent="Mesajını yaz…";inp.classList.remove("on","nc-caret");
   try{var i=start;for(;;){await play(i,id);i=(i+1)%data.length}}catch(e){}}
 tabs.forEach(function(b,k){b.addEventListener("click",function(){loop(k)})});
 body.innerHTML="";
