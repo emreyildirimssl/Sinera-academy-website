@@ -120,20 +120,30 @@ img{max-width:100%}
 
 <section id="nera" style="background: #252A34; color: rgba(248, 248, 248, 0.82)">
 <style>
-#nera .nf-eyes{transform-box:fill-box;transform-origin:center;animation:nf-blink 5s infinite,nf-gaze 9s ease-in-out infinite}
-#nera .nf-mouth{transform-box:fill-box;transform-origin:center;animation:nf-talk 4s ease-in-out infinite}
-@keyframes nf-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
-@keyframes nf-gaze{0%,20%,100%{translate:0 0}30%,45%{translate:-8px 0}60%,75%{translate:8px 0}}
+#nera .nf-eyes{transform-box:fill-box;transform-origin:center;animation:nf-blink 5s infinite,nf-gaze 8s ease-in-out infinite}
+#nera .nf-mouth{transform-box:fill-box;transform-origin:center;animation:nf-talk 6s ease-in-out infinite}
+#nera .nf-s{animation:nf-tail 7s ease-in-out infinite}
+#nera .nf-face{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+#nera.nf-hello .nf-face{transform:scale(1.08) rotate(-3deg)}
+#nera.nf-hello .nf-eyes{animation:nf-blink 5s infinite,nf-look 2.4s ease-in-out 1}
+#nera.nf-hello .nf-mouth{animation:nf-talk-fast 2.4s ease-in-out 1}
+#nera.nf-hello .nf-s{animation:nf-tail-fast 2.4s ease-in-out 1}
+@keyframes nf-blink{0%,46%,50%,100%{scale:1 1}48%{scale:1 .1}}
+@keyframes nf-gaze{0%,15%,100%{translate:0 0}25%,40%{translate:-56px 0}55%,70%{translate:56px 0}80%{translate:0 0}}
+@keyframes nf-look{0%{translate:0 0}20%,35%{translate:-60px 0}55%,70%{translate:60px 0}90%,100%{translate:0 0}}
+@keyframes nf-tail{0%,55%,100%{stroke-dashoffset:0}70%,80%{stroke-dashoffset:260}}
+@keyframes nf-tail-fast{0%,100%{stroke-dashoffset:0}40%,55%{stroke-dashoffset:300}}
 @keyframes nf-talk{0%,60%,100%{transform:scale(1,1)}65%,75%,85%{transform:scale(1,.45)}70%,80%{transform:scale(1,1)}}
-@media (prefers-reduced-motion: reduce){#nera .nf-eyes,#nera .nf-mouth{animation:none}}
+@keyframes nf-talk-fast{0%,100%{transform:scale(1,1)}10%,30%,50%,70%{transform:scale(1,.4)}20%,40%,60%,80%{transform:scale(1,1)}}
+@media (prefers-reduced-motion: reduce){#nera .nf-eyes,#nera .nf-mouth,#nera .nf-s{animation:none!important}#nera .nf-face{transition:none;transform:none!important}}
 #nera .nb{max-width:86%;padding:12px 16px;border-radius:16px;font-size:15px;line-height:1.55}
 #nera .nb-s{align-self:flex-end;background:#15284B;color:#FFFFFF;border-bottom-right-radius:4px}
 #nera .nb-n{align-self:flex-start;background:#F1F2F4;color:#1A1A1A;border-bottom-left-radius:4px}
 </style>
 <div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px">
 <div style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center">
-<div style="flex: 0 0 auto; width: 168px; height: 168px; background: #FFFFFF; border-radius: 36px; display: flex; align-items: center; justify-content: center">
-<svg role="img" aria-label="Nera" viewBox="0 0 1024 1024" width="148" height="148"><path d="M 717 336 L 380 336 A 122 122 0 0 0 380 580 L 655 580 A 113 113 0 0 1 655 806 L 272 806" fill="none" stroke="#3E3836" stroke-width="96"/><g class="nf-eyes"><rect x="520" y="420" width="34" height="70" rx="8" fill="#3E3836"/><rect x="600" y="420" width="34" height="70" rx="8" fill="#3E3836"/><rect x="534" y="430" width="16" height="22" rx="4" fill="#FFFFFF"/><rect x="614" y="430" width="16" height="22" rx="4" fill="#FFFFFF"/></g><rect class="nf-mouth" x="582" y="648" width="88" height="88" fill="#E3000E"/></svg>
+<div class="nf-face" style="flex: 0 0 auto; width: 168px; height: 168px; background: #FFFFFF; border-radius: 36px; display: flex; align-items: center; justify-content: center">
+<svg role="img" aria-label="Nera" viewBox="0 0 1024 1024" width="148" height="148"><path class="nf-s" pathLength="1000" stroke-dasharray="1000 1000" d="M 717 336 L 380 336 A 122 122 0 0 0 380 580 L 655 580 A 113 113 0 0 1 655 806 L 272 806" fill="none" stroke="#3E3836" stroke-width="96"/><g class="nf-eyes"><rect x="520" y="420" width="34" height="70" rx="8" fill="#3E3836"/><rect x="600" y="420" width="34" height="70" rx="8" fill="#3E3836"/><rect x="534" y="430" width="16" height="22" rx="4" fill="#FFFFFF"/><rect x="614" y="430" width="16" height="22" rx="4" fill="#FFFFFF"/></g><rect class="nf-mouth" x="582" y="648" width="88" height="88" fill="#E3000E"/></svg>
 </div>
 <div style="flex: 1 1 520px; min-width: 0">
 <p style="margin: 0 0 12px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #FF5A63">Eğitimden sonra</p>
@@ -167,6 +177,10 @@ img{max-width:100%}
 </div>
 <p style="margin: 28px 0 0; font-size: 15px; color: #B5B5B5">Konuşmalar kurgusal örneklerdir. Nera müşteri ve firma adı istemez, satıcının yöneticisi konuşmaları görmez. Nera şu an sınırlı bir pilotla deneniyor.</p>
 </div>
+<script>
+(function(){var s=document.getElementById("nera");if(!s||!("IntersectionObserver" in window))return;
+var t;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){s.classList.remove("nf-hello");void s.offsetWidth;s.classList.add("nf-hello");clearTimeout(t);t=setTimeout(function(){s.classList.remove("nf-hello")},2600)}})},{threshold:0.35}).observe(s)})();
+</script>
 </section>
 
 <section style="background: #FFFFFF">
