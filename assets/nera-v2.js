@@ -14,22 +14,22 @@ function sleep(ms,id){return new Promise(function(r,x){setTimeout(function(){id=
 function bub(n){var d=document.createElement("div");d.className="nb "+(n?"nb-n":"nb-s");body.appendChild(d);return d}
 function down(){body.scrollTop=body.scrollHeight}
 function sel(i){tabs.forEach(function(b,k){b.setAttribute("aria-selected",k===i?"true":"false")})}
-async function play(i,id){
-  cur=i;sel(i);body.innerHTML="";var d=document.createElement("p");d.className="nc-day";d.textContent=data[i].title;body.appendChild(d);
-  await sleep(600,id);
+async function play(i,id,fresh){
+  cur=i;sel(i);if(fresh)body.innerHTML="";var d=document.createElement("p");d.className="nc-day";d.textContent=data[i].title;body.appendChild(d);down();
+  await sleep(fresh?600:1200,id);
   for(var m of data[i].msgs){
     if(m.n){mood("wait","Nera düşünüyor…");st.textContent="yazıyor…";await sleep(900,id);mood("talk","Nera yazıyor…")}
     else{mood("wait","Satıcı yazıyor…")}
-    var bb=bub(m.n);bb.classList.add("nc-caret");
+    var bb=bub(m.n);bb.classList.add("nc-caret");down();
     for(var k=1;k<=m.t.length;k++){bb.textContent=m.t.slice(0,k);if(k%6===0)down();await sleep(m.n?18+Math.random()*22:30+Math.random()*45,id)}
     bb.classList.remove("nc-caret");down();st.textContent="satış pratiği koçu";
     if(m.e){mood("eureka","Eureka!");await sleep(2600,id)}
     mood("",m.n?"Nera dinliyor":"Nera okuyor…");await sleep(m.n?1500:700,id);
   }
-  await sleep(4000,id);
+  await sleep(2500,id);
 }
 async function loop(start){var id=++run;mood("","Nera dinliyor");st.textContent="satış pratiği koçu";inp.textContent="Mesajını yaz…";inp.classList.remove("on","nc-caret");
-  try{var i=start;for(;;){await play(i,id);i=(i+1)%data.length}}catch(e){}}
+  try{var i=start,f=true;for(;;){await play(i,id,f);i=(i+1)%data.length;f=(i===start)}}catch(e){}}
 tabs.forEach(function(b,k){b.addEventListener("click",function(){loop(k)})});
 body.innerHTML="";
 if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){loop(0)}else{run++;body.innerHTML="";mood("","Nera dinliyor")}})},{threshold:0.4}).observe(c)}else loop(0);
