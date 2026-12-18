@@ -27,6 +27,21 @@
     ['surekli_degil', 'Uyguluyor ama sürekli değil'],
     ['sistem', 'Sistemimiz (süreç, hedef, prim, CRM) bu davranışı ölçmüyor, yönlendirmiyor ya da desteklemiyor']
   ];
+  var Q1 = [['yeni_musteri', 'Yeni müşteri kazanamamak'], ['teklif_siparis', 'Tekliflerin siparişe dönmemesi'], ['fiyat_kar', 'Fiyat baskısı ve kâr kaybı'], ['tahsilat', 'Tahsilatın gecikmesi ve vade riski'],
+    ['mevcut_buyume', 'Mevcut müşterilerde büyüyememek'], ['tahmin', 'Satış tahminlerinin tutmaması'], ['performans_farki', 'Satıcılar arasındaki büyük performans farkı'],
+    ['yeni_satici', 'Yeni satıcıdan geç verim alınması']];
+  var Q6 = [['kalici', 'Kalıcı bir değişim oldu'], ['geri_dondu', 'İlk haftalarda değişti, sonra eskiye döndü'], ['degisim_yok', 'Belirgin bir değişim görmedim'],
+    ['takip_yok', 'Değişimi takip etmedik'], ['egitim_yok', 'Son iki yılda satış eğitimi almadık']];
+  var Q8 = [['kisiye_bagimli', 'Kişiye bağımlı', 'Sonuçlar satıcının kişisel bilgisine, ilişkilerine ve çabasına dayanır; aynı durumda satıcılar çok farklı kararlar verir.'],
+    ['yonlendirilmis', 'Yönlendirilmiş', 'Süreç ve şablonlar tanımlıdır, ama doğru davranış hâlâ yöneticinin kontrolüyle uygulanır.'],
+    ['sistemsel', 'Sistemsel tutarlılık', 'Satıcılar fırsatları ortak kanıtlarla değerlendirir ve yönetici yönlendirmesi olmadan tutarlı kararlar verir.'],
+    ['ongorucu', 'Öngörücü yönetim', 'Performans sapmaları erken sinyallerden fark edilir; koçluk tekrarlayan örüntülere göre planlanır.'],
+    ['stratejik', 'Stratejik kaldıraç', 'Ekip sahadan ürettiği kanıtla stratejiye katkı sağlar; sistem baskı altında da doğru davranışı korur.']];
+  function label(list, k) { for (var i = 0; i < list.length; i++) if (list[i][0] === k) return list[i][1]; return k; }
+  // /arastirma/gm/ sets data-kanal="gm" on <body>: answers are tagged and a comparison page follows q9
+  var KANAL = document.body.getAttribute('data-kanal') === 'gm' ? 'gm' : 'genel';
+  var CMP = null;
+
   var COUNTS = [['hicbiri', 'Hiçbiri'], ['birkaci', 'Birkaçı'], ['yariya_yakini', 'Yarıya yakını'], ['cogu', 'Çoğu']];
 
   var A = { q3: {}, q5: {}, q3b: { yetkinlik: '', kocluk: '', sistem: '' } };
@@ -49,17 +64,19 @@
     { id: 'intro', render: function () {
       return '<p class="kicker">Türkiye B2B Satış Yöneticileri Araştırması 2027</p>' +
         '<h1>Satış Ekiplerinde Gelişim Öncelikleri</h1>' +
-        '<p>Satış ekibinizi yakından tanıyan biri olarak görüşünüze başvuruyoruz.</p>' +
+        (KANAL === 'gm'
+          ? '<p>Bu araştırmaya satış yöneticileri ve genel müdürler katılıyor. Aynı ekibe yönetimin gözünden nasıl bakıldığını görmek için sizin görüşünüze de başvuruyoruz.</p>'
+          : '<p>Satış ekibinizi yakından tanıyan biri olarak görüşünüze başvuruyoruz.</p>') +
         '<p>Araştırmanın amacı, Türkiye\'deki B2B satış ekiplerinde performansı en çok neyin düşürdüğünü sahanın görüşüyle sıralamak, iyi satıcıyı ortalamadan ayıran yetkinlikleri belirlemek ve çözümün yetkinlik gelişiminde mi, koçluk ve takipte mi olduğunu ortaya koymak.</p>' +
-        '<ul class="facts"><li>9 soru</li><li>Yaklaşık 5 dakika</li><li>Rapor ocak sonunda önce katılımcılara</li></ul>' +
+        '<ul class="facts"><li>9 soru</li><li>Yaklaşık 5 dakika</li>' +
+        (KANAL === 'gm' ? '<li>Sonunda cevaplarınız satış yöneticilerinin cevaplarıyla yan yana</li>' : '') +
+        '<li>Rapor ocak sonunda önce katılımcılara</li></ul>' +
         '<p>Cevaplar toplu olarak raporlanır; adınızla ya da firmanızla yayımlanmaz. Araştırmayı, B2B satış ekiplerinin yetkinliklerini ölçen ve gelişimlerini planlayan Sinera Sales Lab Academy adına Emre Yildirim yürütüyor.</p>';
     }, next: 'Başla', ok: function () { return true; } },
 
     { id: 'q1', render: function () {
       return '<h2>Satış ekibinizin performansında sizi en çok zorlayan konu hangisi?</h2><p class="hint">Tek seçim.</p><div class="opts">' +
-        [['yeni_musteri', 'Yeni müşteri kazanamamak'], ['teklif_siparis', 'Tekliflerin siparişe dönmemesi'], ['fiyat_kar', 'Fiyat baskısı ve kâr kaybı'], ['tahsilat', 'Tahsilatın gecikmesi ve vade riski'],
-         ['mevcut_buyume', 'Mevcut müşterilerde büyüyememek'], ['tahmin', 'Satış tahminlerinin tutmaması'], ['performans_farki', 'Satıcılar arasındaki büyük performans farkı'],
-         ['yeni_satici', 'Yeni satıcıdan geç verim alınması']].map(function (o) { return radio('q1', o[0], o[1]); }).join('') + '</div>';
+        Q1.map(function (o) { return radio('q1', o[0], o[1]); }).join('') + '</div>';
     }, ok: function () { return !!A.q1; } },
 
     { id: 'q2', render: function () {
@@ -103,8 +120,7 @@
 
     { id: 'q6', render: function () {
       return '<h2>Ekibinizin aldığı son satış eğitiminden sonra sahada ne değişti?</h2><p class="hint">Tek seçim.</p><div class="opts">' +
-        [['kalici', 'Kalıcı bir değişim oldu'], ['geri_dondu', 'İlk haftalarda değişti, sonra eskiye döndü'], ['degisim_yok', 'Belirgin bir değişim görmedim'],
-         ['takip_yok', 'Değişimi takip etmedik'], ['egitim_yok', 'Son iki yılda satış eğitimi almadık']].map(function (o) { return radio('q6', o[0], o[1]); }).join('') + '</div>';
+        Q6.map(function (o) { return radio('q6', o[0], o[1]); }).join('') + '</div>';
     }, ok: function () { return !!A.q6; } },
 
     { id: 'q7', render: function () {
@@ -114,12 +130,7 @@
 
     { id: 'q8', render: function () {
       return '<h2>Satış ekibinizi bugün en iyi hangi tanım anlatıyor?</h2><p class="hint">Tek seçim.</p><div class="opts">' +
-        [['kisiye_bagimli', 'Kişiye bağımlı', 'Sonuçlar satıcının kişisel bilgisine, ilişkilerine ve çabasına dayanır; aynı durumda satıcılar çok farklı kararlar verir.'],
-         ['yonlendirilmis', 'Yönlendirilmiş', 'Süreç ve şablonlar tanımlıdır, ama doğru davranış hâlâ yöneticinin kontrolüyle uygulanır.'],
-         ['sistemsel', 'Sistemsel tutarlılık', 'Satıcılar fırsatları ortak kanıtlarla değerlendirir ve yönetici yönlendirmesi olmadan tutarlı kararlar verir.'],
-         ['ongorucu', 'Öngörücü yönetim', 'Performans sapmaları erken sinyallerden fark edilir; koçluk tekrarlayan örüntülere göre planlanır.'],
-         ['stratejik', 'Stratejik kaldıraç', 'Ekip sahadan ürettiği kanıtla stratejiye katkı sağlar; sistem baskı altında da doğru davranışı korur.']]
-          .map(function (o) { return radio('q8', o[0], o[1], o[2]); }).join('') + '</div>';
+        Q8.map(function (o) { return radio('q8', o[0], o[1], o[2]); }).join('') + '</div>';
     }, ok: function () { return !!A.q8; } },
 
     { id: 'q9', render: function () {
@@ -131,7 +142,11 @@
         sel('rol', 'Göreviniz', [['gm', 'Genel müdür ya da firma sahibi'], ['gmy', 'Satıştan sorumlu genel müdür yardımcısı'], ['direktor', 'Satış direktörü'], ['mudur', 'Satış müdürü'], ['bolge', 'Bölge ya da takım yöneticisi'], ['diger', 'Diğer']]) +
         sel('sektor', 'Sektör', [['uretim', 'Sanayi üretimi (makine, metal, kimya, plastik, yapı malzemesi)'], ['gida', 'Gıda, içecek ve tüketim ürünleri üretimi'], ['saglik', 'İlaç, medikal ve laboratuvar'], ['insaat', 'İnşaat, proje ve taahhüt'], ['enerji', 'Enerji'], ['dagitim', 'Endüstriyel dağıtım ve ithalat'], ['lojistik', 'Lojistik ve taşımacılık'], ['hizmet', 'B2B hizmet'], ['teknoloji', 'Yazılım ve BT'], ['diger', 'Diğer']]) +
         sel('ekip', 'Satıcı sayısı', [['1-4', '1–4'], ['5-9', '5–9'], ['10-24', '10–24'], ['25-49', '25–49'], ['50+', '50 ve üzeri']]);
-    }, next: 'Cevaplarımı gönder', ok: function () { return A.rol && A.sektor && A.ekip; }, submit: sendResponse },
+    }, next: 'Cevaplarımı gönder', ok: function () { return A.rol && A.sektor && A.ekip; }, submit: function () {
+      return sendResponse().then(function () { if (KANAL === 'gm') return loadCompare(); });
+    } },
+
+    { id: 'compare', render: renderCompare, next: 'Devam', back: false },
 
     { id: 'close', render: function () {
       var advice = (A.q7 || '').trim();
@@ -152,6 +167,69 @@
       return '<div class="done"><div class="ok" aria-hidden="true">✓</div><h2>Katkınız için teşekkür ederiz</h2><p>Rapor hazır olduğunda katılımcılarla paylaşılacak.</p><p><a href="/">Sinera Sales Lab Academy</a></p></div>';
     }, next: false, back: false }
   ];
+
+  if (KANAL !== 'gm') STEPS = STEPS.filter(function (s) { return s.id !== 'compare'; });
+
+  // Turkish possessive suffix after a number or percentage: %40'ı, %30'u, %25'i, %100'ü
+  function sfx(n) {
+    var map = { 0: 'ı', 1: 'i', 2: 'si', 3: 'ü', 4: 'ü', 5: 'i', 6: 'sı', 7: 'si', 8: 'i', 9: 'u' };
+    var tens = { 10: 'u', 20: 'si', 30: 'u', 40: 'ı', 50: 'si', 60: 'ı', 70: 'i', 80: 'i', 90: 'ı' };
+    if (n === 0) return "'ı";
+    if (n % 100 === 0) return "'ü";
+    if (n % 10) return "'" + map[n % 10];
+    return "'" + tens[n % 100];
+  }
+  // "%40'ı da", "%25'i de": the particle follows the suffix's vowel
+  function pd(p) { var x = sfx(p); return '%' + p + x + (/[ıu]$/.test(x) ? ' da' : ' de'); }
+  function pct(k, n) { return Math.round((k || 0) / n * 100); }
+  function topOf(counts) {
+    var best = null; Object.keys(counts).forEach(function (k) { if (best === null || counts[k] > counts[best]) best = k; });
+    return best;
+  }
+
+  function renderCompare() {
+    var head = '<h2>Sizin cevaplarınız, satış yöneticilerinin cevaplarının yanında</h2>';
+    if (!CMP) return head + '<p>Cevaplarınız kaydedildi, ancak karşılaştırma şu an yüklenemedi. İki tarafın bakışını ocak sonundaki raporda göreceksiniz.</p>';
+    if (!CMP.q1 || CMP.n < 5) return head + '<p>Cevaplarınız kaydedildi. Karşılaştırma için henüz yeterli cevap yok; iki tarafın bakışını ocak sonundaki raporda göreceksiniz.</p>';
+    var n = CMP.n, SM = 'Satış yöneticilerinin';
+    var out = head + '<p class="hint">Karşılaştırma, bugüne kadar katılan ' + n + ' satış yöneticisi ve direktörün cevaplarına dayanıyor. Cevap sayısı arttıkça oranlar değişebilir.</p>';
+
+    // q1: main problem
+    var k1 = CMP.q1[A.q1] || 0, p1 = pct(k1, n), top1 = topOf(CMP.q1), l1;
+    if (k1 === 0) l1 = 'Satış yöneticilerinden bunu seçen olmadı. En sık seçtikleri konu: ' + esc(label(Q1, top1)) + ' (%' + pct(CMP.q1[top1], n) + ').';
+    else if (CMP.q1[A.q1] === CMP.q1[top1]) l1 = SM + ' ' + pd(p1) + ' bunu seçti. Onların da en sık seçtiği konu bu.';
+    else l1 = SM + ' ' + pd(p1) + ' bunu seçti. En sık seçtikleri konu ise: ' + esc(label(Q1, top1)) + ' (%' + pct(CMP.q1[top1], n) + ').';
+    out += '<div class="cmp"><h3>Sizi en çok zorlayan konu</h3><p class="you">Siz: <b>' + esc(label(Q1, A.q1)) + '</b></p><p>' + l1 + '</p></div>';
+
+    // q3b: where the performance gap comes from
+    var rows = [['yetkinlik', 'Bilgi ve beceri'], ['kocluk', 'Koçluk ve takip'], ['sistem', 'Sistem']], big = null, gap = 0;
+    var bars = rows.map(function (r) {
+      var y = +A.q3b[r[0]] || 0, m = +CMP.puan[r[0]] || 0;
+      if (Math.abs(y - m) > gap) { gap = Math.abs(y - m); big = r; }
+      return '<span class="lbl">' + r[1] + '</span><span class="row"><span class="b y"><i style="width:' + y + '%"></i>' + y + '</span><span class="b m"><i style="width:' + m + '%"></i>' + m + '</span></span>';
+    }).join('');
+    var l2 = gap >= 10
+      ? 'En büyük fark ' + big[1].toLocaleLowerCase('tr') + ' tarafında: siz ' + (+A.q3b[big[0]] || 0) + ' puan verdiniz, satış yöneticileri ortalama ' + CMP.puan[big[0]] + '.'
+      : 'Açığın kaynağını satış yöneticileriyle büyük ölçüde aynı yerde görüyorsunuz.';
+    out += '<div class="cmp"><h3>Performans açığının kaynağı (100 puan)</h3><div class="legend"><span class="y">Siz</span><span>Satış yöneticileri, ortalama</span></div><div class="bars">' + bars + '</div><p>' + l2 + '</p></div>';
+
+    // q8: maturity, same and higher level
+    var order = Q8.map(function (o) { return o[0]; }), mine = order.indexOf(A.q8), same = CMP.q8[A.q8] || 0, higher = 0;
+    order.forEach(function (k, i) { if (i > mine) higher += CMP.q8[k] || 0; });
+    var ps = pct(same, n), ph = pct(higher, n);
+    var l3 = (same ? SM + ' %' + ps + sfx(ps) + ' kendi ekibini aynı tanımla anlattı' : 'Satış yöneticilerinden kendi ekibini bu tanımla anlatan olmadı') +
+      (mine < order.length - 1 ? (higher ? ', %' + ph + sfx(ph) + ' daha ileri bir düzey seçti.' : '; daha ileri bir düzey seçen de olmadı.') : '.');
+    out += '<div class="cmp"><h3>Satış ekibinin bugünkü durumu</h3><p class="you">Siz: <b>' + esc(label(Q8, A.q8)) + '</b></p><p>' + l3 + '</p></div>';
+
+    // q6: what changed after the last training
+    var k6 = CMP.q6[A.q6] || 0, p6 = pct(k6, n), pk = pct(CMP.q6.kalici, n), l4;
+    if (A.q6 === 'kalici') l4 = k6 ? SM + ' ' + pd(p6) + ' kalıcı bir değişim gördüğünü söyledi.' : 'Satış yöneticilerinden kalıcı değişim gördüğünü söyleyen olmadı.';
+    else l4 = (k6 ? SM + ' ' + pd(p6) + ' aynı cevabı verdi' : 'Satış yöneticilerinden aynı cevabı veren olmadı') +
+      (pk ? '; %' + pk + sfx(pk) + ' ise kalıcı bir değişim gördüğünü söyledi.' : '.');
+    out += '<div class="cmp"><h3>Son satış eğitiminden sonra</h3><p class="you">Siz: <b>' + esc(label(Q6, A.q6)) + '</b></p><p>' + l4 + '</p></div>';
+
+    return out + '<p class="note">Karşılaştırma, araştırmaya katılan başka firmaların satış yöneticileriyle yapılıyor; kimsenin cevabı tek tek gösterilmiyor. Tam tablo ocak sonundaki raporda.</p>';
+  }
 
   var cur = 0;
   var QN = { q1: 1, q2: 2, q3: 3, q3b: 3, q4: 4, q5: 5, q6: 6, q7: 7, q8: 8, q9: 9 };
@@ -252,10 +330,19 @@
       q3_puan: { yetkinlik: +A.q3b.yetkinlik || 0, kocluk: +A.q3b.kocluk || 0, sistem: +A.q3b.sistem || 0 },
       q4_ayirt_eden: A.q4, q5_duzeyler: A.q5, q6_egitim_etkisi: A.q6,
       q7_tavsiye: (A.q7 || '').trim().slice(0, 1500) || null, q8_olgunluk: A.q8,
-      q9: { rol: A.rol, sektor: A.sektor, satici_sayisi: A.ekip }, v: 1
+      q9: { rol: A.rol, sektor: A.sektor, satici_sayisi: A.ekip }, kanal: KANAL, v: 1
     };
     return post('survey_responses', { answers: answers, duration_s: Math.round((Date.now() - started) / 1000) })
       .then(function () { sentResponse = true; });
+  }
+  // Aggregates only (counts and averages over sales-management answers); never fails the flow
+  function loadCompare() {
+    return fetch(SB + 'rpc/survey_compare/', {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+      body: '{}'
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { CMP = d; }, function () { CMP = null; });
   }
   function sendContact() {
     var r = !!A.c_report, c = !!A.c_credit, q = !!(A.c_quote && (A.q7 || '').trim());

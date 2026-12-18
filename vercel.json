@@ -62,6 +62,10 @@
     {
       "source": "/sb/rest/v1/seminer_kayitlari/",
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/seminer_kayitlari"
+    },
+    {
+      "source": "/sb/rest/v1/rpc/survey_compare/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/rpc/survey_compare"
     }
   ]
 }
