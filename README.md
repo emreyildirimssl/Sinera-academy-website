@@ -10,8 +10,7 @@ Static site for Sinera Sales Lab Academy (Kurucu Firma Programı, v1).
 
 ## Kaynaklar (/kaynaklar/)
 
-- `kaynaklar/index.html`: araç kartları + kayıt formu; `kaynaklar/araclar/`: kişiye özel bağlantının açıldığı sayfa (noindex, Apollo izleyicisi yok). Çalışma kodu `assets/kaynaklar-v1.js`.
-- Akış: form `kaynak_aboneleri`'ne ekler → tetikleyici `kaynak-eposta` fonksiyonunu çağırır (Resend) → bağlantı `/kaynaklar/araclar/?t=<token>` → `rpc/kaynak_onayla` adresi doğrular ve aktif araçları döner → indirme `kaynak-indir` fonksiyonundan (dosyalar `kaynak_araclari` tablosunda, bytea).
-- Yeni araç ya da dosya güncelleme: `supabase/scripts/kaynak_yukle.py` (anahtarın özeti `kaynak-yukle` fonksiyonunda). Kartı `kaynaklar/index.html`'e de ekleyin.
+- Menüde "Kaynaklar" altında Araçlar, Etkinlikler, Blog. Sayfalar üretilir: içerik `kaynaklar/_src/icerik.json` (araç, etkinlik) ve `kaynaklar/_src/blog/<slug>.md` (yazı; `taslak: evet` yayımlanmaz). Değiştirdikten sonra `python3 kaynaklar/_src/build.py` (önizleme için `--taslak`). Stil `kaynaklar/_src/stil.css`, çalışma kodu `assets/kaynaklar-v2.js`.
+- E-posta akışı: form `kaynak_aboneleri`'ne ekler → tetikleyici `kaynak-eposta` (Resend) kişiye `/kaynaklar/araclar/?t=<token>` gönderir → `rpc/kaynak_onayla` doğrular → kilitli araç bağlantıları `kaynak-indir` fonksiyonuna döner (dosyalar `kaynak_araclari` tablosunda). Token tarayıcıda saklanır, diğer sayfalarda da kilidi açar.
+- Yeni dosya yükleme: `supabase/scripts/kaynak_yukle.py` (anahtarın özeti `kaynak-yukle` fonksiyonunda).
 - Silme: pg_cron `kaynak-aboneleri-temizlik` her gece `silinecek` tarihi geçenleri siler.
-- Yazılar bölümü ilk yazı onaylanana kadar `hidden`.

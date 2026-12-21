@@ -1,0 +1,34 @@
+[
+  {
+    "tur": "arac",
+    "slug": "hedef-sablonu",
+    "baslik": "Satış Hedefi Belirleme Şablonu",
+    "etiket": "Excel · E-postayla",
+    "tarih": "2026-12-21",
+    "ozet": "2027 hedefi belli. Peki sahada tutar mı? Şablon, yönetimin beklentisini, satıcıların gerçekte üretebileceğini ve huninin tıkandığı yeri yan yana koyar. Aradaki farkı hangi aksiyonun kapatacağını gösterir. Örnek verilerle dolu gelir.",
+    "gorsel": "/assets/img/kaynaklar/hedef-sablonu.jpg",
+    "kilit": true
+  },
+  {
+    "tur": "arac",
+    "slug": "gelisim-haritasi",
+    "baslik": "Satış Ekibi Gelişim Haritası",
+    "etiket": "Web formu · Kayıt gerekmez",
+    "tarih": "2026-12-14",
+    "ozet": "Her yetkinlikte bir satış davranışını ekibinizde ne sıklıkla gördüğünüzü işaretlersiniz. Seyrek görülenlerde eğitim mi, koçluk mu, süreç değişikliği mi gerektiğini harita kendisi çıkarır.",
+    "gorsel": "/assets/img/kaynaklar/gelisim-haritasi.jpg",
+    "href": "/harita/",
+    "link": "Haritayı açın"
+  },
+  {
+    "tur": "etkinlik",
+    "slug": "prizma5",
+    "baslik": "PRİZMA 5: Satış rakamlarının ötesinde performans analizi",
+    "etiket": "Canlı seminer · 20 Ocak 2027, 12:30 (TR)",
+    "tarih": "2027-01-20",
+    "ozet": "Satış rakamı size ne olduğunu söyler, neden olduğunu söylemez. 45 dakikalık bu canlı seminerde satıcının performansına beş boyuttan bakıyoruz: gayret, verimlilik, iş yükü, gelişim ve sonuç. Katılımcılara tek sayfalık PRİZMA 5 satıcı karnesi gönderilir.",
+    "gorsel": "/assets/img/kaynaklar/prizma5.jpg",
+    "href": "/prizma5/",
+    "link": "Kaydolun"
+  }
+]

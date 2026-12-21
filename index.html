@@ -31,6 +31,15 @@ html{scroll-behavior:smooth}
 img{max-width:100%}
 </style>
 <script src="/assets/apollo-tracker-v1.js" defer></script>
+<style>
+.dd{position:relative}
+.dd .menu{display:none;position:absolute;top:100%;left:-16px;padding-top:10px;min-width:190px;z-index:20}
+.dd .menu a{display:block;background:#FFFFFF;padding:10px 16px;border:1px solid #ECECEC;border-top:0;color:#1A1A1A;text-decoration:none;font-weight:600}
+.dd .menu a:first-child{border-top:3px solid #E3000E}
+.dd .menu a:last-child{border-radius:0 0 10px 10px}
+.dd .menu a:hover{color:#E3000E;background:#FAFAFA}
+.dd:hover .menu,.dd:focus-within .menu{display:block}
+</style>
 </head>
 <body>
 <div style="font-family: Manrope, system-ui, sans-serif; color: #545454; background: #FFFFFF; font-size: 16px; line-height: 1.6">
@@ -46,7 +55,7 @@ img{max-width:100%}
 <a href="#nasil" style="color: #1A1A1A; text-decoration: none">Nasıl çalışır</a>
 <a href="#vaka" style="color: #1A1A1A; text-decoration: none">Örnek görev</a>
 <a href="#kohort" style="color: #1A1A1A; text-decoration: none">Kurucu Firma Programı</a>
-<a href="/kaynaklar/" style="color: #1A1A1A; text-decoration: none">Kaynaklar</a>
+<div class="dd"><a href="/kaynaklar/" aria-haspopup="true" style="color: #1A1A1A; text-decoration: none">Kaynaklar <span aria-hidden="true" style="font-size: 11px">▾</span></a><div class="menu"><a href="/kaynaklar/araclar/">Araçlar</a><a href="/kaynaklar/etkinlikler/">Etkinlikler</a><a href="/kaynaklar/blog/">Blog</a></div></div>
 <a href="#basvuru" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: #E3000E; color: #FFFFFF; text-decoration: none; font-family: Inter, sans-serif; font-weight: 500">Başvurun</a>
 </nav>
 </div>
