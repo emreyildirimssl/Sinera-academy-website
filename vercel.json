@@ -66,6 +66,18 @@
     {
       "source": "/sb/rest/v1/rpc/survey_compare/",
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/rpc/survey_compare"
+    },
+    {
+      "source": "/sb/rest/v1/kaynak_aboneleri/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/kaynak_aboneleri"
+    },
+    {
+      "source": "/sb/rest/v1/rpc/kaynak_onayla/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/rpc/kaynak_onayla"
+    },
+    {
+      "source": "/sb/functions/v1/kaynak-indir/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/functions/v1/kaynak-indir"
     }
   ]
 }
