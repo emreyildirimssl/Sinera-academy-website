@@ -5,7 +5,6 @@ ozet: Hedef ile kapasite arasındaki fark, iki rakamın ortalaması alınarak ka
 gorsel: /assets/img/kaynaklar/hedef-sablonu.jpg
 arac: hedef-sablonu
 cta: Bu yazıdaki hesapların hepsi tek bir Excel dosyasında: yukarıdan aşağı hedef, satıcı satıcı kapasite, ters huni, karşılama oranları, aksiyon planı ve aylık takip. Örnek verilerle dolu gelir; kendi rakamlarınızı girdiğinizde darboğaz ve kapatılacak açık kendiliğinden çıkar.
-taslak: evet
 ---
 Yıllık hedef çoğu zaman iki ayrı gerçekliğin masaya gelmesiyle belirlenir. Bir yanda yönetimin büyüme beklentisi vardır: geçen yılın satışı, yeni ürünler, fiyat etkisi, pazar planları. Öbür yanda satış ekibinin kapasitesi: satıcı başına fırsat sayısı, kazanma oranı, ortalama anlaşma büyüklüğü, mevcut müşterilerden korunacak gelir, yeni satıcının tam verime ulaşma süresi.
 
