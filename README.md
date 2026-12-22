@@ -14,3 +14,8 @@ Static site for Sinera Sales Lab Academy (Kurucu Firma Programı, v1).
 - E-posta akışı: form `kaynak_aboneleri`'ne ekler → tetikleyici `kaynak-eposta` (Resend) kişiye `/kaynaklar/araclar/?t=<token>` gönderir → `rpc/kaynak_onayla` doğrular → kilitli araç bağlantıları `kaynak-indir` fonksiyonuna döner (dosyalar `kaynak_araclari` tablosunda). Token tarayıcıda saklanır, diğer sayfalarda da kilidi açar.
 - Yeni dosya yükleme: `supabase/scripts/kaynak_yukle.py` (anahtarın özeti `kaynak-yukle` fonksiyonunda).
 - Silme: pg_cron `kaynak-aboneleri-temizlik` her gece `silinecek` tarihi geçenleri siler.
+
+## Örnek ekranlar (/egitimler/ihtiyac-analizi/ornek/)
+
+- Hazırlık sayfasının altı ekranlık tıklanabilir örneği. Durağan HTML, betik yok, `noindex`. İsimler ve sonuçlar kurgu; hiçbir şey kaydetmez.
+- Eğitim sayfasındaki iki görsel (`assets/img/egitimler/ornek-*.jpg`) bu ekranların görüntüsüdür. Ekran değişirse görseli de yenileyin; `assets` 7 gün önbellekte kaldığı için dosya adını değiştirin.

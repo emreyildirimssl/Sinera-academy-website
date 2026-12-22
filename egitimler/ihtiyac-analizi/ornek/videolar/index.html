@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videolar · Örnek ekran · Sinera Sales Lab Academy</title>
+<meta name="description" content="İhtiyaç Analizi ve Etkin Soru Sorma eğitiminde satıcının ve satış müdürünün göreceği ekranlardan örnek.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Videolar · Örnek ekran · Sinera Sales Lab Academy">
+<meta property="og:description" content="İhtiyaç Analizi ve Etkin Soru Sorma eğitiminde satıcının ve satış müdürünün göreceği ekranlardan örnek.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://sinerasaleslab.academy/assets/img/egitimler/ornek-sonuclar.jpg">
+<link rel="icon" href="/assets/img/favicon.png">
+<style>
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/m-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/m-latin-ext-400.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/m-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/m-latin-ext-500.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/m-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/m-latin-ext-600.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/m-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/m-latin-ext-700.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+
+body{margin:0;background:#FFFFFF}
+a{color:#E3000E}a:hover{color:#B0000B}
+a:focus-visible,input:focus-visible{outline:3px solid #E3000E;outline-offset:2px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.ornek{position:sticky;top:0;z-index:2;background:#E3000E;color:#FFFFFF;font:500 15px/1.4 Manrope,system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:6px 32px}
+.ornek p{margin:0}.ornek nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.ornek a{color:#FFFFFF;font-weight:700;display:inline-flex;align-items:center;min-height:44px}.ornek a:hover{color:#FFFFFF;text-decoration-thickness:2px}
+.ornek a:focus-visible{outline-color:#FFFFFF}
+@media(max-width:700px){.adimlar{order:2}.ornek{padding:8px 16px 0}}
+</style>
+<script src="/assets/apollo-tracker-v1.js" defer></script>
+</head>
+<body>
+<div class="ornek"><p><strong>Örnek ekran 2/6</strong> Videolar. İsimler ve sonuçlar kurgudur.</p><nav aria-label="Örnek ekranlar"><a href="/egitimler/ihtiyac-analizi/ornek/">← Önceki</a><a href="/egitimler/ihtiyac-analizi/ornek/firsat-karti/">Sonraki →</a><a href="/egitimler/ihtiyac-analizi/">Eğitim sayfası</a></nav></div>
+<div style="box-sizing: border-box; background: #FFFFFF; color: #1A1A1A; font-family: Manrope, system-ui, sans-serif; font-size: 17px; line-height: 1.6; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 32px; border-bottom: 1px solid #E4E2E1">
+<a href="/" aria-label="Sinera Sales Lab Academy" style="display: flex; align-items: center; gap: 12px; text-decoration: none"><img src="/assets/img/sinera-logo.png" alt="Sinera Sales Lab" style="height: 48px; width: auto; display: block"><span style="padding-left: 12px; border-left: 1px solid #DADADA; font-size: 14px; font-weight: 700; color: #3E3A39">Academy</span></a>
+<span style="font-size: 15px; font-weight: 600; color: #3E3A39">Elif Aydın</span>
+</header>
+<div style="flex: 1; display: flex; flex-wrap: wrap; align-items: stretch">
+<nav class="adimlar" aria-label="Eğitim adımları" style="flex: 1 1 300px; min-width: 0; box-sizing: border-box; background: #F5F4F3; padding: 32px 20px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0 0 6px; padding: 0 12px; font-size: 18px; line-height: 1.35; font-weight: 700; color: #1A1A1A">İhtiyaç Analizi ve Etkin Soru Sorma</p>
+<h2 style="margin: 0; padding: 0 12px; font-size: 14px; line-height: 1.4; font-weight: 700; color: #66615F">İlk oturumdan önce, yaklaşık 35 dakika</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px"><li style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 10px; ">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid #1A1D21; background: #1A1D21; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 1.35; font-weight: 600; color: #1A1A1A">Başlangıç görevi</span><span style="font-size: 14px; line-height: 1.4; color: #66615F">Tamamlandı</span></span>
+</li><li style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(26,26,26,.14);">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid #E3000E; background: #E3000E; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">2</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 1.35; font-weight: 700; color: #1A1A1A">Üç kısa video</span><span style="font-size: 14px; line-height: 1.4; color: #66615F">8,5 dakika</span></span>
+</li><li style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 10px; ">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid #BDB9B7; background: #fff; color: #66615F; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">3</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 1.35; font-weight: 600; color: #3E3A39">Fırsat kartı</span><span style="font-size: 14px; line-height: 1.4; color: #66615F">2 dakika</span></span>
+</li></ol>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: #1A1D21; color: #fff"><span style="font-size: 16px; font-weight: 700">1. oturum</span><span style="font-size: 14px; font-weight: 500">19 Ocak Salı, 10.00</span></div>
+<h2 style="margin: 0; padding: 0 12px; font-size: 14px; line-height: 1.4; font-weight: 700; color: #66615F">Ara hafta</h2>
+<ol start="4" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px"><li style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 10px; ">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid #BDB9B7; background: #fff; color: #66615F; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">4</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 1.35; font-weight: 600; color: #3E3A39">Bir müşteri görüşmesi</span><span style="font-size: 14px; line-height: 1.4; color: #66615F">5 satırlık kayıt</span></span>
+</li><li style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 10px; ">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid #BDB9B7; background: #fff; color: #66615F; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">5</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 1.35; font-weight: 600; color: #3E3A39">Üç kısa video</span><span style="font-size: 14px; line-height: 1.4; color: #66615F">9 dakika</span></span>
+</li></ol>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: #1A1D21; color: #fff"><span style="font-size: 16px; font-weight: 700">2. oturum</span><span style="font-size: 14px; font-weight: 500">26 Ocak Salı, 10.00</span></div>
+<h2 style="margin: 0; padding: 0 12px; font-size: 14px; line-height: 1.4; font-weight: 700; color: #66615F">Eğitimden sonra</h2>
+<ol start="6" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px"><li style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 10px; ">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid #BDB9B7; background: #fff; color: #66615F; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">6</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 1.35; font-weight: 600; color: #3E3A39">Nera ile pratik</span><span style="font-size: 14px; line-height: 1.4; color: #66615F">Dört hafta, kısa alıştırmalar</span></span>
+</li><li style="display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 10px; ">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid #BDB9B7; background: #fff; color: #66615F; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">7</span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 1.35; font-weight: 600; color: #3E3A39">Kapanış görevi</span><span style="font-size: 14px; line-height: 1.4; color: #66615F">Başlangıçtakine benzer bir görev</span></span>
+</li></ol>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<h1 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.15; letter-spacing: -0.027em; font-weight: 700; text-wrap: balance">Görev tamam, videolar açıldı</h1>
+<p style="margin: 0; color: #3E3A39; text-wrap: pretty">Üç video, toplam 8,5 dakika. Ara verip aynı linkten kaldığınız yerden devam edebilirsiniz.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 3 1 440px; min-width: 0"><section aria-label="Video" style="border-radius: 16px; overflow: hidden; background: #1A1D21; color: #FFFFFF">
+<div style="display: flex; align-items: stretch">
+<div style="flex: 1 1 0; min-width: 0; padding: clamp(18px, 3vw, 36px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 20px">
+<h2 style="margin: 0; font-size: clamp(22px, 2.5vw, 32px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; text-wrap: balance">Fırsatın tarifi</h2>
+<span aria-hidden="true" style="width: 64px; height: 64px; border: 0; border-radius: 50%; background: #E3000E; display: flex; align-items: center; justify-content: center; cursor: default; padding: 0"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12.5-7.5z"></path></svg></span>
+</div>
+<img src="/assets/img/emre-yildirim.jpg" alt="Emre Yıldırım" style="flex: 0 1 44%; width: 44%; min-width: 0; aspect-ratio: 1 / 1; object-fit: cover; display: block">
+</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 20px; font-size: 14px; font-variant-numeric: tabular-nums"><span>1:10</span><span style="flex: 1; height: 5px; border-radius: 3px; background: #4A5058; display: block"><span style="display: block; width: 43%; height: 5px; border-radius: 3px; background: #E3000E"></span></span><span>2:44</span></div>
+</section></div>
+<ol style="flex: 2 1 280px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<li><div style="width: 100%; box-sizing: border-box; min-height: 64px; display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1.5px solid #E4E2E1; border-radius: 12px; background: #FFFFFF; color: #1A1A1A; font-family: inherit; text-align: left; cursor: default">
+<span style="flex: none; width: 32px; height: 32px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid #1A1D21; background: #1A1D21; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.5 10.5 11.5 3.5"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 1.35; font-weight: 700">Üç boyacı: müşteri kimi seçer?</span><span style="font-size: 14px; color: #66615F">İzlendi</span></span>
+<span style="flex: none; font-size: 15px; color: #66615F; font-variant-numeric: tabular-nums">2:41</span>
+</div></li>
+<li><div style="width: 100%; box-sizing: border-box; min-height: 64px; display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1.5px solid #E3000E; border-radius: 12px; background: #FFFFFF; color: #1A1A1A; font-family: inherit; text-align: left; cursor: default">
+<span style="flex: none; width: 32px; height: 32px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid #E3000E; background: #E3000E; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12.5-7.5z"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 1.35; font-weight: 700">Fırsatın tarifi</span><span style="font-size: 14px; color: #66615F">Şimdi oynuyor</span></span>
+<span style="flex: none; font-size: 15px; color: #66615F; font-variant-numeric: tabular-nums">2:44</span>
+</div></li>
+<li><div style="width: 100%; box-sizing: border-box; min-height: 64px; display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1.5px solid #E4E2E1; border-radius: 12px; background: #FFFFFF; color: #1A1A1A; font-family: inherit; text-align: left; cursor: default">
+<span style="flex: none; width: 32px; height: 32px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid #BDB9B7; background: #fff; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="#66615F"><path d="M7 4.5v15l12.5-7.5z"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 1.35; font-weight: 700">Müşterinin bıraktığı ipucu</span><span style="font-size: 14px; color: #66615F">Sırada</span></span>
+<span style="flex: none; font-size: 15px; color: #66615F; font-variant-numeric: tabular-nums">3:00</span>
+</div></li>
+</ol>
+</div>
+<section style="background: #F5F4F3; border-radius: 16px; padding: clamp(20px, 3vw, 28px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-size: 16px; font-weight: 600; color: #3E3A39">İlk oturum bu soruyla açılacak</h2><p style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700; text-wrap: pretty">Üçüncü boyacıyı seçtiren davranışlardan hangisini son müşteri görüşmenizde yaptınız?</p></div>
+<a href="/egitimler/ihtiyac-analizi/ornek/firsat-karti/" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; box-sizing: border-box; padding: 12px 24px; border-radius: 10px; background: #E3000E; color: #FFFFFF; font-size: 16px; font-weight: 700; text-decoration: none; ">Fırsat kartına geç</a>
+</section>
+<p style="margin: 0; font-size: 14px; color: #66615F">Örnek ekran. İsimler, tarihler ve firmalar kurgudur.</p>
+</main>
+</div>
+</div>
+</body>
+</html>
