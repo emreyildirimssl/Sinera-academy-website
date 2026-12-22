@@ -89,7 +89,7 @@ STIL = open(os.path.join(SRC, "stil.css"), encoding="utf-8").read()
 def bas(baslik, aciklama, yol, noindex=False, tracker=True):
     canon = SITE + yol
     robots = '<meta name="robots" content="noindex">\n' if noindex else f'<link rel="canonical" href="{canon}">\n'
-    tr = '<script src="/assets/apollo-tracker-v1.js" defer></script>\n' if tracker else ""
+    tr = '<script src="/assets/apollo-tracker-v1.js" defer></script>\n<script src="/assets/olcum-v1.js" defer></script>\n' if tracker else ""
     return f"""<!doctype html>
 <html lang="tr">
 <head>
