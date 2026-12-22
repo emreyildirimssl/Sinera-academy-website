@@ -14,3 +14,9 @@ Static site for Sinera Sales Lab Academy (Kurucu Firma Programı, v1).
 - E-posta akışı: form `kaynak_aboneleri`'ne ekler → tetikleyici `kaynak-eposta` (Resend) kişiye `/kaynaklar/araclar/?t=<token>` gönderir → `rpc/kaynak_onayla` doğrular → kilitli araç bağlantıları `kaynak-indir` fonksiyonuna döner (dosyalar `kaynak_araclari` tablosunda). Token tarayıcıda saklanır, diğer sayfalarda da kilidi açar.
 - Yeni dosya yükleme: `supabase/scripts/kaynak_yukle.py` (anahtarın özeti `kaynak-yukle` fonksiyonunda).
 - Silme: pg_cron `kaynak-aboneleri-temizlik` her gece `silinecek` tarihi geçenleri siler.
+
+## Ölçüm (Search Console, Google Analytics)
+
+- Search Console doğrulaması `index.html` içindeki `google-site-verification` etiketidir; silinirse doğrulama düşer.
+- Google Analytics 4 (G-KBGQ9XGMX1) `assets/olcum-v1.js` ile, yalnızca ziyaretçi kabul ederse yüklenir. Yeni sayfalara `apollo-tracker-v1.js` satırının yanına eklenir. Anket, harita ve `/kaynaklar/araclar/` sayfalarına eklenmez (gizlilik metni).
+- Olaylar: `basvuru_gonderildi`, `prizma5_kayit`, `arac_istegi`.
