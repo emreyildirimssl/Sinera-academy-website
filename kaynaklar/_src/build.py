@@ -12,7 +12,7 @@ import html, json, os, re, sys, datetime
 KOK = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(KOK, "kaynaklar", "_src")
 SITE = "https://sinerasaleslab.academy"
-JS = "/assets/kaynaklar-v3.js"
+JS = "/assets/kaynaklar-v2.js"
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 TURLER = {
     "arac": ("Araçlar", "Araç", "araclar"),
