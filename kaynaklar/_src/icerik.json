@@ -11,6 +11,16 @@
   },
   {
     "tur": "arac",
+    "slug": "kayip-analizi",
+    "baslik": "Kayıp Analizi Şablonu",
+    "etiket": "PDF · E-postayla",
+    "tarih": "2026-12-22",
+    "ozet": "Kaybedilen önemli bir teklif için satıcı ve yöneticisinin birlikte doldurduğu tek sayfalık form. Kaybın gerekçesini değil, başladığı karar anını bulur; nedeni fırsatta, satıcının kararında ve şirketin işleyişinde ayrı ayrı sınar. Yaklaşık 20 dakika sürer.",
+    "gorsel": "/assets/img/kaynaklar/kayip-analizi.jpg",
+    "kilit": true
+  },
+  {
+    "tur": "arac",
     "slug": "gelisim-haritasi",
     "baslik": "Satış Ekibi Gelişim Haritası",
     "etiket": "Web formu · Kayıt gerekmez",
