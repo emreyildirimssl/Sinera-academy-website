@@ -28,15 +28,10 @@
     var d = $('durum'); if (!d) return;
     d.innerHTML = html; d.className = 'durum' + (uyari ? ' uyari' : ''); d.hidden = false;
   }
-  function izleyici() {
-    var s = document.createElement('script'); s.src = '/assets/apollo-tracker-v1.js'; s.defer = true;
-    document.head.appendChild(s);
-  }
 
   var q = new URLSearchParams(location.search);
   var t = q.get('t'), h = q.get('h');
   if (t || h) history.replaceState(null, '', location.pathname + location.hash);
-  if ($('durum')) izleyici(); // araçlar sayfasında izleyici, kişisel bağlantı adresten silindikten sonra yüklenir
 
   if (h === 'gecersiz' || h === 'bozuk') {
     kapat();
