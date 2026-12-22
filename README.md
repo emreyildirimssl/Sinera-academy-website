@@ -17,5 +17,11 @@ Static site for Sinera Sales Lab Academy (Kurucu Firma Programı, v1).
 
 ## Örnek ekranlar (/egitimler/ihtiyac-analizi/ornek/)
 
-- Hazırlık sayfasının altı ekranlık tıklanabilir örneği. Durağan HTML, betik yok, `noindex`. İsimler ve sonuçlar kurgu; hiçbir şey kaydetmez.
+- Hazırlık sayfasının altı ekranlık tıklanabilir örneği. Durağan HTML, ölçüm dışında betik yok, `noindex`. İsimler ve sonuçlar kurgu; hiçbir şey kaydetmez.
 - Eğitim sayfasındaki iki görsel (`assets/img/egitimler/ornek-*.jpg`) bu ekranların görüntüsüdür. Ekran değişirse görseli de yenileyin; `assets` 7 gün önbellekte kaldığı için dosya adını değiştirin.
+
+## Ölçüm (Search Console, Google Analytics)
+
+- Search Console doğrulaması `index.html` içindeki `google-site-verification` etiketidir; silinirse doğrulama düşer.
+- Google Analytics 4 (G-KBGQ9XGMX1) `assets/olcum-v1.js` ile, yalnızca ziyaretçi kabul ederse yüklenir. Yeni sayfalara `apollo-tracker-v1.js` satırının yanına eklenir. Anket, harita ve `/kaynaklar/araclar/` sayfalarına eklenmez (gizlilik metni).
+- Olaylar: `basvuru_gonderildi`, `prizma5_kayit`, `arac_istegi`.
