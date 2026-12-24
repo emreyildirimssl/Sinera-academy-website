@@ -41,6 +41,8 @@
   if (h === 'gecersiz' || h === 'bozuk') {
     kapat();
     durum('<p><b>Bu bağlantı artık geçerli değil.</b> Sağdaki formdan yeni bir bağlantı isteyebilirsiniz.</p>', true);
+  } else if (h === 'davet') {
+    durum('<p><b>Bu hediye bağlantısı artık açık değil.</b> Aracı sağdaki formdan isteyebilirsiniz; bağlantı e-postanıza gelir.</p>', true);
   } else if (h === 'arac') {
     durum('<p>Seçtiğiniz araç şu anda indirilemiyor. Birazdan tekrar deneyin.</p>', true);
   }
