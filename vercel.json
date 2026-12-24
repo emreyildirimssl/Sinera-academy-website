@@ -80,7 +80,7 @@
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/functions/v1/kaynak-indir"
     },
     {
-      "source": "/hediye/:kod",
+      "source": "/hediye/:kod/",
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/functions/v1/kaynak-indir?d=:kod"
     }
   ]
