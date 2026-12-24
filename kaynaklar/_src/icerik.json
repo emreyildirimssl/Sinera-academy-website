@@ -1,6 +1,16 @@
 [
   {
     "tur": "arac",
+    "slug": "firsat-toplantisi",
+    "baslik": "Fırsat Toplantısı Defteri",
+    "etiket": "Word · E-postayla",
+    "tarih": "2026-12-24",
+    "ozet": "Ekibinizle açık fırsatları konuştuğunuz toplantı için bir akış, yedi soru ve üç karar. Kaç fırsat konuşulacağına, toplantının ne kadar süreceğine ve ne sıklıkla yapılacağına siz karar verirsiniz. Word dosyası olarak gelir; soruları kendi ekibinize göre değiştirebilirsiniz.",
+    "gorsel": "/assets/img/kaynaklar/firsat-toplantisi.jpg",
+    "kilit": true
+  },
+  {
+    "tur": "arac",
     "slug": "hedef-sablonu",
     "baslik": "Satış Hedefi Belirleme Şablonu",
     "etiket": "Excel · E-postayla",
