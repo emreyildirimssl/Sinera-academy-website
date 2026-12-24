@@ -23,7 +23,7 @@ Static site for Sinera Sales Lab Academy (Kurucu Firma Programı, v1).
 
 ## Söz Satış Yöneticisinde konuk sayfası (/soz/?k=<token>)
 
-- Menüde, site haritasında ve aramada yok. Her konuk için `soz_konuklari` tablosuna bir satır eklenir (`ad`, `unvan`, istenirse `hitap`); bağlantı `https://sinerasaleslab.academy/soz/?k=<token>`.
+- Menüde, site haritasında ve aramada yok. Her konuk için `soz_konuklari` tablosuna bir satır eklenir (`ad`, `unvan`, `hitap`; `hitap` her konukta davetteki gibi "Ayşe Hanım" / "Ahmet Bey" yazılır, boş kalırsa sayfa yalnızca ilk adı kullanır); bağlantı `https://sinerasaleslab.academy/soz/?k=<token>`.
 - İki adım, aynı bağlantı: konuk soruları yanıtlar (cevap başına 80 kelime) → `select soz_hazirla('<id>', 'ortak cevap', '{"karar": "...", "fiyat": "..."}')` düzenlenmiş metni yükler → konuk bağlantıyı yeniden açınca son hali okuyup onaylar (80 kelime burada yalnızca öneri). `hazir` dolu ve `gonderildi_at` dolu ise metin onaylıdır. Konuğa kendiliğinden haber gitmez, bağlantıyı yeniden göndermek gerekir.
 - Anon tabloya erişemez; yalnızca `soz_ac`, `soz_taslak`, `soz_gonder` fonksiyonları, bağlantıdaki kodla. Fotoğraf `soz_foto(yonetim_token)` ile base64 alınır; bu kod konuğa verilmez.
 - Yayına hazırlarken `kilit_at` doldurulur (konuk artık değiştiremez); yayımlanınca `yayin_at` doldurulur ve `silinecek` boşaltılır, yoksa kayıt gece silinir.
