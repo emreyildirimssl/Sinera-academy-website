@@ -90,6 +90,10 @@
     {
       "source": "/sb/rest/v1/rpc/soz_gonder/",
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/rpc/soz_gonder"
+    },
+    {
+      "source": "/hediye/:kod/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/functions/v1/kaynak-indir?d=:kod"
     }
   ]
 }
