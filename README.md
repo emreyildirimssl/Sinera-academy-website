@@ -15,6 +15,11 @@ Static site for Sinera Sales Lab Academy (Kurucu Firma Programı, v1).
 - Yeni dosya yükleme: `supabase/scripts/kaynak_yukle.py` (anahtarın özeti `kaynak-yukle` fonksiyonunda).
 - Silme: pg_cron `kaynak-aboneleri-temizlik` her gece `silinecek` tarihi geçenleri siler.
 
+## Örnek ekranlar (/egitimler/ihtiyac-analizi/ornek/)
+
+- Hazırlık sayfasının altı ekranlık tıklanabilir örneği. Durağan HTML, ölçüm dışında betik yok, `noindex`. İsimler ve sonuçlar kurgu; hiçbir şey kaydetmez.
+- Eğitim sayfasındaki iki görsel (`assets/img/egitimler/ornek-*.jpg`) bu ekranların görüntüsüdür. Ekran değişirse görseli de yenileyin; `assets` 7 gün önbellekte kaldığı için dosya adını değiştirin.
+
 ## Ölçüm (Search Console, Google Analytics)
 
 - Search Console doğrulaması `index.html` içindeki `google-site-verification` etiketidir; silinirse doğrulama düşer.
