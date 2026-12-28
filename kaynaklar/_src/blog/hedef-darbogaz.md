@@ -3,6 +3,7 @@ baslik: 2027 hedefi belli. Peki sahada tutar mı?
 tarih: 2026-12-21
 ozet: Hedef ile kapasite arasındaki fark, iki rakamın ortalaması alınarak kapanmaz. Önce açığın huninin hangi aşamasında doğduğunu bulmak, sonra onu hangi aksiyonun kapatacağını yazmak gerekir.
 gorsel: /assets/img/kaynaklar/hedef-sablonu.jpg
+og: hedef-darbogaz
 arac: hedef-sablonu
 cta: Bu yazıdaki hesapların hepsi tek bir Excel dosyasında: yukarıdan aşağı hedef, satıcı satıcı kapasite, ters huni, karşılama oranları, aksiyon planı ve aylık takip. Örnek verilerle dolu gelir; kendi rakamlarınızı girdiğinizde darboğaz ve kapatılacak açık kendiliğinden çıkar.
 ---

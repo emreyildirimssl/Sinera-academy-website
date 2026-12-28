@@ -25,3 +25,9 @@ Static site for Sinera Sales Lab Academy (Kurucu Firma Programı, v1).
 - Search Console doğrulaması `index.html` içindeki `google-site-verification` etiketidir; silinirse doğrulama düşer.
 - Google Analytics 4 (G-KBGQ9XGMX1) `assets/olcum-v1.js` ile, yalnızca ziyaretçi kabul ederse yüklenir. Yeni sayfalara `apollo-tracker-v1.js` satırının yanına eklenir. Anket, harita ve `/kaynaklar/araclar/` sayfalarına eklenmez (gizlilik metni).
 - Olaylar: `basvuru_gonderildi`, `prizma5_kayit`, `arac_istegi`.
+
+## Bağlantı önizleme görselleri (og:image)
+
+- LinkedIn ve WhatsApp önizlemesindeki görseller `assets/img/og/*-v1.jpg` (1200x627), `node assets/img/og/_src/build.js` ile üretilir (Playwright gerekir).
+- Yeni sayfaya `og:image` etiketini tam adresle ekleyin. Görsel değişirse dosya adındaki sürümü artırın; LinkedIn önizlemeyi önbellekte tutar.
+- Blog yazısında görsel adı `og:` alanıyla verilir; verilmezse `araclar` kullanılır.
