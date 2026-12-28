@@ -78,6 +78,10 @@ def page(title, style, body, extra_head='', scripts=''):
 <meta property="og:description" content="{DESC}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="https://sinerasaleslab.academy/assets/img/og/ana-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Satış eğitimi, satış performansına dönüşmeli.">
 <link rel="icon" href="/assets/img/favicon.png">
 {extra_head}<style>
 {style.strip()}

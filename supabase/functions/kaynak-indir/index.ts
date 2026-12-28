@@ -81,6 +81,7 @@ Deno.serve(async (req) => {
     .select("dosya_adi, mime, icerik")
     .eq("slug", a)
     .eq("aktif", true)
+    .eq("abonelere", true)
     .maybeSingle();
   if (!arac) return page("arac", 404);
 

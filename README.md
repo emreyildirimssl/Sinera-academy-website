@@ -15,6 +15,11 @@ Static site for Sinera Sales Lab Academy (Kurucu Firma Programı, v1).
 - Yeni dosya yükleme: `supabase/scripts/kaynak_yukle.py` (anahtarın özeti `kaynak-yukle` fonksiyonunda).
 - Silme: pg_cron `kaynak-aboneleri-temizlik` her gece `silinecek` tarihi geçenleri siler.
 
+## Örnek ekranlar (/egitimler/ihtiyac-analizi/ornek/)
+
+- Hazırlık sayfasının altı ekranlık tıklanabilir örneği. Durağan HTML, ölçüm dışında betik yok, `noindex`. İsimler ve sonuçlar kurgu; hiçbir şey kaydetmez.
+- Eğitim sayfasındaki iki görsel (`assets/img/egitimler/ornek-*.jpg`) bu ekranların görüntüsüdür. Ekran değişirse görseli de yenileyin; `assets` 7 gün önbellekte kaldığı için dosya adını değiştirin.
+
 ## Ölçüm (Search Console, Google Analytics)
 
 - Search Console doğrulaması `index.html` içindeki `google-site-verification` etiketidir; silinirse doğrulama düşer.
@@ -28,3 +33,9 @@ Static site for Sinera Sales Lab Academy (Kurucu Firma Programı, v1).
 - Anon tabloya erişemez; yalnızca `soz_ac`, `soz_taslak`, `soz_gonder` fonksiyonları, bağlantıdaki kodla. Fotoğraf `soz_foto(yonetim_token)` ile base64 alınır; bu kod konuğa verilmez.
 - Yayına hazırlarken `kilit_at` doldurulur (konuk artık değiştiremez); yayımlanınca `yayin_at` doldurulur ve `silinecek` boşaltılır, yoksa kayıt gece silinir.
 - Gönderimde `soz-bildir` iletisim@ adresine kişisel veri içermeyen bir e-posta atar.
+
+## Bağlantı önizleme görselleri (og:image)
+
+- LinkedIn ve WhatsApp önizlemesindeki görseller `assets/img/og/*-v1.jpg` (1200x627), `node assets/img/og/_src/build.js` ile üretilir (Playwright gerekir).
+- Yeni sayfaya `og:image` etiketini tam adresle ekleyin. Görsel değişirse dosya adındaki sürümü artırın; LinkedIn önizlemeyi önbellekte tutar.
+- Blog yazısında görsel adı `og:` alanıyla verilir; verilmezse `araclar` kullanılır.

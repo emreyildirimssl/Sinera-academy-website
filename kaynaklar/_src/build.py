@@ -86,7 +86,7 @@ def yazi_oku(yol):
 STIL = open(os.path.join(SRC, "stil.css"), encoding="utf-8").read()
 
 
-def bas(baslik, aciklama, yol, noindex=False, tracker=True):
+def bas(baslik, aciklama, yol, noindex=False, tracker=True, og="araclar"):
     canon = SITE + yol
     robots = '<meta name="robots" content="noindex">\n' if noindex else f'<link rel="canonical" href="{canon}">\n'
     tr = '<script src="/assets/apollo-tracker-v1.js" defer></script>\n<script src="/assets/olcum-v1.js" defer></script>\n' if tracker else ""
@@ -101,6 +101,10 @@ def bas(baslik, aciklama, yol, noindex=False, tracker=True):
 <meta property="og:description" content="{e(aciklama)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
+<meta property="og:image" content="{SITE}/assets/img/og/{og}-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="{e(baslik)}">
 <meta property="og:url" content="{canon}">
 {robots}<link rel="icon" href="/assets/img/favicon.png">
 <link rel="preload" href="/assets/fonts/m-latin-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -239,7 +243,7 @@ def yazi_sayfasi(y, araclar):
 <a class="cta" href="/kaynaklar/araclar/#kayit" data-kilit="{e(arac['slug'])}">Aracı e-postanıza gönderelim</a>
 </div>
 """
-    sayfa = bas(y["baslik"], y["ozet"], yol) + f"""<section class="hero yazi"><div class="in">
+    sayfa = bas(y["baslik"], y["ozet"], yol, og=y.get("og", "araclar")) + f"""<section class="hero yazi"><div class="in">
 <p class="kirinti"><a href="/">Ana sayfa</a> <span>›</span> <a href="/kaynaklar/">Kaynaklar</a> <span>›</span> <a href="/kaynaklar/blog/">Blog</a></p>
 <h1>{e(y['baslik'])}</h1>
 <p class="meta">{tarih_tr(y['tarih'])} · Emre Yıldırım</p>
