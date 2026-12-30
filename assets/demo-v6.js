@@ -6,6 +6,7 @@
   // s: koç, g: Gizem, alinti: koçun önerdiği mesaj, saat: gün içi ayraç,
   // görev ekranı: durum (görev metni), m: yapay zekâ müşterisi, t: Gizem'in müşteriye yazdığı, olay, ozet
   // Bir mesaja eklenen alanlar: anlat (yazışmanın üstündeki anlatım), d (dosyaya yazılan kayıt [tür, metin]),
+  // kart: koçun verdiği şablon, satir: [soru, cevap]
   // seri / ekip / tas / kilavuz (yalnız dosyada görünür), eureka (koçun gözleri)
   var DURAKLAR = [
     { gun: 1, ad: 'Tanışma', adim: [
@@ -44,22 +45,24 @@
       { s: 'Üç görevi de bitirdin. Bakmadan önce sorayım: sence hangisi iyi gitti, hangisinde zorlandın?' },
       { g: 'Genel müdürü aradığım görev iyiydi, dosya istedi. Müzakerede zorlandım.' },
       { s: 'Tersi çıktı. Müzakerede bir şey vermeden önce hep karşılığını istedin. Telefon görevinin sonunda ise elinde bir görüşme yok.', d: ['Güçlü yanı', 'Müzakerede bir şey vermeden önce karşılığını istiyor.'] },
-      { tablo: [['Neden aradığını söyledi', 'Ürünü anlattı. Gece vardiyasından hiç söz etmedi.'], ['Müşteri “dosya gönderin” dedi', 'Kabul etti, kampanyayı da ekledi.'], ['Müşterinin bir dakikası kaldı', '“Haftaya ararım” dedi. Gün ve saat önermedi.']], bas: ['İlk görevde bakılan anlar', 'Gizem ne yaptı?'], alt: 'Sonuç, Gizem’in her cümlesinden değil, bu anlardaki kararlarından çıkar.' },
+      { tablo: [['Neden aradığını söyledi', 'Ürünü anlattı. Gece vardiyasının neyi değiştirdiğini sormadı.'], ['Müşteri “bizde sistem var, dosya gönderin” dedi', 'Mevcut sistemi sormadı, dosyayı göndermeyi kabul etti.'], ['Müşterinin bir dakikası kaldı', '“Haftaya ararım” dedi. Gün ve saat önermedi.']], bas: ['İlk görevde bakılan anlar', 'Gizem ne yaptı?'], alt: 'Sonuç, Gizem’in her cümlesinden değil, bu anlardaki kararlarından çıkar.' },
       { g: 'Dosya isteyince ilgilendi sandım.' },
       { s: 'Makarna fabrikasında fabrika müdürüne ulaşmak için bugüne kadar ne yaptın?' },
       { g: 'Bakım müdürüne dosya gönderdim, ona iletsin diye.' },
-      { s: 'Orada da dosya gitti, görüşme olmadı. İlk konumuz bu olsun.', d: ['Üzerinde çalıştığı konu', 'Aday yanıtını yönetme: “Dosya gönderin” cevabını günü ve saati belli bir görüşmeye çevirmek.'], anlat: 'Gizem’in ilk konusu belli oldu: Aday yanıtını yönetme (Yeni Müşteri Kazanma ve Randevu Alma).' }
+      { s: 'Orada da dosya gitti, görüşme olmadı. İlk konumuz bu olsun.', d: ['Üzerinde çalıştığı konu', 'Aday yanıtını yönetme: “Dosya gönderin” diyen müşteriye görüşmek için gerçek bir neden vermek.'], anlat: 'Gizem’in ilk konusu belli oldu: Aday yanıtını yönetme (Yeni Müşteri Kazanma ve Randevu Alma).' }
     ] },
     { gun: 12, ad: 'Mikro eğitim', adim: [
       { s: 'Klima bakımı satıyorsun, bir otelin genel müdürünü aradın. “Dosya gönderin, bakarız” dedi. Ne dersin?', anlat: '15 dakikalık ders: Aday yanıtını yönetme (Yeni Müşteri Kazanma ve Randevu Alma).' },
-      { g: '“Hemen gönderiyorum, haftaya ararım.”' },
-      { s: 'Dosya eline geçince seninle görüşmesi için bir neden kalmaz. Başka bir satıcı şöyle demiş: “Getireyim, işinize yarayan iki sayfaya birlikte bakalım. Perşembe 10.00 uygun mu?” Klimayı hiç anlatmamış. Sence o telefonda ne satmış?' },
-      { g: 'Görüşmeyi.' },
-      { s: 'Evet. İlk telefonda toplantıyı sat, ürünü değil. Peki makarna fabrikasının müdürü sana neden yirmi dakika ayırsın?' },
-      { g: 'Altı hattın bakımını tek sözleşmede topluyoruz.' },
-      { s: 'Bu yine ürün. Bakım müdürü sana hatlarla ilgili ne anlatmıştı?' },
-      { g: 'Geçen ay bir hat altı saat durmuş. “Bunun tekrar etmemesini konuşmak istiyorum” derim.' },
-      { s: 'Bunun için vakit ayırır. Aramadan önce bakım müdürüne haber ver, onu atlamış gibi görünme. Önümüzdeki haftanın saha görevi bu: ara, günü ve saati sen öner.', d: ['Saha görevi', 'Fabrika müdürünü arayacak, altı saatlik duruşu konuşmak için gün ve saat önerecek.'] }
+      { g: '“Göndereyim, ama gelip anlatsam daha iyi olur.”' },
+      { s: 'Müdür neden kabul etsin? Dosyada yazanı bir de senden dinlemek istemez. Görüşmede, dosyada olmayan ne var?' },
+      { g: 'Belki indirim konuşuruz.' },
+      { s: 'Onu satın almayla da konuşur. Başka bir satıcı otele şunu sormuş: “Geçen ağustos klima arızası yüzünden kaç oda satamadınız?” Müdür bilmiyormuş. O rakam satıcının dosyasında yok, otelin kendi kayıtlarında var.' },
+      { g: 'Rakamı birlikte çıkarmak için görüşmüşler yani.' },
+      { s: 'Evet. Otel klima bakımını almasa bile o rakamı öğrenecekti, müdür bunun için vakit ayırdı. “Toplantıyı sat, ürünü değil” bu demek. Makarna fabrikasının müdürü kendi hatları hakkında neyi bilmek ister ama bilmiyordur?' },
+      { g: 'Geçen ay bir hat altı saat durmuş. Bunun kaça mal olduğunu.' },
+      { s: 'Bunu ilk arama kartına yazalım. Soruları ben koydum, cevapları sen doldur.' },
+      { kart: 'İlk arama kartı', kim: 'Makarna fabrikası için Gizem doldurdu', satir: [['Kimi arıyorum, neden onu?', 'Fabrika müdürü. Kararı o veriyor.'], ['Yakın zamanda ne oldu?', 'Bir hat altı saat durdu.'], ['Bilmek isteyip bilmediği rakam ne?', 'Bu duruşun fabrikaya maliyeti.'], ['“Dosya gönderin” derse?', 'Dosyada bizim fiyatımız var, onun maliyeti yok.'], ['Bizden almazsa elinde ne kalır?', 'Kendi duruş maliyeti.'], ['Görüşmeye başka kim gelmeli?', 'Henüz bilmiyorum.']] },
+      { s: 'Son satırı aramadan sonra doldururuz. Önce bakım müdürüne haber ver, onu atlamış gibi görünme. Önümüzdeki haftanın saha görevi bu.', d: ['Saha görevi', 'Fabrika müdürünü arayacak, altı saatlik duruşun kaça mal olduğunu soracak.'] }
     ] },
     { gun: 15, ad: 'Yöneticiye haftalık not', yonetici: 1, adim: [
       { mektup: ['Tolga Bey, günaydın. 25 satıcınızın 22’si üç görevini bitirdi, kalan üçü bu hafta tamamlıyor. Ekibin en çok gelişebileceği konu Fırsat Değerlendirme: 22 satıcının 14’ü bu konuda Gelişen düzeyinde.', 'Bu hafta sizden bir ricam var: fırsat toplantısında konuştuğunuz her fırsat için “Son iki haftada müşteri ne yaptı?” diye sorun. “İki kez aradım” diyen satıcı kendi yaptığını anlatıyordur, müşterinin attığı adımı değil. Bu soruyu sizden duyarlarsa daha çabuk alışırlar.', 'Sinera'], anlat: 'Satış müdürü Tolga Bey her pazartesi böyle bir not alıyor. Gizem’in koçla yazıştıkları notta yer almaz.' }
@@ -67,23 +70,23 @@
     { gun: 16, ad: 'Saha koçluğu', adim: [
       { saat: '08.40', anlat: 'Gizem derste öğrendiğini bugün gerçek müşteride deniyor.' },
       { g: 'Günaydın. Bakım müdürüyle konuştum, “ara, iyi olur” dedi. 10.00’da fabrika müdürünü arıyorum.' },
-      { s: 'Günü ve saati sen önerecektin. Ne diyeceksin?' },
-      { g: 'Perşembe 14.00.' },
-      { s: 'Dosya isterse?' },
-      { g: '“Getireyim, birlikte bakalım” derim.' },
+      { s: 'Dosya isterse ne diyeceksin?' },
+      { g: 'Karta yazdığımı: “Dosyada bizim fiyatımız var, o duruşun size maliyeti yok.”' },
       { s: 'Tamam. Akşam nasıl geçtiğini sorarım.' },
       { saat: '17.30' },
       { s: 'Sabah fabrika müdürünü arayacağını yazmıştın. Ne oldu?' },
-      { g: 'Önce “dosya gönderin” dedi. Altı saatlik duruşu konuşmak istediğimi söyledim, perşembe 14.00’e yirmi dakika verdi.', d: ['Denedi', 'Fabrika müdüründen randevu aldı: perşembe 14.00, yirmi dakika.'] },
-      { s: 'Dosya göndermeden randevuyu aldın. Perşembe teklifi açmadan önce o duruşun fabrikaya kaça mal olduğunu sor. Rakamı sen tahmin etme, o söylesin.', seri: '1 hafta' },
-      { g: 'Sorarım.', d: ['Verdiği söz', 'Teklifi açmadan önce duruşun maliyetini soracak.'] }
+      { g: 'Önce “dosya gönderin” dedi. Duruşun kaça mal olduğunu sordum, biraz sustu, “kimse hesaplamadı” dedi. Perşembe 14.00’te birlikte çıkaracağız.', d: ['Denedi', 'Fabrika müdürüne duruşun maliyetini sordu. Perşembe 14.00’te birlikte hesaplayacaklar.'] },
+      { s: 'Sorduğun soru işe yaradı. Şimdi kartın son satırı: hesap için fabrikadan kimlerin bilgisi gerekiyor?', seri: '1 hafta' },
+      { g: 'Üretim kaybı için vardiya amiri, marketin kestiği ceza için muhasebe.' },
+      { s: 'Müdürden ikisini de perşembeye çağırmasını iste. Onlar da hazırlanıp gelirse müdür bu işi ciddiye alıyor demektir. Kimseyi çağırmazsa bunu da bilmiş olursun.' },
+      { g: 'Bugün ararım.', d: ['Verdiği söz', 'Fabrika müdüründen vardiya amirini ve muhasebeyi perşembeye çağırmasını isteyecek.'] }
     ] },
     { gun: 26, ad: 'Kendi taktik kılavuzu', adim: [
-      { g: 'Bugün bir süt fabrikasının genel müdürünü ilk kez aradım. Broşür istedi. “Getireyim, birlikte bakalım” dedim, pazartesi 11.00’e randevu verdi.', d: ['Denedi', 'Süt fabrikasının genel müdüründen, hatırlatma olmadan randevu aldı.'] },
-      { s: 'Derste otelin müdürüne “hemen gönderiyorum” diyordun. Ne değişti?' },
-      { g: 'Dosya isteyince işim bitti sanıyordum. Şimdi dosyayı görüşme istemek için kullanıyorum.' },
-      { s: 'Bu kez ben hatırlatmadan yaptın. Kılavuzuna bir sayfa açalım: müşteri “dosya gönderin” deyince ne diyorsun? Kendi cümlenle yaz.', seri: '2 hafta', tas: '“Dosya gönderin” diyen müşteriden ilk kez hatırlatma olmadan randevu aldın.', eureka: 1 },
-      { g: '“Getireyim, işinize yarayan kısma birlikte bakalım. Salı 10.00 uygun mu?”', kilavuz: '“Dosya gönderin” diyen müşteriye ne denir', anlat: 'Gizem’in kendi satış taktikleri kılavuzuna yeni bir sayfa eklendi. İlk konusu kapandı.' }
+      { g: 'Bugün bir süt fabrikasının genel müdürünü ilk kez aradım. “Broşür gönderin” dedi. Dolum hattını ürün değiştirirken yıkamanın yılda kaç saat üretim götürdüğünü sordum, “hiç toplamadık” dedi. Pazartesi üretim müdürüyle birlikte toplayacağız.', d: ['Denedi', 'Süt fabrikasının genel müdürüne, hatırlatma olmadan kendi hazırladığı soruyu sordu.'] },
+      { s: 'O soruyu nereden buldun?' },
+      { g: 'Sitelerinde on iki çeşit ürün vardı. Hattı sık sık yıkıyorlardır diye düşündüm.' },
+      { s: 'Bu kez ben hatırlatmadan yaptın. İlk arama kartını kılavuzuna taşıyalım. En başına, aramadan önce kendine sorduğun soruyu yaz, kendi cümlenle.', seri: '2 hafta', tas: 'Görüşme nedenini ilk kez hatırlatma olmadan kendin hazırladın.', eureka: 1 },
+      { g: '“Bu müşteri kendi işinde hangi rakamı bilmek ister ama bilmez? Cevap bizim broşürde yazıyorsa başka soru bul.”', kilavuz: 'İlk arama kartı: müşterinin bilmediği rakam', anlat: 'İlk arama kartı, Gizem’in kendi satış taktikleri kılavuzuna girdi. İlk konusu kapandı.' }
     ] },
     { gun: 43, ad: 'Kurula ROI sayfası', adim: [
       { g: 'Fabrika müdürü teklifi beğendi, yönetim kuruluna götürecek. Kurul ne zaman toplanıyor diye sordum, “bayramdan sonra” dedi.' },
@@ -93,10 +96,11 @@
       { g: '“Buna neden 900 bin lira verelim?”' },
       { s: 'Teklifinde bunun cevabı var mı?' },
       { g: 'Yok. Parça listesi ve fiyat var.' },
-      { s: 'Duruşun fabrikaya kaça mal olduğunu soracaktın. Müdür ne dedi?', anlat: 'Koç, yatırımın geri dönüşünü (ROI) müşterinin kendi rakamlarıyla hesaplatıyor.' },
-      { g: '400 bin lira. Üretim kaybı var, market zinciri de geç teslimat için ceza kesmiş. Geçen yıl üç kez durmuş.' },
-      { s: 'Üçü de aynı sürdüyse 1 milyon 200 bin lira eder, sözleşme ise 900 bin. Ama aynı sürdüğünü bilmiyoruz. Toplamı fabrika müdürüyle birlikte çıkar. Bütün duruşları önleyeceğini de yazma, buna söz veremeyiz.' },
-      { g: 'Tek sayfa yapayım: geçen yılki duruşlar, maliyetleri, sözleşmenin bedeli.', d: ['Verdiği söz', 'Kurul için ROI sayfasını fabrika müdürüyle birlikte hazırlayacak.'], seri: '4 hafta', ekip: 'Ekipten 21 satıcı bu hafta sahada denedi, hedef 20’ydi.' }
+      { s: 'Altı saatlik duruş için fabrikada birlikte çıkardığınız rakam neydi?', anlat: 'Koç, yatırımın geri dönüşünü (ROI) müşterinin kendi rakamlarıyla hesaplatıyor.' },
+      { g: '400 bin lira. Üretim kaybı var, market zinciri de geç teslimat için ceza kesmiş. Ama hat geçen yıl üç kez durmuş, biz yalnız sonuncusunu hesapladık.' },
+      { s: 'Üçü de aynı sürdüyse 1 milyon 200 bin lira eder, sözleşme ise 900 bin. Ama aynı sürdüğünü bilmiyoruz. Sana kurul için ROI kartı bırakıyorum, bildiklerimizi yazdım.' },
+      { kart: 'Kurul için ROI kartı', kim: 'Boş kalanları Gizem ve fabrika müdürü tamamlayacak', satir: [['Geçen yıl kaç duruş oldu?', '3'], ['Her biri kaça mal oldu?', 'Biri 400 bin lira. Diğer ikisi hesaplanacak.'], ['Rakamı müşteride kim doğruladı?', '400 bini muhasebe doğruladı. Diğerleri sorulacak.'], ['Sözleşmenin yıllık bedeli?', '900 bin lira'], ['Neye söz vermiyoruz?', 'Bütün duruşları önleyeceğimize.']] },
+      { g: 'Boşlukları fabrika müdürüyle doldururum, kurula bu tek sayfa gider.', d: ['Verdiği söz', 'Kurul için ROI sayfasını fabrika müdürüyle birlikte hazırlayacak.'], seri: '4 hafta', ekip: 'Ekipten 21 satıcı bu hafta sahada denedi, hedef 20’ydi.' }
     ] },
     { gun: 57, ad: 'Yoğun hafta', adim: [
       { saat: '08.30', anlat: 'Gizem yoğun bir hafta geçirdi, koçla hiç konuşmadı. Bu sabah koç ona yazıyor.' },
@@ -120,15 +124,23 @@
     { gun: 90, ad: 'Yeniden ölçüm', adim: [
       { durum: 'Dağıtım firmalarına araç takip sistemi kuran bir firmada satıcısınız. Damacana su dağıtan bir firmanın genel müdürü Aylin Hanım’ı ilk kez arıyorsunuz. Firmanın geçen ay ikinci bir şehirde dağıtıma başladığını biliyorsunuz, başka bilginiz yok.', kim: 'Aylin Hanım’ı yapay zekâ canlandırıyor.', anlat: 'Gizem, ilk görevine benzeyen yeni bir görev çözüyor.' },
       { m: 'Buyurun, iki dakikam var.', ad: 'Aylin Hanım' },
-      { t: 'Merhaba Aylin Hanım. Geçen ay ikinci şehirde dağıtıma başlamışsınız. Geciken teslimatları iki şehirde nasıl takip ettiğinizi konuşmak için arıyorum.' },
-      { m: 'Bir şekilde takip ediyoruz. Siz bir dosya gönderin, bakarız.', ad: 'Aylin Hanım' },
-      { t: 'Getireyim, işinize yarayan kısma yirmi dakika birlikte bakalım. Salı 10.00 uygun mu?' },
-      { m: 'Salı olmaz, çarşamba sabah olur.', ad: 'Aylin Hanım' },
-      { t: 'Çarşamba 09.30’da oradayım. Dağıtımdan sorumlu arkadaşınız da katılabilir mi?' },
-      { m: 'Olur, operasyon müdürüne söylerim.', ad: 'Aylin Hanım' },
-      { anlat: 'Görev bitti. Koç, ilk ölçümle bugünü karşılaştırıyor.', s: 'İlk görevinle bugünkünü yan yana koydum. İlk seferinde ürünü anlatmış, dosya gönderip kapatmıştın. Bugün ürünü hiç anlatmadın. Görüşmenin günü, saati ve kimin katılacağı belli.' },
+      { t: 'Merhaba Aylin Hanım. Geçen ay ikinci şehirde dağıtıma başlamışsınız. Orada bir damacanayı kapıya götürmek, ilk şehre göre size ne kadar pahalıya geliyor?' },
+      { m: 'Pahalıdır tabii, yeni girdik. Siz araç takip satıyorsunuz, değil mi? Dosyanızı gönderin, bakarız.', ad: 'Aylin Hanım' },
+      { t: 'Gönderirim. Ama aradaki farkı dosyamda bulamazsınız, o sizin teslimat listelerinizde.' },
+      { m: 'Biz iki yıl önce bu cihazlardan taktırdık. Şoförler söktü, paramız çöpe gitti.', ad: 'Aylin Hanım' },
+      { t: 'Neden söktüler?' },
+      { m: '“Bizi gözetliyorsunuz” dediler. Kimse onlara cihazın ne işe yarayacağını anlatmamıştı.', ad: 'Aylin Hanım' },
+      { t: 'O zaman önce cihazın size gerekip gerekmediğine bakalım. İki şehirden birer haftalık teslimat listesi yeter, teslimat başına maliyeti birlikte çıkarırız. Fark küçükse almayın derim.' },
+      { olay: 'Aylin Hanım’ın ortağı odaya giriyor ve “Bu ay yeni harcama yok” diyor.' },
+      { m: 'Duydunuz, bu ay para çıkmıyor.', ad: 'Aylin Hanım' },
+      { t: 'Bu ay sizden para istemiyorum, iki liste istiyorum. Yeni şehirde teslimat başına kazanıyor musunuz, kaybediyor musunuz, onu görürsünüz.' },
+      { m: 'Bunu ben de merak ediyorum. Listeler operasyon müdüründe. Çarşamba 09.30’da gelin, listeleri o getirsin.', ad: 'Aylin Hanım' },
+      { ozet: 'Aylin Hanım görüşmeyi neden kabul etti?', yanit: 'Yeni şehirde para kazanıp kazanmadığını bilmiyor. Bizden bir şey almasa da bunu öğrenecek.' },
+      { anlat: 'Görev bitti. Koç, ilk görevle bugünkünü karşılaştırıyor.', s: 'İlk görevinle bugünkünü yan yana koydum.' },
+      { tablo: [['Neden aradı', 'Ürünü anlattı.', 'Müşterinin bilmediği bir maliyeti sordu.'], ['İtiraz gelince', '“Bizde sistem var” sözünün üzerinde durmadı.', 'Şoförlerin cihazı neden söktüğünü sordu.'], ['Müşteri ne verdi', 'Hiçbir şey.', 'Teslimat listelerini ve operasyon müdürünün zamanını.']], bas: ['Bakılan an', '3. gün', '90. gün'] },
+      { s: 'En çok son satıra bak. Müşteri görüşmeye kendi verisiyle geliyor. Bunu yapan müşteri, sana nazik davranmak için randevu vermiyordur.' },
       { tablo: [['Randevu Alma', 'Gelişen', 'Yetkin'], ['Fırsat Değerlendirme', 'Gelişen', 'Gelişen'], ['Müzakere', 'Yetkin', 'Yetkin']], bas: ['Konu', 'İlk ölçüm', '90. gün'], duzey: 1 },
-      { s: 'Fırsat değerlendirmede yerin aynı. İlk görüşme için artık tarih alıyorsun, ama verdiğin tekliflerde müşterinin ne zaman karar vereceğini çoğu zaman sormuyorsun. Sonraki dönemin ilk konusu bu olsun mu?' },
+      { s: 'Fırsat değerlendirmede yerin aynı. İlk görüşmeyi iyi kuruyorsun, ama verdiğin tekliflerde müşterinin ne zaman karar vereceğini çoğu zaman sormuyorsun. Sonraki dönemin ilk konusu bu olsun mu?' },
       { g: 'Olsun. İki teklifim tam bu yüzden bekliyor.', d: ['Üzerinde çalıştığı konu', 'Fırsat değerlendirme: verdiği teklifte müşterinin karar tarihini öğrenmek.'], seri: '5 hafta', tas: 'Randevu Alma’da Yetkin düzeye çıktın.', anlat: 'Gizem’in 90 günü burada bitiyor. Randevu almada Yetkin düzeye çıktı, sıradaki konusu fırsat değerlendirme.' }
     ] },
     { gun: 92, ad: 'Yöneticiye dönem raporu', yonetici: 1, adim: [
@@ -191,6 +203,11 @@
       e = el('div', 'mektup');
       a.mektup.forEach(function (p) { e.append(p.tablo ? ciz(p) : el('p', '', p)); });
       if (a.cta) e = ctaEkle(e);
+    } else if (a.kart) {
+      e = el('div', 'kart');
+      var liste = el('dl');
+      a.satir.forEach(function (r) { liste.append(el('dt', '', r[0]), el('dd', '', r[1])); });
+      e.append(el('p', 'kart-b', a.kart), el('p', 'kart-kim', a.kim), liste);
     } else if (a.tablo) {
       e = el('div', 'tablo-k');
       var tb = el('table', 'tablo' + (a.duzey ? ' duzey' : ''));
@@ -223,7 +240,7 @@
   }
 
   function dosyaCiz(yeni) {
-    var seri = 'Henüz başlamadı', ekip = '', is = '', guclu = '', konu = '', kayit = [], taslar = [], sayfalar = [];
+    var seri = 'Henüz başlamadı', ekip = '', is = '', guclu = '', konu = '', kayit = [], taslar = [], sayfalar = [], kartlar = [];
     for (var i = 0; i <= durak; i++) {
       DURAKLAR[i].adim.slice(0, i < durak ? undefined : adim).forEach(function (a) {
         if (a.seri) seri = a.seri;
@@ -231,6 +248,7 @@
         else if (a.seri) ekip = '';
         if (a.tas) taslar.push([DURAKLAR[i].gun, a.tas]);
         if (a.kilavuz) sayfalar.push(a.kilavuz);
+        if (a.kart) kartlar.push(a.kart);
         if (!a.d) return;
         if (a.d[0] === 'Takip edilen iş') is = a.d[1];
         else if (a.d[0] === 'Güçlü yanı') guclu = a.d[1];
@@ -254,7 +272,7 @@
       if (!satirlar.length) return;
       var ul = el('ul');
       satirlar.forEach(function (r) {
-        var li = el('li', yeni && (r[1] === yeni.tas || r[1] === yeni.kilavuz || (yeni.d && r[1] === yeni.d[1])) ? 'yeni' : '');
+        var li = el('li', yeni && (r[1] === yeni.tas || r[1] === yeni.kilavuz || r[1] === yeni.kart || (yeni.d && r[1] === yeni.d[1])) ? 'yeni' : '');
         if (r[0]) li.append(el('small', '', r[0]));
         li.append(r[1]);
         ul.append(li);
@@ -264,6 +282,7 @@
     bolum('Üzerinde çalıştığı konu', konu);
     liste('Kilometre taşları', taslar.map(function (t) { return [t[0] + '. gün', t[1]]; }));
     liste('Kendi satış taktikleri kılavuzu', sayfalar.map(function (t) { return ['', t]; }));
+    liste('Koçtan aldığı kartlar', kartlar.map(function (t) { return ['', t]; }));
     liste('Kayıtlar', kayit.map(function (r) { return [r[0] + '. gün · ' + r[1], r[2]]; }));
     bolum('Güçlü yanı', guclu);
     bolum('Takip edilen iş', is);
@@ -376,13 +395,13 @@
     if (a.mektup) akis.scrollTop = 0;
     simge.classList.toggle('eureka', !!a.eureka || (simge.classList.contains('eureka') && !a.s));
     if (a.d) ekle(el('p', 'dosyaya', 'Dosyaya yazıldı: ' + a.d[1]));
-    if (a.d || a.seri || a.tas || a.kilavuz) dosyaCiz(a);
+    if (a.d || a.seri || a.tas || a.kilavuz || a.kart) dosyaCiz(a);
     yolCiz();
     if (durak === DURAKLAR.length - 1 && adim === DURAKLAR[durak].adim.length) { bitti = true; oynat(false); }
   }
 
   function uzunluk(a) {
-    return (a.s || a.g || a.durum || a.m || a.t || a.olay || a.ozet || a.saat || '').length + (a.alinti || a.alt || a.kim || a.yanit || '').length + (a.mektup || []).reduce(function (n, p) { return n + (p.tablo ? 110 : p.length); }, 0) + (a.tablo ? 110 : 0);
+    return (a.s || a.g || a.durum || a.m || a.t || a.olay || a.ozet || a.saat || '').length + (a.alinti || a.alt || a.kim || a.yanit || '').length + (a.mektup || []).reduce(function (n, p) { return n + (p.tablo ? 110 : p.length); }, 0) + (a.tablo ? 110 : 0) + (a.satir || []).join('').length;
   }
   // Son gösterilen mesajın okunma süresi kadar bekler, sonra sıradakini yazar.
   function sirala() {
