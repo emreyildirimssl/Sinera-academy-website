@@ -7,6 +7,7 @@
 .ipucu{margin:0 0 10px;font-size:15px}
 .soru textarea{min-height:140px;line-height:1.6}
 .alt{display:flex;justify-content:space-between;gap:16px;margin-top:6px;font-size:14px}
+.kisa{color:#1A1A1A;font-weight:600}
 .sayac{flex:none;margin-left:auto;font-weight:600;color:#252A34;font-variant-numeric:tabular-nums}
 .sayac.asti{color:#B0000B}
 .opt b{font-weight:600}

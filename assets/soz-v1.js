@@ -2,6 +2,7 @@
   var SB = '/sb/rest/v1/rpc/';
   var KEY = 'sb_publishable_oHrQgz8SfAD3eJuW8q9fRg_VQJK1hcX';
   var SINIR = 80;
+  var KISA = 25; // bu sayının altında, göndermeyi engellemeyen bir hatırlatma çıkar
   var ORTAK = 'Son dönemde müşterilerin satın alma davranışında en çok ne değişti?';
   // Kimlikler veritabanındaki soz_gonder() ile aynı olmalı.
   var SECMELI = [
@@ -92,7 +93,7 @@
   function kutu(id, etiket, deger, ipucu) {
     return '<div class="soru"><label for="' + id + '">' + esc(etiket) + '</label>' + ipucu +
       '<textarea id="' + id + '" maxlength="3000" aria-describedby="' + id + '-s">' + esc(deger) + '</textarea>' +
-      '<div class="alt"><span class="sayac" id="' + id + '-s"></span></div></div>';
+      '<div class="alt"><span class="kisa" id="' + id + '-n" aria-live="polite"></span><span class="sayac" id="' + id + '-s"></span></div></div>';
   }
   function ipucu(id) { return '<p class="ipucu">' + esc(IPUCU[id]) + '</p>'; }
   function alan(id, etiket, ek, ist) {
@@ -106,6 +107,11 @@
     s.textContent = !asti ? (SINIR - n) + ' kelime kaldı'
       : G.hazir ? n + ' kelime (önerilen en fazla ' + SINIR + ')'
       : (n - SINIR) + ' kelime fazla';
+    if (n >= KISA || !n) hatirlat(id, false);
+  }
+  // Yazarken araya girmemek için kutudan çıkınca gösterilir, cevap uzayınca kendiliğinden kalkar.
+  function hatirlat(id, goster) {
+    document.getElementById(id + '-n').textContent = goster ? 'Bunu yaşadığınız bir an ekler misiniz? Tek cümle yeter.' : '';
   }
 
   function form() {
@@ -125,7 +131,7 @@
         '<div class="opts" role="group" aria-labelledby="sec-b">' + SECMELI.map(function (q) {
           return '<div class="secenek"><label class="opt"><input type="checkbox" name="secim" value="' + q[0] + '"><span class="mk"></span><span><b>' + esc(q[1]) + '</b></span></label>' +
             '<div id="k-' + q[0] + '" hidden><div class="soru">' + ipucu(q[0]) + '<textarea id="c-' + q[0] + '" maxlength="3000" aria-label="' + esc(q[1]) + '" aria-describedby="c-' + q[0] + '-s">' + esc(V.cevaplar[q[0]]) + '</textarea>' +
-            '<div class="alt"><span class="sayac" id="c-' + q[0] + '-s"></span></div></div></div></div>';
+            '<div class="alt"><span class="kisa" id="c-' + q[0] + '-n" aria-live="polite"></span><span class="sayac" id="c-' + q[0] + '-s"></span></div></div></div></div>';
         }).join('') + '</div></section>';
 
     m.innerHTML = '<form class="card" id="f" novalidate>' + ust + sorular +
@@ -168,8 +174,17 @@
       if (e.target.id === 'foto') fotoSec(e.target);
     });
     document.getElementById('fs').addEventListener('click', function () { foto = ''; fotoCiz(); });
+    if (!h) f.addEventListener('focusout', function (e) {
+      if (e.target.tagName !== 'TEXTAREA') return;
+      var n = kelime(e.target.value);
+      hatirlat(e.target.id, n > 0 && n < KISA);
+    });
     f.addEventListener('submit', gonder);
-    f.querySelectorAll('textarea').forEach(function (t) { say(t.id); });
+    f.querySelectorAll('textarea').forEach(function (t) {
+      var n = kelime(t.value);
+      say(t.id);
+      if (!h) hatirlat(t.id, n > 0 && n < KISA);
+    });
     if (!h) secimCiz();
     fotoCiz();
   }
