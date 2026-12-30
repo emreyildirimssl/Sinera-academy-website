@@ -41,7 +41,8 @@ const json = (body: unknown, status = 200) =>
 const YOGUN = "Şu anda cevap veremiyorum. Lütfen biraz sonra tekrar deneyin.";
 
 async function izOf(req: Request, tuz: string) {
-  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "bilinmiyor";
+  // Through the site's rewrite, x-forwarded-for is Vercel's own server; the visitor is in Vercel's header.
+  const ip = req.headers.get("x-vercel-forwarded-for") ?? req.headers.get("cf-connecting-ip") ?? "bilinmiyor";
   const gun = new Date().toISOString().slice(0, 10);
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${gun}|${tuz}|${ip}`));
   return [...new Uint8Array(buf)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
