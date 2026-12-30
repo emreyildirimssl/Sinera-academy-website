@@ -48,6 +48,10 @@
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/site_applications"
     },
     {
+      "source": "/sb/rest/v1/demo_istekleri/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/demo_istekleri"
+    },
+    {
       "source": "/sb/rest/v1/survey_responses/",
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/survey_responses"
     },

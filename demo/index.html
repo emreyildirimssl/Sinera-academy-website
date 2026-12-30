@@ -14,16 +14,17 @@
 <link rel="canonical" href="https://sinerasaleslab.academy/demo/">
 <link rel="icon" href="/assets/img/favicon.png">
 <link rel="stylesheet" href="/assets/arastirma-v2.css">
-<link rel="stylesheet" href="/assets/demo-v4.css">
+<link rel="stylesheet" href="/assets/demo-v5.css">
 <script src="/assets/apollo-tracker-v1.js" defer></script>
 <script src="/assets/olcum-v1.js" defer></script>
-<script src="/assets/demo-v4.js" defer></script>
+<script src="/assets/demo-v5.js" defer></script>
 </head>
 <body>
 <header><div class="bar"><a class="brand" href="/" aria-label="Sinera Sales Lab Academy ana sayfa"><img src="/assets/img/sinera-logo.png" alt=""><span>ACADEMY</span></a><a class="geri" href="/">Ana sayfa</a></div></header>
 <main>
 <h1>Bir satıcının Sinera Koç’la 90 günü</h1>
-<p class="giris">Gizem, 25 satıcılı bir endüstriyel otomasyon firmasında çalışıyor. Sinera Koç, ekibin gelişimini takip ederken satış müdürü Tolga Bey’in sağ kolu. Gizem’in bir makarna fabrikasına verdiği teklif iki haftadır yanıtsız. Yazışmanın tamamı yaklaşık 7 dakika sürer, hızlandırabilirsiniz.</p>
+<p class="giris">Gizem, 25 satıcılı bir endüstriyel otomasyon firmasında çalışıyor. Sinera Koç, ekibin gelişimini takip ederken satış müdürü Tolga Bey’in sağ kolu. Gizem’in bir makarna fabrikasına verdiği teklif iki haftadır yanıtsız. Yazışmanın tamamı yaklaşık 8 dakika sürer, hızlandırabilirsiniz.</p>
+<div class="kisayol" id="kisayol" hidden><span>Yöneticiyseniz, size ne geleceğine hemen bakın:</span><button type="button" data-gun="15">Pazartesi notu</button><button type="button" data-gun="92">90 günlük ekip raporu</button></div>
 <section class="oynatici" id="oynatici" aria-label="90 günlük örnek yazışma" hidden>
 <p class="kurgu">Örnek simülasyon, kişiler ve sonuçlar kurgusaldır.</p>
 <div class="cizelge" id="cizelge"><ol id="duraklar"></ol></div>
@@ -32,7 +33,7 @@
 <button type="button" class="ileri" id="ileri">Sonraki<span class="ek"> mesaj</span></button>
 <fieldset class="hiz"><legend>Hız</legend><label><input type="radio" name="hiz" value="1" checked><span>1x</span></label><label><input type="radio" name="hiz" value="2"><span>2x</span></label><label><input type="radio" name="hiz" value="4"><span>4x</span></label></fieldset>
 </div>
-<div class="govde">
+<div class="govde" id="govde">
 <div class="sohbet">
 <div class="koc-bas"><span class="simge" id="simge"></span><div><h2 id="baslik"></h2><small id="gun"></small></div><span class="etiket" id="etiket"></span></div>
 <p class="anlatim" id="anlatim" aria-live="polite" hidden></p>
@@ -46,7 +47,16 @@
 </div>
 </section>
 <noscript><p>Örnek yazışmayı izlemek için tarayıcınızda JavaScript açık olmalı.</p></noscript>
-<section class="son"><div><h2>Ekibinizle deneyin</h2><p>Sinera Koç ilk 5 kurucu firmayla başlıyor. Son başvuru 23 Ocak 2027.</p></div><a class="btn-k" href="/#basvuru">Kurucu Firma Programı’na başvurun</a></section>
+<section class="son form"><div><h2>Bunu kendi ekibinizde görmek ister misiniz?</h2><p>Adınızı ve iş e-postanızı bırakın, Emre Yıldırım size yazsın.</p></div>
+<form class="istek" id="istek" novalidate>
+<label>Adınız<input id="d-ad" name="ad" autocomplete="name" maxlength="120" required></label>
+<label>İş e-postanız<input id="d-ep" name="email" type="email" autocomplete="email" maxlength="200" required></label>
+<button class="btn-k" id="d-go" type="submit">Bana yazın</button>
+<div class="tuzak" aria-hidden="true"><input id="d-web" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="hata" id="d-er" role="alert" hidden></p>
+<p>Adresinizi yalnız bu konuda size yazmak için kullanırız. <a href="/gizlilik/">Gizlilik ve KVKK metni</a></p>
+</form>
+<p id="d-ok" tabindex="-1" hidden>Teşekkürler, Emre Yıldırım size e-postayla yazacak.</p></section>
 </main>
 <footer>Sinera Sales Lab Academy · <a href="/gizlilik/">Gizlilik ve KVKK Aydınlatma Metni</a></footer>
 </body>
