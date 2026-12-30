@@ -17,7 +17,7 @@ function hata(m,geri,son){sohbet.pop();balon(m,"kc-hata");if(son){bitti=true;ala
 function gonder(m,secili){m=m.trim();if(!m||mesgul||bitti)return;
   mesgul=true;hazir.hidden=true;alan.value="";boy();balon(m,"kc-z");sohbet.push({rol:"ziyaretci",metin:m});hal(true,"yazıyor…");
   iste({sohbet:sohbet}).then(function(c){
-    if(c.metin){sohbet.push({rol:"koc",metin:c.metin});balon(c.metin,"kc-k");if(sohbet.length>=24){bitti=true;alan.disabled=true;basvuru()}else{if(!izletildi&&/örnek yazışma/i.test(c.metin)){izletildi=true;dugmeEkle("Örnek yazışmayı izleyin","/demo/")}if(!onerildi&&/başvuru form/i.test(c.metin)){onerildi=true;basvuru()}}if(secili&&!bitti&&hazir.querySelector("button:not([hidden])")){govde.appendChild(hazir);hazir.hidden=false;govde.scrollTop=govde.scrollHeight}}
+    if(c.metin){sohbet.push({rol:"koc",metin:c.metin});balon(c.metin,"kc-k");if(sohbet.length>=24){bitti=true;alan.disabled=true;basvuru()}else{if(!izletildi&&(sohbet.length>=6||/örnek yazışma/i.test(c.metin))){izletildi=true;dugmeEkle("Örnek yazışmayı izleyin","/demo/")}if(!onerildi&&/başvuru form/i.test(c.metin)){onerildi=true;basvuru()}}if(secili&&!bitti&&hazir.querySelector("button:not([hidden])")){govde.appendChild(hazir);hazir.hidden=false;govde.scrollTop=govde.scrollHeight}}
     else hata(c.hata||"Şu anda cevap veremiyorum.",m,c.bitti||c.kapali)
   }).catch(function(){hata("Bağlantı kurulamadı. Lütfen tekrar deneyin.",m)}).then(function(){mesgul=false;hal(false,"yapay zekâ satış koçu");boy()})}
 form.addEventListener("submit",function(e){e.preventDefault();gonder(alan.value)});
