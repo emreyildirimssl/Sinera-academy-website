@@ -4,6 +4,7 @@
   var HAZIR = 'Bugün hazır', YOLDA = 'İlk firmalarla tamamlanıyor';
 
   // s: koç, g: Gizem, alinti: koçun önerdiği mesaj, saat: gün içi ayraç, sahne: ekrandaki açıklama
+  // görev ekranı: durum (görev metni), m: yapay zekâ müşterisi, t: Gizem'in müşteriye yazdığı, olay, ozet
   // seri / tas / ekip / kilavuz: gamification olayları, d: dosyaya yazılan kayıt [tür, metin]
   var DURAKLAR = [
     { gun: 1, ad: 'Tanışma', adim: [
@@ -19,14 +20,26 @@
       { g: 'Gönderdim. Yarım saat sonra döndü, iki hafta sonra salı 10.00’a randevu verdi.', d: ['Sonuç', 'Müdür yarım saatte döndü. Randevu iki hafta sonra salı 10.00.'] }
     ] },
     { gun: 3, ad: 'İlk görev', hazir: 1, adim: [
-      { sahne: 'Gizem, yapay zekânın canlandırdığı bir müşteriyle yazışıyor. Görevin içeriği gösterilmez.' },
+      { durum: 'Barkod yazıcısı kiralayan bir firmada satıcısınız. Bir kargo deposunun müdürü Volkan Bey sizi aradı, fiyat istiyor. Kira, yazıcı başına ayda 1.500 lira, bakım dahil. Depo hakkında başka bir şey bilmiyorsunuz.', kim: 'Volkan Bey’i yapay zekâ canlandırıyor. Sorulmayan bilgiyi kendiliğinden vermiyor. Süre 25 dakika.' },
+      { m: 'Merhaba. Dört barkod yazıcısı için kira fiyatı istiyorum.', ad: 'Volkan Bey' },
+      { t: 'Merhaba Volkan Bey. Şu anki yazıcılarınız kaç yıllık?' },
+      { m: 'Beş yıllık. Geçen perşembe ikisi sabahtan öğlene kadar durdu ama hallettik. Siz fiyatı söyleyin.', ad: 'Volkan Bey' },
+      { sahne: 'Gizem görevden çıkmadan koça yazıyor.' },
       { g: 'Müşteri fiyat soruyor, bir ipucu versene.' },
-      { s: 'Görev bitene kadar yardım etmiyorum, yoksa sonuç senin olmaz. Bitince buradayım.' }
+      { s: 'Görev bitene kadar yardım etmiyorum, yoksa sonuç senin olmaz. Bitince buradayım.' },
+      { t: 'Geçmiş olsun. Dört yazıcının kirası ayda 6.000 lira, bakım dahil.' },
+      { olay: 'Volkan Bey’i sevkiyattan arıyorlar. Beş dakikası kaldı.' },
+      { m: 'Beş dakikam var. Bilmem gereken başka bir şey var mı?', ad: 'Volkan Bey' },
+      { t: 'Bir haftada teslim ederiz. Teklifi bugün e-postayla gönderiyorum.' },
+      { m: 'Tamam, bakarım.', ad: 'Volkan Bey' },
+      { ozet: 'Volkan Bey yazıcılarını neden değiştiriyor?', yanit: 'Yazıcılar eskimiş, fiyat karşılaştırıyor.' },
+      { sahne: 'Görev bitti. Gizem sonucu, üç görevi de tamamlayınca koçla konuşacak.' }
     ] },
     { gun: 11, ad: 'Sonuç konuşması', adim: [
       { s: 'Üç görevi de bitirdin. Bakmadan önce sorayım: sence hangisi iyi gitti, hangisinde zorlandın?' },
       { g: 'İhtiyaç analizi iyiydi. Müzakerede zorlandım.' },
       { s: 'Tersi çıktı. Müzakerede bir şey vermeden önce hep karşılığını istedin. İhtiyaç analizinde ise müşteri sana bir aksama söyledi, sen “geçmiş olsun” deyip fiyata geçtin.', d: ['Güçlü yanı', 'Müzakerede bir şey vermeden önce karşılığını istiyor.'] },
+      { tablo: [['Müşteri bir aksama anlattı', '“Geçmiş olsun” dedi, fiyatı söyledi.'], ['Müşterinin beş dakikası kaldı', 'Soru sormadı, teslim süresini anlattı.'], ['Müşterinin ihtiyacını yazdı', 'Nedeni sormamıştı, tahmin etti.']], bas: ['İlk görevde bakılan anlar', 'Gizem ne yaptı?'], alt: 'Sonuç, Gizem’in her cümlesinden değil, bu anlardaki kararlarından çıkar.' },
       { g: 'Çözmüşler diye uzatmadım.' },
       { s: 'İş merkezinin müdürü de “hallettik” demişti. Asansör durduğunda orada ne olduğunu biliyor musun?' },
       { g: 'Hayır. Sormadım.' },
@@ -96,8 +109,15 @@
       { g: 'İki yılı kabul etmediler. Bir yıl, yüzde 4 indirimle imzaladık.', d: ['Sonuç', 'İş merkeziyle bir yıllık sözleşme imzalandı, yüzde 4 indirimle.'] }
     ] },
     { gun: 90, ad: 'Yeniden ölçüm', adim: [
+      { durum: 'Mağazalara yedek internet hattı kuran bir firmada satıcısınız. Üç marketi olan Aylin Hanım sizi aradı, fiyat istiyor. Marketler hakkında başka bir şey bilmiyorsunuz.', kim: 'İlk göreve benzer, yeni bir görev. Aylin Hanım’ı yapay zekâ canlandırıyor.' },
+      { m: 'Geçen cumartesi internet kesildi ama hallettik. Üç market için yedek hat kaça olur?', ad: 'Aylin Hanım' },
+      { t: 'Fiyatı söyleyeceğim. Önce şunu sorayım: cumartesi internet kesilince kasalarda ne yaptınız?' },
+      { m: 'Kart geçmedi, akşama kadar nakit çalıştık. Sepetini bırakıp giden çok oldu.', ad: 'Aylin Hanım' },
+      { t: 'Yani sizin için asıl konu, cumartesi günü kasaların durmaması. Doğru mu anladım?' },
+      { m: 'Doğru. Ortağımla konuşup size döneceğim.', ad: 'Aylin Hanım' },
+      { t: 'Tamam, haberinizi bekliyorum.' },
       { s: 'İlk görevinle bugünküleri yan yana koydum. İhtiyaç analizinde ilk seferinde aksamayı duyup fiyata geçmiştin. Bugün o günü sordun, cevabı da müşteriye özetledin.' },
-      { tablo: [['İhtiyaç Analizi', 'Gelişen', 'Yetkin'], ['Fırsat Değerlendirme', 'Gelişen', 'Gelişen'], ['Müzakere', 'Yetkin', 'Yetkin']] },
+      { tablo: [['İhtiyaç Analizi', 'Gelişen', 'Yetkin'], ['Fırsat Değerlendirme', 'Gelişen', 'Gelişen'], ['Müzakere', 'Yetkin', 'Yetkin']], bas: ['Konu', 'İlk ölçüm', '90. gün'], duzey: 1 },
       { s: 'Fırsat değerlendirmede yerin aynı. Müşterinin adımını soruyorsun, ama hangi tarihe kadar atacağını sormuyorsun. Sonraki dönemin ilk konusu bu olsun mu?' },
       { g: 'Olsun. İki teklifim tam bu yüzden bekliyor.', d: ['Üzerinde çalıştığı konu', 'Fırsat değerlendirme: müşterinin adımını hangi tarihe kadar atacağını sormak.'] },
       { seri: 'Seri 5 hafta', alt: 'Gizem’in en uzun serisi.' },
@@ -131,9 +151,22 @@
     duraklar.append(li);
   });
 
+  function gorevde(a) { return !!(a.durum || a.m || a.t || a.olay || a.ozet); }
   function ciz(a) {
     var e;
-    if (a.s || a.g) {
+    if (a.durum) {
+      e = el('div', 'durum');
+      e.append(el('p', '', a.durum), el('p', 'kim', a.kim));
+    } else if (a.m || a.t) {
+      e = el('div', 'balon ' + (a.m ? 'musteri' : 'satici'));
+      e.append(el('small', '', a.m ? a.ad + ' · yapay zekâ' : 'Gizem'), a.m || a.t);
+    } else if (a.olay) {
+      e = el('p', 'surpriz');
+      e.append(el('b', '', 'Beklenmedik gelişme: '), a.olay);
+    } else if (a.ozet) {
+      e = el('div', 'durum');
+      e.append(el('p', 'kim', 'Görevin son sorusu'), el('p', '', a.ozet), el('p', 'yanit', 'Gizem: ' + a.yanit));
+    } else if (a.s || a.g) {
       e = el('div', 'balon ' + (a.s ? 'koc' : 'satici'));
       e.append(el('span', 'sr', a.s ? 'Sinera Koç: ' : 'Gizem: '), el('span', '', a.s || a.g));
       if (a.alinti) e.append(el('blockquote', '', a.alinti));
@@ -143,16 +176,19 @@
       e = el('div', 'mektup');
       a.mektup.forEach(function (p) { e.append(el('p', '', p)); });
     } else if (a.tablo) {
-      e = el('table', 'tablo');
+      e = el('div', 'tablo-k');
+      var tb = el('table', 'tablo' + (a.duzey ? ' duzey' : ''));
       var bas = el('thead'), sat = el('tr'), govde = el('tbody');
-      ['Konu', 'İlk ölçüm', '90. gün'].forEach(function (t) { var h = el('th', '', t); h.scope = 'col'; sat.append(h); });
+      a.bas.forEach(function (t) { var h = el('th', '', t); h.scope = 'col'; sat.append(h); });
       bas.append(sat);
       a.tablo.forEach(function (r) {
-        var tr = el('tr', r[1] !== r[2] ? 'artti' : '');
+        var tr = el('tr', a.duzey && r[1] !== r[2] ? 'artti' : '');
         r.forEach(function (h) { tr.append(el('td', '', h)); });
         govde.append(tr);
       });
-      e.append(bas, govde);
+      tb.append(bas, govde);
+      e.append(tb);
+      if (a.alt) e.append(el('p', '', a.alt));
     } else {
       e = el('div', 'olay');
       if (a.seri) e.append(el('strong', '', a.seri), a.alt || '');
@@ -230,9 +266,19 @@
   }
 
   function yaziyorSil() { if (bekleyen) { bekleyen.remove(); bekleyen = null; } simge.classList.remove('konusuyor'); }
-  function ekle(e) {
+  function ekle(e, gorev) {
     var altta = akis.scrollHeight - akis.scrollTop - akis.clientHeight < 60;
-    akis.append(e);
+    // Görev mesajları ayrı bir ekranda, koçla yazışma onun dışında durur.
+    var hedef = akis;
+    if (gorev) {
+      hedef = akis.lastElementChild;
+      if (!hedef || !hedef.classList.contains('gorev')) {
+        hedef = el('div', 'gorev');
+        hedef.append(el('p', 'gorev-b', 'Görev ekranı'));
+        akis.append(hedef);
+      }
+    }
+    hedef.append(e);
     if (altta) akis.scrollTop = akis.scrollHeight;
   }
 
@@ -257,7 +303,7 @@
       return true;
     }
     var a = d.adim[adim++];
-    ekle(ciz(a));
+    ekle(ciz(a), gorevde(a));
     simge.classList.toggle('eureka', !!a.eureka || (simge.classList.contains('eureka') && !a.s));
     if (a.d) ekle(el('p', 'dosyaya', 'Dosyaya yazıldı: ' + a.d[1]));
     if (a.d || a.seri || a.seriDosya || a.tas || a.kilavuz) dosyaCiz(a);
@@ -267,7 +313,7 @@
   }
 
   function uzunluk(a) {
-    return (a.s || a.g || a.sahne || a.tas || a.ekip || a.kilavuz || a.seri || a.saat || '').length + (a.alinti || a.alt || '').length + (a.mektup || []).join('').length + (a.tablo ? 110 : 0);
+    return (a.s || a.g || a.durum || a.m || a.t || a.olay || a.ozet || a.sahne || a.tas || a.ekip || a.kilavuz || a.seri || a.saat || '').length + (a.alinti || a.alt || a.kim || a.yanit || '').length + (a.mektup || []).join('').length + (a.tablo ? 110 : 0);
   }
   // Son gösterilen mesajın okunma süresi kadar bekler, sonra sıradakini yazar.
   function sirala() {
@@ -275,13 +321,13 @@
     if (!oynuyor) return;
     var d = DURAKLAR[durak], son = d.adim[adim - 1], oku = 700 + uzunluk(son) * 38, sira = d.adim[adim];
     if (!sira) { sayac = setTimeout(ilerle, (oku + 1200) / hiz); return; }
-    var yaz = sira.s || sira.g ? 900 : 0;
+    var yaz = sira.s || sira.g || sira.m || sira.t ? 900 : 0;
     sayac = setTimeout(function () {
       if (!yaz) { ilerle(); return; }
-      bekleyen = el('div', 'yaziyor' + (sira.g ? ' satici' : ''));
+      bekleyen = el('div', 'yaziyor' + (sira.g || sira.t ? ' satici' : ''));
       bekleyen.setAttribute('aria-hidden', 'true');
       bekleyen.append(el('i'), el('i'), el('i'));
-      ekle(bekleyen);
+      ekle(bekleyen, gorevde(sira));
       simge.classList.toggle('konusuyor', !!sira.s);
       sayac = setTimeout(ilerle, yaz / hiz);
     }, oku / hiz);

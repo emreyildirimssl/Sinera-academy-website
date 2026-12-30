@@ -57,7 +57,9 @@ h1{margin-bottom:10px}
 .olay .etiket{margin-top:8px}
 .mektup{align-self:stretch;margin:0;padding:22px 24px;border:1px solid #DADDE2;border-radius:12px;color:#1A1A1A}
 .mektup p:last-child{margin:0;font-weight:600}
-.tablo{align-self:stretch;border-collapse:collapse;font-size:15px}
+.tablo-k{align-self:stretch}
+.tablo-k p{margin:10px 0 0;font-size:14px}
+.tablo{width:100%;border-collapse:collapse;font-size:15px}
 .tablo th,.tablo td{padding:10px 12px;border-bottom:1px solid #ECECEC;text-align:left;color:#1A1A1A}
 .tablo thead th{font-size:14px;font-weight:600;color:#6B6B6B}
 .tablo .artti td:last-child{font-weight:700;color:#C0000C}
@@ -91,7 +93,7 @@ h1{margin-bottom:10px}
 .goz{animation:goz 5s infinite}@keyframes goz{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
 .konusuyor .agiz{animation:agiz .8s ease-in-out infinite}@keyframes agiz{50%{transform:scaleY(.45)}}
 .yaziyor i{animation:nokta 1s infinite}.yaziyor i:nth-child(2){animation-delay:.15s}.yaziyor i:nth-child(3){animation-delay:.3s}@keyframes nokta{50%{transform:translateY(-4px)}}
-.balon,.olay,.mektup,.tablo{animation:gel .25s ease-out}@keyframes gel{from{opacity:0;transform:translateY(8px)}}
+.balon,.olay,.mektup,.tablo-k,.durum,.surpriz{animation:gel .25s ease-out}@keyframes gel{from{opacity:0;transform:translateY(8px)}}
 .yeni{animation:soluk 3s forwards}@keyframes soluk{60%{background:#FFF0D6;box-shadow:0 0 0 6px #FFF0D6}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
 }
 @media (prefers-reduced-motion:reduce){.cizelge ol::after{transition:none}}
@@ -118,3 +120,15 @@ main{padding:22px 14px 32px}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ileri:disabled{color:#8A8A8A;background:#F6F7F9;border-color:#DADADA;cursor:default}
+/* görev ekranı */
+.gorev{align-self:stretch;display:flex;flex-direction:column;gap:10px;padding:0 16px 16px;border:2px solid #15284B;border-radius:14px;background:#EEF2F9;overflow:hidden}
+.gorev-b{margin:0 -16px 4px;padding:8px 16px;background:#15284B;color:#fff;font-size:14px;font-weight:700}
+.durum{padding:12px 16px;border-radius:10px;background:#fff;color:#1A1A1A}
+.durum p{margin:0 0 6px}.durum p:last-child{margin:0}
+.durum .kim{font-size:14px;color:#545454}
+.durum .yanit{font-weight:600}
+.balon small{display:block;margin-bottom:2px;font-size:13px;font-weight:600;opacity:.8}
+.balon.musteri{align-self:flex-start;border:1px solid #C9D3E6;border-bottom-left-radius:4px;background:#fff;color:#1A1A1A}
+.surpriz{margin:0;padding:10px 14px;border-radius:10px;background:#FFF0D6;color:#1A1A1A;font-size:15px}
+.gorev .yaziyor{background:#fff}.gorev .yaziyor.satici{background:#15284B}
+@media (max-width:480px){.gorev{padding:0 10px 12px}.gorev-b{margin:0 -10px 2px;padding:8px 12px}.tablo th,.tablo td{padding:9px 8px;font-size:14px}}
