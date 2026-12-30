@@ -7,7 +7,7 @@ const KOK = path.resolve(__dirname, '../../../..');
 const b64 = f => fs.readFileSync(path.join(KOK, f)).toString('base64');
 
 const KARTLAR = {
-  'ana': ['Satış eğitimi,', '<i>satış performansına</i>', '<i>dönüşmeli.</i>', 'B2B satış ekipleri için eğitim, pratik ve ölçüm'],
+  'ana': ['Satıcınızı <i>ölçen,</i>', '<i>geliştiren</i> ve <i>sahada</i>', '<i>destekleyen</i> koç.', 'Sinera Koç · B2B satış ekipleri için', 'v2'],
   'firsat-degerlendirme': ['Fırsat', 'Değerlendirme ve', '<i>Nitelendirme</i>', 'B2B satış ekipleri için eğitim'],
   'ihtiyac-analizi': ['İhtiyaç Analizi', 've Etkin', '<i>Soru Sorma</i>', 'B2B satış ekipleri için eğitim'],
   'muzakere': ['Müzakere', 've <i>Taahhüt</i>', '<i>Alma</i>', 'B2B satış ekipleri için eğitim'],
@@ -23,7 +23,7 @@ const FONT = [600, 700].map(w => yuz(`m-latin-${w}.woff2`, w, 'U+0000-00FF,U+013
 (async () => {
   const tarayici = await chromium.launch();
   const s = await tarayici.newPage({ viewport: { width: 1200, height: 627 } });
-  for (const [ad, [a, b, c, alt]] of Object.entries(KARTLAR)) {
+  for (const [ad, [a, b, c, alt, surum = 'v1']] of Object.entries(KARTLAR)) {
     await s.setContent(`<html lang="tr"><style>${FONT}
 *{box-sizing:border-box;margin:0}body{width:1200px;height:627px;background:#fff;font-family:M;color:#1A1A1A;text-align:center;border-top:14px solid #E3000E;display:flex;flex-direction:column;align-items:center}
 img{height:130px;margin-top:32px}h1{flex:1;display:flex;flex-direction:column;justify-content:center;font-size:74px;line-height:1.12;font-weight:700;letter-spacing:-.025em;white-space:nowrap}
@@ -34,7 +34,7 @@ i{font-style:normal;color:#E3000E}p{width:100%;background:#252A34;color:#F8F8F8;
       const en = Math.max(...[...document.querySelectorAll('h1 span')].map(x => { x.style.alignSelf = 'center'; return x.offsetWidth; }));
       if (en > 600) document.querySelector('h1').style.fontSize = Math.floor(74 * 600 / en) + 'px';
     });
-    await s.screenshot({ path: path.join(KOK, `assets/img/og/${ad}-v1.jpg`), type: 'jpeg', quality: 90 });
+    await s.screenshot({ path: path.join(KOK, `assets/img/og/${ad}-${surum}.jpg`), type: 'jpeg', quality: 90 });
   }
   await tarayici.close();
 })();

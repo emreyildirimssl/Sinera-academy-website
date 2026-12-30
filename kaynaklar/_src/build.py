@@ -115,8 +115,9 @@ def bas(baslik, aciklama, yol, noindex=False, tracker=True, og="araclar"):
 <header class="top"><div class="in">
 <a class="logo" href="/" aria-label="Sinera Sales Lab Academy"><img src="/assets/img/sinera-logo.png" alt="Sinera Sales Lab"><span>Academy</span></a>
 <nav aria-label="Ana menü">
-<a href="/#egitimler">Eğitimler</a>
+<a href="/#sinera-koc">Sinera Koç</a>
 <a href="/#nasil">Nasıl çalışır</a>
+<a href="/#egitimler">Eğitimler</a>
 <a href="/#kohort">Kurucu Firma Programı</a>
 <div class="dd"><a href="/kaynaklar/" class="on" aria-haspopup="true">Kaynaklar <span aria-hidden="true">▾</span></a>
 <div class="menu"><a href="/kaynaklar/araclar/">Araçlar</a><a href="/kaynaklar/etkinlikler/">Etkinlikler</a><a href="/kaynaklar/blog/">Blog</a></div></div>
