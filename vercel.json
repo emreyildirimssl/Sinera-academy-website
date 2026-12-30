@@ -92,6 +92,10 @@
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/rpc/soz_gonder"
     },
     {
+      "source": "/sb/functions/v1/koc-tanitim/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/functions/v1/koc-tanitim"
+    },
+    {
       "source": "/hediye/:kod/",
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/functions/v1/kaynak-indir?d=:kod"
     }
