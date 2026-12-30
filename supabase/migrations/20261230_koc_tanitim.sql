@@ -27,6 +27,8 @@ alter table public.koc_tanitim_gun enable row level security;
 alter table public.koc_tanitim_ziyaretci enable row level security;
 revoke all on public.koc_tanitim_ayar, public.koc_tanitim_gun, public.koc_tanitim_ziyaretci from anon, authenticated;
 
+grant select on public.koc_tanitim_ayar to service_role;
+
 -- Reserves the worst-case cost before the model is called, so parallel requests
 -- cannot pass the cap. Returns 'tamam', 'ziyaretci' or 'gun'.
 create function public.koc_tanitim_ayir(p_iz text, p_tahmin numeric)
