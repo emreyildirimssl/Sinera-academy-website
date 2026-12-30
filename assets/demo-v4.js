@@ -3,9 +3,10 @@
   'use strict';
   var HAZIR = 'Bugün hazır', YOLDA = 'İlk firmalarla tamamlanıyor';
 
-  // s: koç, g: Gizem, alinti: koçun önerdiği mesaj, saat: gün içi ayraç, sahne: ekrandaki açıklama
+  // s: koç, g: Gizem, alinti: koçun önerdiği mesaj, saat: gün içi ayraç,
   // görev ekranı: durum (görev metni), m: yapay zekâ müşterisi, t: Gizem'in müşteriye yazdığı, olay, ozet
-  // seri / tas / ekip / kilavuz: gamification olayları, d: dosyaya yazılan kayıt [tür, metin]
+  // Bir mesaja eklenen alanlar: anlat (yazışmanın üstündeki anlatım), d (dosyaya yazılan kayıt [tür, metin]),
+  // seri / ekip / tas / kilavuz (yalnız dosyada görünür), eureka (koçun gözleri)
   var DURAKLAR = [
     { gun: 1, ad: 'Tanışma', adim: [
       { s: 'Merhaba Gizem, ben Sinera, yapay zekâ koçunum. Görüşmeye hazırlanırken, görüşmeden çıkınca ya da bir mesaj yazarken bana yazabilirsin. İki hafta içinde üç kısa görevle nerede olduğuna da bakacağız.' },
@@ -20,20 +21,18 @@
       { g: 'Gönderdim. Yarım saat sonra döndü, iki hafta sonra salı 10.00’a randevu verdi.', d: ['Sonuç', 'Müdür yarım saatte döndü. Randevu iki hafta sonra salı 10.00.'] }
     ] },
     { gun: 3, ad: 'İlk görev', hazir: 1, adim: [
-      { durum: 'Barkod yazıcısı kiralayan bir firmada satıcısınız. Bir kargo deposunun müdürü Volkan Bey sizi aradı, fiyat istiyor. Kira, yazıcı başına ayda 1.500 lira, bakım dahil. Depo hakkında başka bir şey bilmiyorsunuz.', kim: 'Volkan Bey’i yapay zekâ canlandırıyor. Sorulmayan bilgiyi kendiliğinden vermiyor. Süre 25 dakika.' },
+      { durum: 'Barkod yazıcısı kiralayan bir firmada satıcısınız. Bir kargo deposunun müdürü Volkan Bey sizi aradı, fiyat istiyor. Kira, yazıcı başına ayda 1.500 lira, bakım dahil. Depo hakkında başka bir şey bilmiyorsunuz.', kim: 'Volkan Bey’i yapay zekâ canlandırıyor. Sorulmayan bilgiyi kendiliğinden vermiyor. Süre 25 dakika.', anlat: 'Gizem ilk görevini çözüyor. Bu bir ölçüm, karşısındaki müşteri gerçek değil.' },
       { m: 'Merhaba. Dört barkod yazıcısı için kira fiyatı istiyorum.', ad: 'Volkan Bey' },
       { t: 'Merhaba Volkan Bey. Şu anki yazıcılarınız kaç yıllık?' },
       { m: 'Beş yıllık. Geçen perşembe ikisi sabahtan öğlene kadar durdu ama hallettik. Siz fiyatı söyleyin.', ad: 'Volkan Bey' },
-      { sahne: 'Gizem görevden çıkmadan koça yazıyor.' },
-      { g: 'Müşteri fiyat soruyor, bir ipucu versene.' },
+      { g: 'Müşteri fiyat soruyor, bir ipucu versene.', anlat: 'Gizem görevin ortasında koçtan yardım istiyor.' },
       { s: 'Görev bitene kadar yardım etmiyorum, yoksa sonuç senin olmaz. Bitince buradayım.' },
-      { t: 'Geçmiş olsun. Dört yazıcının kirası ayda 6.000 lira, bakım dahil.' },
+      { t: 'Geçmiş olsun. Dört yazıcının kirası ayda 6.000 lira, bakım dahil.', anlat: 'Gizem göreve dönüyor.' },
       { olay: 'Volkan Bey’i sevkiyattan arıyorlar. Beş dakikası kaldı.' },
       { m: 'Beş dakikam var. Bilmem gereken başka bir şey var mı?', ad: 'Volkan Bey' },
       { t: 'Bir haftada teslim ederiz. Teklifi bugün e-postayla gönderiyorum.' },
       { m: 'Tamam, bakarım.', ad: 'Volkan Bey' },
-      { ozet: 'Volkan Bey yazıcılarını neden değiştiriyor?', yanit: 'Yazıcılar eskimiş, fiyat karşılaştırıyor.' },
-      { sahne: 'Görev bitti. Gizem sonucu, üç görevi de tamamlayınca koçla konuşacak.' }
+      { ozet: 'Volkan Bey yazıcılarını neden değiştiriyor?', yanit: 'Yazıcılar eskimiş, fiyat karşılaştırıyor.', anlat: 'Görev bitti. Gizem sonucu, üç görevi de tamamlayınca koçla konuşacak.' }
     ] },
     { gun: 11, ad: 'Sonuç konuşması', adim: [
       { s: 'Üç görevi de bitirdin. Bakmadan önce sorayım: sence hangisi iyi gitti, hangisinde zorlandın?' },
@@ -55,8 +54,7 @@
       { s: 'Tamam, salı günü fiyattan önce bunu sor.', d: ['Verdiği söz', 'Salı günü fiyattan önce “O gün ne yaptınız?” diye soracak.'] }
     ] },
     { gun: 15, ad: 'Tolga Bey’e pazartesi notu', adim: [
-      { mektup: ['Tolga Bey, günaydın. 25 satıcınızın 22’si üç görevini bitirdi, kalan üçü bu hafta tamamlıyor. Ekibin en çok gelişebileceği konu Fırsat Değerlendirme: 22 satıcının 14’ü bu konuda Gelişen düzeyinde.', 'Bu hafta sizden bir ricam var: fırsat toplantısında konuştuğunuz her fırsat için “Son iki haftada müşteri ne yaptı?” diye sorun. “İki kez aradım” diyen satıcı kendi yaptığını anlatıyordur, müşterinin attığı adımı değil. Bu soruyu sizden duyarlarsa daha çabuk alışırlar.', 'Sinera'] },
-      { sahne: 'Gizem’in koçla yazıştıkları bu notta yok.' }
+      { mektup: ['Tolga Bey, günaydın. 25 satıcınızın 22’si üç görevini bitirdi, kalan üçü bu hafta tamamlıyor. Ekibin en çok gelişebileceği konu Fırsat Değerlendirme: 22 satıcının 14’ü bu konuda Gelişen düzeyinde.', 'Bu hafta sizden bir ricam var: fırsat toplantısında konuştuğunuz her fırsat için “Son iki haftada müşteri ne yaptı?” diye sorun. “İki kez aradım” diyen satıcı kendi yaptığını anlatıyordur, müşterinin attığı adımı değil. Bu soruyu sizden duyarlarsa daha çabuk alışırlar.', 'Sinera'], anlat: 'Bu notu satış müdürü Tolga Bey alıyor. Gizem’in koçla yazıştıkları notta yok.' }
     ] },
     { gun: 16, ad: 'Sahada', hazir: 1, adim: [
       { saat: '08.30' },
@@ -68,16 +66,12 @@
       { g: 'Yazmıyor.' },
       { s: 'O zaman teklifi değiştirelim. İlk sayfada müdürün anlattığı gün dursun, altında sizin parçayı kaç saatte getirdiğiniz. Tutamayacağınız bir süre yazmayalım, servis ekibine bugün sorabilir misin?' },
       { g: 'Sorarım.', d: ['Verdiği söz', 'Parçanın kaç saatte gittiğini servis ekibine soracak.'] },
-      { s: 'Bu hafta sahada bir adım attın, üzerine de konuştuk. Serin başladı.' },
-      { seri: 'Seri 1 hafta' }
+      { s: 'Bu hafta sahada bir adım attın, üzerine de konuştuk.', seri: '1 hafta' }
     ] },
     { gun: 26, ad: 'İlk konu kapanıyor', adim: [
       { s: 'İlk derste ayakkabı müşterisine güvenlik sınıfını sormuştun. Dün süt fabrikasının müdürüne “Dolum hattı durduğu gece vardiya ne yaptı?” diye sorduğunu yazdın. Ne değişti?', d: ['Denedi', 'Süt fabrikasının müdürüne o geceyi, hatırlatma olmadan sordu.'] },
       { g: '“Hallettik” deyince konu kapandı sanıyordum. Şimdi orada duruyorum.' },
-      { s: 'Bu kez ben hatırlatmadan sordun. Artık görüşme sabahları bunu yazmayacağım.' },
-      { seri: 'Seri 2 hafta' },
-      { tas: 'İlk kez kendiliğinden aksamanın sonucunu sordun.', eureka: 1 },
-      { kilavuz: '“Hallettik” diyen müşteriye ne sorulur' }
+      { s: 'Bu kez ben hatırlatmadan sordun. Artık görüşme sabahları bunu yazmayacağım.', seri: '2 hafta', tas: 'İlk kez kendiliğinden aksamanın sonucunu sordun.', eureka: 1, kilavuz: '“Hallettik” diyen müşteriye ne sorulur', anlat: 'Gizem ilk konusunu kapattı. Kendi satış taktikleri kılavuzuna yeni bir sayfa eklendi.' }
     ] },
     { gun: 43, ad: 'Bekleyen teklif', adim: [
       { s: 'Makarna fabrikasının yeni teklifi üç haftadır bekliyor. Bu üç haftada müşteri ne yaptı?' },
@@ -86,13 +80,11 @@
       { g: '“Yönetim kuruluna soracağım” dedi. Başka bir şey yok.' },
       { s: 'İki yolun var. Kurulun tarihini isteyebilirsin, bu kolay ama müdür kurulda yalnız kalır. Ya da kurula girecek tek sayfayı onunla birlikte hazırlarsın. Ben ikincisine yakınım. Sen?' },
       { g: 'İkincisi. Marketin yazısını da koyarım.', d: ['Verdiği söz', 'Kurula girecek tek sayfayı müdürle birlikte hazırlayacak.'] },
-      { s: 'Önce müdüre sor. Kurulun o yazıyı görmesini istemeyebilir.' },
-      { seri: 'Seri 4 hafta', alt: 'İzin haftasında mola hakkı seriyi korudu.' },
-      { ekip: 'Bu hafta 21 satıcı öğrendiğini sahada denedi, hedef 20’ydi.' }
+      { s: 'Önce müdüre sor. Kurulun o yazıyı görmesini istemeyebilir.', seri: '4 hafta', ekip: 'Ekipten 21 satıcı bu hafta sahada denedi, hedef 20’ydi.' }
     ] },
-    { gun: 57, ad: 'Seri bozuldu', adim: [
-      { saat: '08.30' },
-      { s: 'Geçen hafta hiç konuşmadık, serin 4 haftada bitti. Makarna fabrikasının kurul sayfası yarım kalmıştı. Ne oldu?', seriDosya: 'Yeni seri bekliyor' },
+    { gun: 57, ad: 'Yoğun hafta', adim: [
+      { saat: '08.30', anlat: 'Gizem yoğun bir hafta geçirdi, koçla hiç konuşmadı. Bu sabah koç ona yazıyor.' },
+      { s: 'Geçen hafta hiç konuşmadık. Makarna fabrikasının kurul sayfası yarım kalmıştı. Ne oldu?', seri: 'Yeniden başlayacak' },
       { g: 'Üç teklif, bir fuar derken koptum. Ama sayfayı müdürle bitirdik, kurul perşembe toplanıyor.', d: ['Sonuç', 'Kurul sayfası müdürle bitti. Kurul perşembe toplanıyor.'] },
       { s: 'Zor kısmını yapmışsın. Marketin yazısı için ne dedi?' },
       { g: '“Onu koymayalım” dedi. İyi ki sormuşum.' },
@@ -100,8 +92,7 @@
       { g: 'Bugün ararım.', d: ['Verdiği söz', 'Müdürün kurulda en çok hangi sorudan çekindiğini öğrenecek.'] }
     ] },
     { gun: 61, ad: 'Son pazarlık', adim: [
-      { seri: 'Yeni seri, 1 hafta' },
-      { g: 'Kurul onayladı ama yüzde 10 indirim istiyorlar. Yarın cevap vereceğim.' },
+      { g: 'Kurul onayladı ama yüzde 10 indirim istiyorlar. Yarın cevap vereceğim.', seri: '1 hafta' },
       { s: 'İndirimin rakamına Tolga Bey’le siz karar verirsiniz. Pazarlıkta iyisin, karşılığında ne isteyeceksin?' },
       { g: 'İki yıllık sözleşme.' },
       { s: 'İyi bir karşılık, ama fiyat iki yıl sabit kalırsa parça zammı size kalır. Süreyi isterken yıllık fiyat güncellemesini de sözleşmeye yazdır.' },
@@ -109,20 +100,17 @@
       { g: 'İki yılı kabul etmediler. Bir yıl, yüzde 4 indirimle imzaladık.', d: ['Sonuç', 'Makarna fabrikasıyla bir yıllık sözleşme imzalandı, yüzde 4 indirimle.'] }
     ] },
     { gun: 90, ad: 'Yeniden ölçüm', adim: [
-      { durum: 'Mağazalara yedek internet hattı kuran bir firmada satıcısınız. Üç marketi olan Aylin Hanım sizi aradı, fiyat istiyor. Marketler hakkında başka bir şey bilmiyorsunuz.', kim: 'İlk göreve benzer, yeni bir görev. Aylin Hanım’ı yapay zekâ canlandırıyor.' },
+      { durum: 'Mağazalara yedek internet hattı kuran bir firmada satıcısınız. Üç marketi olan Aylin Hanım sizi aradı, fiyat istiyor. Marketler hakkında başka bir şey bilmiyorsunuz.', kim: 'Aylin Hanım’ı yapay zekâ canlandırıyor.', anlat: 'Gizem, ilk görevine benzeyen yeni bir görev çözüyor.' },
       { m: 'Geçen cumartesi internet kesildi ama hallettik. Üç market için yedek hat kaça olur?', ad: 'Aylin Hanım' },
       { t: 'Fiyatı söyleyeceğim. Önce şunu sorayım: cumartesi internet kesilince kasalarda ne yaptınız?' },
       { m: 'Kart geçmedi, akşama kadar nakit çalıştık. Sepetini bırakıp giden çok oldu.', ad: 'Aylin Hanım' },
       { t: 'Yani sizin için asıl konu, cumartesi günü kasaların durmaması. Doğru mu anladım?' },
       { m: 'Doğru. Ortağımla konuşup size döneceğim.', ad: 'Aylin Hanım' },
       { t: 'Tamam, haberinizi bekliyorum.' },
-      { s: 'İlk görevinle bugünküleri yan yana koydum. İhtiyaç analizinde ilk seferinde aksamayı duyup fiyata geçmiştin. Bugün o günü sordun, cevabı da müşteriye özetledin.' },
+      { anlat: 'Görev bitti. Koç, ilk ölçümle bugünü karşılaştırıyor.', s: 'İlk görevinle bugünküleri yan yana koydum. İhtiyaç analizinde ilk seferinde aksamayı duyup fiyata geçmiştin. Bugün o günü sordun, cevabı da müşteriye özetledin.' },
       { tablo: [['İhtiyaç Analizi', 'Gelişen', 'Yetkin'], ['Fırsat Değerlendirme', 'Gelişen', 'Gelişen'], ['Müzakere', 'Yetkin', 'Yetkin']], bas: ['Konu', 'İlk ölçüm', '90. gün'], duzey: 1 },
       { s: 'Fırsat değerlendirmede yerin aynı. Müşterinin adımını soruyorsun, ama hangi tarihe kadar atacağını sormuyorsun. Sonraki dönemin ilk konusu bu olsun mu?' },
-      { g: 'Olsun. İki teklifim tam bu yüzden bekliyor.', d: ['Üzerinde çalıştığı konu', 'Fırsat değerlendirme: müşterinin adımını hangi tarihe kadar atacağını sormak.'] },
-      { seri: 'Seri 5 hafta', alt: 'Gizem’in en uzun serisi.' },
-      { tas: 'İhtiyaç Analizi’nde Yetkin düzeye çıktın.' },
-      { sahne: 'Gizem’in 90 günü burada bitiyor.' }
+      { g: 'Olsun. İki teklifim tam bu yüzden bekliyor.', d: ['Üzerinde çalıştığı konu', 'Fırsat değerlendirme: müşterinin adımını hangi tarihe kadar atacağını sormak.'], seri: '5 hafta', tas: 'İhtiyaç Analizi’nde Yetkin düzeye çıktın.', anlat: 'Gizem’in 90 günü burada bitiyor. İhtiyaç analizinde Yetkin düzeye çıktı, sıradaki konusu fırsat değerlendirme.' }
     ] }
   ];
 
@@ -171,7 +159,6 @@
       e.append(el('span', 'sr', a.s ? 'Sinera Koç: ' : 'Gizem: '), el('span', '', a.s || a.g));
       if (a.alinti) e.append(el('blockquote', '', a.alinti));
     } else if (a.saat) e = el('p', 'saat', a.saat);
-    else if (a.sahne) e = el('p', 'sahne', a.sahne);
     else if (a.mektup) {
       e = el('div', 'mektup');
       a.mektup.forEach(function (p) { e.append(el('p', '', p)); });
@@ -189,23 +176,17 @@
       tb.append(bas, govde);
       e.append(tb);
       if (a.alt) e.append(el('p', '', a.alt));
-    } else {
-      e = el('div', 'olay');
-      if (a.seri) e.append(el('strong', '', a.seri), a.alt || '');
-      if (a.tas) e.append(el('strong', '', 'Kilometre taşı'), a.tas);
-      if (a.ekip) e.append(el('strong', '', 'Ekip hedefi tuttu'), a.ekip);
-      if (a.kilavuz) e.append(el('strong', '', 'Kılavuzuna yeni sayfa'), a.kilavuz);
-      if (DURAKLAR[durak].hazir) { e.append(el('br'), etiket(false)); }
     }
     return e;
   }
 
   function dosyaCiz(yeni) {
-    var seri = 'Henüz başlamadı', is = '', guclu = '', konu = '', kayit = [], taslar = [], sayfalar = [];
+    var seri = 'Henüz başlamadı', ekip = '', is = '', guclu = '', konu = '', kayit = [], taslar = [], sayfalar = [];
     for (var i = 0; i <= durak; i++) {
       DURAKLAR[i].adim.slice(0, i < durak ? undefined : adim).forEach(function (a) {
-        if (a.seri) seri = a.seri.replace(/^Seri /, '');
-        if (a.seriDosya) seri = a.seriDosya;
+        if (a.seri) seri = a.seri;
+        if (a.ekip) ekip = a.ekip;
+        else if (a.seri) ekip = '';
         if (a.tas) taslar.push([DURAKLAR[i].gun, a.tas]);
         if (a.kilavuz) sayfalar.push(a.kilavuz);
         if (!a.d) return;
@@ -217,8 +198,10 @@
     }
     var k = $('dosya'), s = el('div', 'seri');
     k.textContent = '';
-    s.append(el('h3', '', 'Haftalık seri'), el('strong', '', seri), etiket(false));
-    if (yeni && (yeni.seri || yeni.seriDosya)) s.classList.add('yeni');
+    s.append(el('h3', '', 'Haftalık seri'), el('strong', '', seri));
+    if (ekip) s.append(el('p', '', ekip));
+    s.append(etiket(false));
+    if (yeni && yeni.seri) s.classList.add('yeni');
     k.append(s);
     function bolum(ad, metin) {
       if (!metin) return;
@@ -282,11 +265,20 @@
     if (altta) akis.scrollTop = akis.scrollHeight;
   }
 
+  // Yazışmanın dışında, olanı anlatan kısa satır. Gerekmeyen durakta hiç görünmez.
+  function anlat(metin) {
+    var e = $('anlatim');
+    e.textContent = metin;
+    e.hidden = !metin;
+    akis.scrollTop = akis.scrollHeight;
+  }
+
   function git(i) {
     clearTimeout(sayac);
     yaziyorSil();
     durak = i; adim = 0; bitti = false;
     akis.textContent = '';
+    anlat('');
     simge.classList.remove('eureka');
     baslikCiz();
     dosyaCiz();
@@ -306,14 +298,15 @@
     ekle(ciz(a), gorevde(a));
     simge.classList.toggle('eureka', !!a.eureka || (simge.classList.contains('eureka') && !a.s));
     if (a.d) ekle(el('p', 'dosyaya', 'Dosyaya yazıldı: ' + a.d[1]));
-    if (a.d || a.seri || a.seriDosya || a.tas || a.kilavuz) dosyaCiz(a);
+    if (a.d || a.seri || a.tas || a.kilavuz) dosyaCiz(a);
+    if (a.anlat) anlat(a.anlat);
     yolCiz();
     if (durak === DURAKLAR.length - 1 && adim === d.adim.length) { bitti = true; oynat(false); }
     return true;
   }
 
   function uzunluk(a) {
-    return (a.s || a.g || a.durum || a.m || a.t || a.olay || a.ozet || a.sahne || a.tas || a.ekip || a.kilavuz || a.seri || a.saat || '').length + (a.alinti || a.alt || a.kim || a.yanit || '').length + (a.mektup || []).join('').length + (a.tablo ? 110 : 0);
+    return (a.s || a.g || a.durum || a.m || a.t || a.olay || a.ozet || a.saat || '').length + (a.alinti || a.alt || a.kim || a.yanit || '').length + (a.mektup || []).join('').length + (a.tablo ? 110 : 0) + (a.anlat || '').length;
   }
   // Son gösterilen mesajın okunma süresi kadar bekler, sonra sıradakini yazar.
   function sirala() {
