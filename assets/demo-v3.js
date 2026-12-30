@@ -11,12 +11,12 @@
       { s: 'Merhaba Gizem, ben Sinera, yapay zekâ koçunum. Görüşmeye hazırlanırken, görüşmeden çıkınca ya da bir mesaj yazarken bana yazabilirsin. İki hafta içinde üç kısa görevle nerede olduğuna da bakacağız.' },
       { s: 'Baştan bil: görev sonuçlarını ve eğitimleri bitirip bitirmediğini Tolga Bey de görür. Benimle yazıştıklarını görmez.' },
       { s: 'Bu hafta seni en çok uğraştıran müşteri işi hangisi?' },
-      { g: 'Bir iş merkezine altı asansörün bakım teklifini verdim. İki haftadır ses yok.', d: ['Takip edilen iş', 'İş merkezi, altı asansörün bakım teklifi. İki haftadır ses yok.'] }
+      { g: 'Bir makarna fabrikasına altı paketleme hattı için yıllık parça ve servis teklifi verdim. İki haftadır ses yok.', d: ['Takip edilen iş', 'Makarna fabrikası, altı paketleme hattının yıllık parça ve servis teklifi. İki haftadır ses yok.'] }
     ] },
     { gun: 2, ad: 'Gerçek iş', hazir: 1, adim: [
-      { s: 'İş merkezine bugün yazacaksan mesajı birlikte çıkaralım. Son konuşmada müdür sana ne demişti?' },
-      { g: '“Geçen ay asansör iki kez durdu ama hallettik, siz fiyatı gönderin” dedi. Ben de gönderdim.' },
-      { s: '“Teklifimizi inceleyebildiniz mi?” diye sorma, ona cevap vermek kolay değil. Şunu gönderebilirsin:', alinti: '[Ad] [Bey/Hanım], merhaba. Geçen ay asansörün iki kez durduğunu söylemiştiniz. Gönderdiğim teklifin buna yetip yetmediğinden emin değilim. Yanınıza uğrayıp yirmi dakika konuşabilir miyiz?' },
+      { s: 'Fabrikaya bugün yazacaksan mesajı birlikte çıkaralım. Son konuşmada bakım müdürü sana ne demişti?' },
+      { g: '“Geçen ay hatlardan biri iki kez durdu ama hallettik, siz fiyatı gönderin” dedi. Ben de gönderdim.' },
+      { s: '“Teklifimizi inceleyebildiniz mi?” diye sorma, ona cevap vermek kolay değil. Şunu gönderebilirsin:', alinti: '[Ad] [Bey/Hanım], merhaba. Geçen ay hatlardan birinin iki kez durduğunu söylemiştiniz. Gönderdiğim teklifin buna yetip yetmediğinden emin değilim. Yanınıza uğrayıp yirmi dakika konuşabilir miyiz?' },
       { g: 'Gönderdim. Yarım saat sonra döndü, iki hafta sonra salı 10.00’a randevu verdi.', d: ['Sonuç', 'Müdür yarım saatte döndü. Randevu iki hafta sonra salı 10.00.'] }
     ] },
     { gun: 3, ad: 'İlk görev', hazir: 1, adim: [
@@ -41,38 +41,38 @@
       { s: 'Tersi çıktı. Müzakerede bir şey vermeden önce hep karşılığını istedin. İhtiyaç analizinde ise müşteri sana bir aksama söyledi, sen “geçmiş olsun” deyip fiyata geçtin.', d: ['Güçlü yanı', 'Müzakerede bir şey vermeden önce karşılığını istiyor.'] },
       { tablo: [['Müşteri bir aksama anlattı', '“Geçmiş olsun” dedi, fiyatı söyledi.'], ['Müşterinin beş dakikası kaldı', 'Soru sormadı, teslim süresini anlattı.'], ['Müşterinin ihtiyacını yazdı', 'Nedeni sormamıştı, tahmin etti.']], bas: ['İlk görevde bakılan anlar', 'Gizem ne yaptı?'], alt: 'Sonuç, Gizem’in her cümlesinden değil, bu anlardaki kararlarından çıkar.' },
       { g: 'Çözmüşler diye uzatmadım.' },
-      { s: 'İş merkezinin müdürü de “hallettik” demişti. Asansör durduğunda orada ne olduğunu biliyor musun?' },
+      { s: 'Fabrikanın bakım müdürü de “hallettik” demişti. Hat durduğunda orada ne olduğunu biliyor musun?' },
       { g: 'Hayır. Sormadım.' },
       { s: 'İlk konumuz bu olsun.', d: ['Üzerinde çalıştığı konu', 'İhtiyaç analizi: aksamayı duyunca sonucunu sormak.'] }
     ] },
     { gun: 12, ad: '15 dakikalık ders', adim: [
       { s: 'İş ayakkabısı sattığını düşün. Müşteri “geçen sefer numaralar karıştı ama hallettik” dedi. Ne sorarsın?' },
       { g: 'Hangi güvenlik sınıfını istediklerini.' },
-      { s: 'Onu rakibin de soracak. Başka bir satıcı “O gün ne yaptınız?” demiş. Müşteri anlatmış: kırk kişi ilk hafta eski ayakkabısıyla çalışmış. O satıcı artık yalnızca fiyat konuşmuyor. Sen iş merkezinin müdürüne ne sorardın?' },
-      { g: '“Arıza sizi nasıl etkiledi?”' },
-      { s: 'Ona “biraz şikâyet geldi” der geçer. Yaşadığı günü sor.' },
-      { g: '“Asansör iki kez durdu demiştiniz. O gün ne yaptınız?”' },
+      { s: 'Onu rakibin de soracak. Başka bir satıcı “O gün ne yaptınız?” demiş. Müşteri anlatmış: kırk kişi ilk hafta eski ayakkabısıyla çalışmış. O satıcı artık yalnızca fiyat konuşmuyor. Sen bakım müdürüne ne sorardın?' },
+      { g: '“Duruş sizi nasıl etkiledi?”' },
+      { s: 'Ona “biraz üretim kaybettik” der geçer. Yaşadığı günü sor.' },
+      { g: '“Hat iki kez durdu demiştiniz. O gün ne yaptınız?”' },
       { s: 'Tamam, salı günü fiyattan önce bunu sor.', d: ['Verdiği söz', 'Salı günü fiyattan önce “O gün ne yaptınız?” diye soracak.'] }
     ] },
     { gun: 15, ad: 'Tolga Bey’e pazartesi notu', adim: [
-      { mektup: ['Tolga Bey, günaydın. Üç satıcınız da üç görevini bitirdi. Ekibin en çok gelişebileceği konu Fırsat Değerlendirme.', 'Bu hafta sizden bir ricam var: her satıcıya açık bir fırsatı için “Son iki haftada müşteri ne yaptı?” diye sorun. “İki kez aradım” derse size kendi yaptığını anlatıyordur, müşterinin attığı adımı değil.', 'Sinera'] },
+      { mektup: ['Tolga Bey, günaydın. 25 satıcınızın 22’si üç görevini bitirdi, kalan üçü bu hafta tamamlıyor. Ekibin en çok gelişebileceği konu Fırsat Değerlendirme: 22 satıcının 14’ü bu konuda Gelişen düzeyinde.', 'Bu hafta sizden bir ricam var: fırsat toplantısında konuştuğunuz her fırsat için “Son iki haftada müşteri ne yaptı?” diye sorun. “İki kez aradım” diyen satıcı kendi yaptığını anlatıyordur, müşterinin attığı adımı değil. Bu soruyu sizden duyarlarsa daha çabuk alışırlar.', 'Sinera'] },
       { sahne: 'Gizem’in koçla yazıştıkları bu notta yok.' }
     ] },
     { gun: 16, ad: 'Sahada', hazir: 1, adim: [
       { saat: '08.30' },
-      { s: '10.00’da iş merkezindesin. Müdür hemen fiyatı açabilir. Önce hazırladığın soruyu sor: “O gün ne yaptınız?”' },
+      { s: '10.00’da fabrikadasın. Müdür hemen fiyatı açabilir. Önce hazırladığın soruyu sor: “O gün ne yaptınız?”' },
       { saat: '17.30' },
       { s: 'Nasıl geçti? Ne sordun, ne cevap aldın?' },
-      { g: 'Sordum. Dört kişi içeride kalmış, itfaiye çıkarmış. Biri üst kattaki kliniğin hastasıymış, klinik yönetime yazı göndermiş. Bakım firması iki saat sonra gelmiş.', d: ['Denedi', 'Müdüre o günü sordu. Dört kişi içeride kalmış, klinik yönetime yazmış.'] },
-      { s: 'Müdür fiyattan çok, bir daha olursa kliniğe ne diyeceğini düşünüyor olabilir. Teklifinde arızaya kaç saatte geldiğiniz yazıyor mu?' },
+      { g: 'Sordum. Bir valf bozulmuş, yedeği yokmuş. Parça altı saatte gelmiş, hat o kadar durmuş. Bir market zincirinin siparişi geç çıkmış, market fabrikaya uyarı yazısı göndermiş.', d: ['Denedi', 'Müdüre o günü sordu. Hat altı saat durmuş, market zinciri uyarı yazısı göndermiş.'] },
+      { s: 'Müdür fiyattan çok, bir daha olursa markete ne diyeceğini düşünüyor olabilir. Teklifinde parçayı kaç saatte getirdiğiniz yazıyor mu?' },
       { g: 'Yazmıyor.' },
-      { s: 'O zaman teklifi değiştirelim. İlk sayfada müdürün anlattığı gün dursun, altında sizin kaç saatte geldiğiniz. Tutamayacağınız bir süre yazmayalım, servis ekibine bugün sorabilir misin?' },
-      { g: 'Sorarım.', d: ['Verdiği söz', 'Arızaya kaç saatte gelindiğini servis ekibine soracak.'] },
+      { s: 'O zaman teklifi değiştirelim. İlk sayfada müdürün anlattığı gün dursun, altında sizin parçayı kaç saatte getirdiğiniz. Tutamayacağınız bir süre yazmayalım, servis ekibine bugün sorabilir misin?' },
+      { g: 'Sorarım.', d: ['Verdiği söz', 'Parçanın kaç saatte gittiğini servis ekibine soracak.'] },
       { s: 'Bu hafta sahada bir adım attın, üzerine de konuştuk. Serin başladı.' },
       { seri: 'Seri 1 hafta' }
     ] },
     { gun: 26, ad: 'İlk konu kapanıyor', adim: [
-      { s: 'İlk derste ayakkabı müşterisine güvenlik sınıfını sormuştun. Dün hastane müdürüne “Asansör durduğu gece nöbetçi ne yaptı?” diye sorduğunu yazdın. Ne değişti?', d: ['Denedi', 'Hastane müdürüne o geceyi, hatırlatma olmadan sordu.'] },
+      { s: 'İlk derste ayakkabı müşterisine güvenlik sınıfını sormuştun. Dün süt fabrikasının müdürüne “Dolum hattı durduğu gece vardiya ne yaptı?” diye sorduğunu yazdın. Ne değişti?', d: ['Denedi', 'Süt fabrikasının müdürüne o geceyi, hatırlatma olmadan sordu.'] },
       { g: '“Hallettik” deyince konu kapandı sanıyordum. Şimdi orada duruyorum.' },
       { s: 'Bu kez ben hatırlatmadan sordun. Artık görüşme sabahları bunu yazmayacağım.' },
       { seri: 'Seri 2 hafta' },
@@ -80,21 +80,21 @@
       { kilavuz: '“Hallettik” diyen müşteriye ne sorulur' }
     ] },
     { gun: 43, ad: 'Bekleyen teklif', adim: [
-      { s: 'İş merkezinin yeni teklifi üç haftadır bekliyor. Bu üç haftada müşteri ne yaptı?' },
+      { s: 'Makarna fabrikasının yeni teklifi üç haftadır bekliyor. Bu üç haftada müşteri ne yaptı?' },
       { g: 'İki kez aradım, bir de referans listesi gönderdim.' },
       { s: 'Bunları sen yaptın. Müdür ne yaptı?' },
       { g: '“Yönetim kuruluna soracağım” dedi. Başka bir şey yok.' },
       { s: 'İki yolun var. Kurulun tarihini isteyebilirsin, bu kolay ama müdür kurulda yalnız kalır. Ya da kurula girecek tek sayfayı onunla birlikte hazırlarsın. Ben ikincisine yakınım. Sen?' },
-      { g: 'İkincisi. Kliniğin yazısını da koyarım.', d: ['Verdiği söz', 'Kurula girecek tek sayfayı müdürle birlikte hazırlayacak.'] },
+      { g: 'İkincisi. Marketin yazısını da koyarım.', d: ['Verdiği söz', 'Kurula girecek tek sayfayı müdürle birlikte hazırlayacak.'] },
       { s: 'Önce müdüre sor. Kurulun o yazıyı görmesini istemeyebilir.' },
       { seri: 'Seri 4 hafta', alt: 'İzin haftasında mola hakkı seriyi korudu.' },
-      { ekip: 'Bu hafta üçünüz de denediniz.' }
+      { ekip: 'Bu hafta 21 satıcı öğrendiğini sahada denedi, hedef 20’ydi.' }
     ] },
     { gun: 57, ad: 'Seri bozuldu', adim: [
       { saat: '08.30' },
-      { s: 'Geçen hafta hiç konuşmadık, serin 4 haftada bitti. İş merkezinin kurul sayfası yarım kalmıştı. Ne oldu?', seriDosya: 'Yeni seri bekliyor' },
-      { g: 'Üç arıza, iki teklif derken koptum. Ama sayfayı müdürle bitirdik, kurul perşembe toplanıyor.', d: ['Sonuç', 'Kurul sayfası müdürle bitti. Kurul perşembe toplanıyor.'] },
-      { s: 'Zor kısmını yapmışsın. Kliniğin yazısı için ne dedi?' },
+      { s: 'Geçen hafta hiç konuşmadık, serin 4 haftada bitti. Makarna fabrikasının kurul sayfası yarım kalmıştı. Ne oldu?', seriDosya: 'Yeni seri bekliyor' },
+      { g: 'Üç teklif, bir fuar derken koptum. Ama sayfayı müdürle bitirdik, kurul perşembe toplanıyor.', d: ['Sonuç', 'Kurul sayfası müdürle bitti. Kurul perşembe toplanıyor.'] },
+      { s: 'Zor kısmını yapmışsın. Marketin yazısı için ne dedi?' },
       { g: '“Onu koymayalım” dedi. İyi ki sormuşum.' },
       { s: 'Perşembeye kadar tek işin kalsın: müdür kurulda en çok hangi sorudan çekiniyor, onu öğren.' },
       { g: 'Bugün ararım.', d: ['Verdiği söz', 'Müdürün kurulda en çok hangi sorudan çekindiğini öğrenecek.'] }
@@ -102,11 +102,11 @@
     { gun: 61, ad: 'Son pazarlık', adim: [
       { seri: 'Yeni seri, 1 hafta' },
       { g: 'Kurul onayladı ama yüzde 10 indirim istiyorlar. Yarın cevap vereceğim.' },
-      { s: 'İndirimin rakamı senin kararın. Bu konuda iyisin, karşılığında ne isteyeceksin?' },
+      { s: 'İndirimin rakamına Tolga Bey’le siz karar verirsiniz. Pazarlıkta iyisin, karşılığında ne isteyeceksin?' },
       { g: 'İki yıllık sözleşme.' },
       { s: 'İyi bir karşılık, ama fiyat iki yıl sabit kalırsa parça zammı size kalır. Süreyi isterken yıllık fiyat güncellemesini de sözleşmeye yazdır.' },
       { saat: 'Ertesi gün' },
-      { g: 'İki yılı kabul etmediler. Bir yıl, yüzde 4 indirimle imzaladık.', d: ['Sonuç', 'İş merkeziyle bir yıllık sözleşme imzalandı, yüzde 4 indirimle.'] }
+      { g: 'İki yılı kabul etmediler. Bir yıl, yüzde 4 indirimle imzaladık.', d: ['Sonuç', 'Makarna fabrikasıyla bir yıllık sözleşme imzalandı, yüzde 4 indirimle.'] }
     ] },
     { gun: 90, ad: 'Yeniden ölçüm', adim: [
       { durum: 'Mağazalara yedek internet hattı kuran bir firmada satıcısınız. Üç marketi olan Aylin Hanım sizi aradı, fiyat istiyor. Marketler hakkında başka bir şey bilmiyorsunuz.', kim: 'İlk göreve benzer, yeni bir görev. Aylin Hanım’ı yapay zekâ canlandırıyor.' },
