@@ -1,0 +1,321 @@
+/* Sinera Koç örnek yazışması: tamamı önceden yazılmış metindir, sunucuya bir şey göndermez. */
+(function () {
+  'use strict';
+  var HAZIR = 'Bugün hazır', YOLDA = 'İlk firmalarla tamamlanıyor';
+
+  // s: koç, g: Gizem, alinti: koçun önerdiği mesaj, saat: gün içi ayraç, sahne: ekrandaki açıklama
+  // seri / tas / ekip / kilavuz: gamification olayları, d: dosyaya yazılan kayıt [tür, metin]
+  var DURAKLAR = [
+    { gun: 1, ad: 'Tanışma', adim: [
+      { s: 'Merhaba Gizem, ben Sinera, yapay zekâ koçunum. Görüşmeye hazırlanırken, görüşmeden çıkınca ya da bir mesaj yazarken bana yazabilirsin. İki hafta içinde üç kısa görevle nerede olduğuna da bakacağız.' },
+      { s: 'Baştan bil: görev sonuçlarını ve eğitimleri bitirip bitirmediğini Tolga Bey de görür. Benimle yazıştıklarını görmez.' },
+      { s: 'Bu hafta seni en çok uğraştıran müşteri işi hangisi?' },
+      { g: 'Bir iş merkezine altı asansörün bakım teklifini verdim. İki haftadır ses yok.', d: ['Takip edilen iş', 'İş merkezi, altı asansörün bakım teklifi. İki haftadır ses yok.'] }
+    ] },
+    { gun: 2, ad: 'Gerçek iş', hazir: 1, adim: [
+      { s: 'İş merkezine bugün yazacaksan mesajı birlikte çıkaralım. Son konuşmada müdür sana ne demişti?' },
+      { g: '“Geçen ay asansör iki kez durdu ama hallettik, siz fiyatı gönderin” dedi. Ben de gönderdim.' },
+      { s: '“Teklifimizi inceleyebildiniz mi?” diye sorma, ona cevap vermek kolay değil. Şunu gönderebilirsin:', alinti: '[Ad] [Bey/Hanım], merhaba. Geçen ay asansörün iki kez durduğunu söylemiştiniz. Gönderdiğim teklifin buna yetip yetmediğinden emin değilim. Yanınıza uğrayıp yirmi dakika konuşabilir miyiz?' },
+      { g: 'Gönderdim. Yarım saat sonra döndü, iki hafta sonra salı 10.00’a randevu verdi.', d: ['Sonuç', 'Müdür yarım saatte döndü. Randevu iki hafta sonra salı 10.00.'] }
+    ] },
+    { gun: 3, ad: 'İlk görev', hazir: 1, adim: [
+      { sahne: 'Gizem, yapay zekânın canlandırdığı bir müşteriyle yazışıyor. Görevin içeriği gösterilmez.' },
+      { g: 'Müşteri fiyat soruyor, bir ipucu versene.' },
+      { s: 'Görev bitene kadar yardım etmiyorum, yoksa sonuç senin olmaz. Bitince buradayım.' }
+    ] },
+    { gun: 11, ad: 'Sonuç konuşması', adim: [
+      { s: 'Üç görevi de bitirdin. Bakmadan önce sorayım: sence hangisi iyi gitti, hangisinde zorlandın?' },
+      { g: 'İhtiyaç analizi iyiydi. Müzakerede zorlandım.' },
+      { s: 'Tersi çıktı. Müzakerede bir şey vermeden önce hep karşılığını istedin. İhtiyaç analizinde ise müşteri sana bir aksama söyledi, sen “geçmiş olsun” deyip fiyata geçtin.', d: ['Güçlü yanı', 'Müzakerede bir şey vermeden önce karşılığını istiyor.'] },
+      { g: 'Çözmüşler diye uzatmadım.' },
+      { s: 'İş merkezinin müdürü de “hallettik” demişti. Asansör durduğunda orada ne olduğunu biliyor musun?' },
+      { g: 'Hayır. Sormadım.' },
+      { s: 'İlk konumuz bu olsun.', d: ['Üzerinde çalıştığı konu', 'İhtiyaç analizi: aksamayı duyunca sonucunu sormak.'] }
+    ] },
+    { gun: 12, ad: '15 dakikalık ders', adim: [
+      { s: 'İş ayakkabısı sattığını düşün. Müşteri “geçen sefer numaralar karıştı ama hallettik” dedi. Ne sorarsın?' },
+      { g: 'Hangi güvenlik sınıfını istediklerini.' },
+      { s: 'Onu rakibin de soracak. Başka bir satıcı “O gün ne yaptınız?” demiş. Müşteri anlatmış: kırk kişi ilk hafta eski ayakkabısıyla çalışmış. O satıcı artık yalnızca fiyat konuşmuyor. Sen iş merkezinin müdürüne ne sorardın?' },
+      { g: '“Arıza sizi nasıl etkiledi?”' },
+      { s: 'Ona “biraz şikâyet geldi” der geçer. Yaşadığı günü sor.' },
+      { g: '“Asansör iki kez durdu demiştiniz. O gün ne yaptınız?”' },
+      { s: 'Tamam, salı günü fiyattan önce bunu sor.', d: ['Verdiği söz', 'Salı günü fiyattan önce “O gün ne yaptınız?” diye soracak.'] }
+    ] },
+    { gun: 15, ad: 'Tolga Bey’e pazartesi notu', adim: [
+      { mektup: ['Tolga Bey, günaydın. Üç satıcınız da üç görevini bitirdi. Ekibin en çok gelişebileceği konu Fırsat Değerlendirme.', 'Bu hafta sizden bir ricam var: her satıcıya açık bir fırsatı için “Son iki haftada müşteri ne yaptı?” diye sorun. “İki kez aradım” derse size kendi yaptığını anlatıyordur, müşterinin attığı adımı değil.', 'Sinera'] },
+      { sahne: 'Gizem’in koçla yazıştıkları bu notta yok.' }
+    ] },
+    { gun: 16, ad: 'Sahada', hazir: 1, adim: [
+      { saat: '08.30' },
+      { s: '10.00’da iş merkezindesin. Müdür hemen fiyatı açabilir. Önce hazırladığın soruyu sor: “O gün ne yaptınız?”' },
+      { saat: '17.30' },
+      { s: 'Nasıl geçti? Ne sordun, ne cevap aldın?' },
+      { g: 'Sordum. Dört kişi içeride kalmış, itfaiye çıkarmış. Biri üst kattaki kliniğin hastasıymış, klinik yönetime yazı göndermiş. Bakım firması iki saat sonra gelmiş.', d: ['Denedi', 'Müdüre o günü sordu. Dört kişi içeride kalmış, klinik yönetime yazmış.'] },
+      { s: 'Müdür fiyattan çok, bir daha olursa kliniğe ne diyeceğini düşünüyor olabilir. Teklifinde arızaya kaç saatte geldiğiniz yazıyor mu?' },
+      { g: 'Yazmıyor.' },
+      { s: 'O zaman teklifi değiştirelim. İlk sayfada müdürün anlattığı gün dursun, altında sizin kaç saatte geldiğiniz. Tutamayacağınız bir süre yazmayalım, servis ekibine bugün sorabilir misin?' },
+      { g: 'Sorarım.', d: ['Verdiği söz', 'Arızaya kaç saatte gelindiğini servis ekibine soracak.'] },
+      { s: 'Bu hafta sahada bir adım attın, üzerine de konuştuk. Serin başladı.' },
+      { seri: 'Seri 1 hafta' }
+    ] },
+    { gun: 26, ad: 'İlk konu kapanıyor', adim: [
+      { s: 'İlk derste ayakkabı müşterisine güvenlik sınıfını sormuştun. Dün hastane müdürüne “Asansör durduğu gece nöbetçi ne yaptı?” diye sorduğunu yazdın. Ne değişti?', d: ['Denedi', 'Hastane müdürüne o geceyi, hatırlatma olmadan sordu.'] },
+      { g: '“Hallettik” deyince konu kapandı sanıyordum. Şimdi orada duruyorum.' },
+      { s: 'Bu kez ben hatırlatmadan sordun. Artık görüşme sabahları bunu yazmayacağım.' },
+      { seri: 'Seri 2 hafta' },
+      { tas: 'İlk kez kendiliğinden aksamanın sonucunu sordun.', eureka: 1 },
+      { kilavuz: '“Hallettik” diyen müşteriye ne sorulur' }
+    ] },
+    { gun: 43, ad: 'Bekleyen teklif', adim: [
+      { s: 'İş merkezinin yeni teklifi üç haftadır bekliyor. Bu üç haftada müşteri ne yaptı?' },
+      { g: 'İki kez aradım, bir de referans listesi gönderdim.' },
+      { s: 'Bunları sen yaptın. Müdür ne yaptı?' },
+      { g: '“Yönetim kuruluna soracağım” dedi. Başka bir şey yok.' },
+      { s: 'İki yolun var. Kurulun tarihini isteyebilirsin, bu kolay ama müdür kurulda yalnız kalır. Ya da kurula girecek tek sayfayı onunla birlikte hazırlarsın. Ben ikincisine yakınım. Sen?' },
+      { g: 'İkincisi. Kliniğin yazısını da koyarım.', d: ['Verdiği söz', 'Kurula girecek tek sayfayı müdürle birlikte hazırlayacak.'] },
+      { s: 'Önce müdüre sor. Kurulun o yazıyı görmesini istemeyebilir.' },
+      { seri: 'Seri 4 hafta', alt: 'İzin haftasında mola hakkı seriyi korudu.' },
+      { ekip: 'Bu hafta üçünüz de denediniz.' }
+    ] },
+    { gun: 57, ad: 'Seri bozuldu', adim: [
+      { saat: '08.30' },
+      { s: 'Geçen hafta hiç konuşmadık, serin 4 haftada bitti. İş merkezinin kurul sayfası yarım kalmıştı. Ne oldu?', seriDosya: 'Yeni seri bekliyor' },
+      { g: 'Üç arıza, iki teklif derken koptum. Ama sayfayı müdürle bitirdik, kurul perşembe toplanıyor.', d: ['Sonuç', 'Kurul sayfası müdürle bitti. Kurul perşembe toplanıyor.'] },
+      { s: 'Zor kısmını yapmışsın. Kliniğin yazısı için ne dedi?' },
+      { g: '“Onu koymayalım” dedi. İyi ki sormuşum.' },
+      { s: 'Perşembeye kadar tek işin kalsın: müdür kurulda en çok hangi sorudan çekiniyor, onu öğren.' },
+      { g: 'Bugün ararım.', d: ['Verdiği söz', 'Müdürün kurulda en çok hangi sorudan çekindiğini öğrenecek.'] }
+    ] },
+    { gun: 61, ad: 'Son pazarlık', adim: [
+      { seri: 'Yeni seri, 1 hafta' },
+      { g: 'Kurul onayladı ama yüzde 10 indirim istiyorlar. Yarın cevap vereceğim.' },
+      { s: 'İndirimin rakamı senin kararın. Bu konuda iyisin, karşılığında ne isteyeceksin?' },
+      { g: 'İki yıllık sözleşme.' },
+      { s: 'İyi bir karşılık, ama fiyat iki yıl sabit kalırsa parça zammı size kalır. Süreyi isterken yıllık fiyat güncellemesini de sözleşmeye yazdır.' },
+      { saat: 'Ertesi gün' },
+      { g: 'İki yılı kabul etmediler. Bir yıl, yüzde 4 indirimle imzaladık.', d: ['Sonuç', 'İş merkeziyle bir yıllık sözleşme imzalandı, yüzde 4 indirimle.'] }
+    ] },
+    { gun: 90, ad: 'Yeniden ölçüm', adim: [
+      { s: 'İlk görevinle bugünküleri yan yana koydum. İhtiyaç analizinde ilk seferinde aksamayı duyup fiyata geçmiştin. Bugün o günü sordun, cevabı da müşteriye özetledin.' },
+      { tablo: [['İhtiyaç Analizi', 'Gelişen', 'Yetkin'], ['Fırsat Değerlendirme', 'Gelişen', 'Gelişen'], ['Müzakere', 'Yetkin', 'Yetkin']] },
+      { s: 'Fırsat değerlendirmede yerin aynı. Müşterinin adımını soruyorsun, ama hangi tarihe kadar atacağını sormuyorsun. Sonraki dönemin ilk konusu bu olsun mu?' },
+      { g: 'Olsun. İki teklifim tam bu yüzden bekliyor.', d: ['Üzerinde çalıştığı konu', 'Fırsat değerlendirme: müşterinin adımını hangi tarihe kadar atacağını sormak.'] },
+      { seri: 'Seri 5 hafta', alt: 'Gizem’in en uzun serisi.' },
+      { tas: 'İhtiyaç Analizi’nde Yetkin düzeye çıktın.' },
+      { sahne: 'Gizem’in 90 günü burada bitiyor.' }
+    ] }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  function el(ad, sinif, metin) {
+    var e = document.createElement(ad);
+    if (sinif) e.className = sinif;
+    if (metin != null) e.textContent = metin;
+    return e;
+  }
+  function etiket(hazir) { return el('span', 'etiket' + (hazir ? ' hazir' : ''), hazir ? HAZIR : YOLDA); }
+
+  var akis = $('akis'), simge = $('simge'), duraklar = $('duraklar'), cizelge = $('cizelge');
+  var durak = 0, adim = 0, oynuyor = false, bitti = false, hiz = 1, sayac = null, bekleyen = null;
+
+  // Sabit çizim, kullanıcı verisi içermez.
+  simge.innerHTML = '<svg aria-hidden="true" viewBox="208 258 618 618" width="34" height="34"><path d="M 717 336 L 380 336 A 122 122 0 0 0 380 580 L 655 580 A 113 113 0 0 1 655 806 L 272 806" fill="none" stroke="#3E3836" stroke-width="96"/><g class="goz"><rect x="520" y="420" width="34" height="70" rx="8" fill="#3E3836"/><rect x="600" y="420" width="34" height="70" rx="8" fill="#3E3836"/><rect x="534" y="430" width="16" height="22" rx="4" fill="#fff"/><rect x="614" y="430" width="16" height="22" rx="4" fill="#fff"/></g><g class="dolar" fill="#E3000E" font-family="Manrope,sans-serif" font-size="150" font-weight="700" text-anchor="middle"><text x="520" y="508">$</text><text x="632" y="508">$</text></g><rect class="agiz" x="582" y="648" width="88" height="88" fill="#E3000E"/></svg>';
+
+  DURAKLAR.forEach(function (d, i) {
+    var li = el('li'), b = el('button');
+    b.type = 'button';
+    b.append(el('b', '', d.gun), el('span', '', d.ad));
+    b.setAttribute('aria-label', d.gun + '. gün: ' + d.ad);
+    b.addEventListener('click', function () { git(i); oynat(true); });
+    li.append(b);
+    duraklar.append(li);
+  });
+
+  function ciz(a) {
+    var e;
+    if (a.s || a.g) {
+      e = el('div', 'balon ' + (a.s ? 'koc' : 'satici'));
+      e.append(el('span', 'sr', a.s ? 'Sinera Koç: ' : 'Gizem: '), el('span', '', a.s || a.g));
+      if (a.alinti) e.append(el('blockquote', '', a.alinti));
+    } else if (a.saat) e = el('p', 'saat', a.saat);
+    else if (a.sahne) e = el('p', 'sahne', a.sahne);
+    else if (a.mektup) {
+      e = el('div', 'mektup');
+      a.mektup.forEach(function (p) { e.append(el('p', '', p)); });
+    } else if (a.tablo) {
+      e = el('table', 'tablo');
+      var bas = el('thead'), sat = el('tr'), govde = el('tbody');
+      ['Konu', 'İlk ölçüm', '90. gün'].forEach(function (t) { var h = el('th', '', t); h.scope = 'col'; sat.append(h); });
+      bas.append(sat);
+      a.tablo.forEach(function (r) {
+        var tr = el('tr', r[1] !== r[2] ? 'artti' : '');
+        r.forEach(function (h) { tr.append(el('td', '', h)); });
+        govde.append(tr);
+      });
+      e.append(bas, govde);
+    } else {
+      e = el('div', 'olay');
+      if (a.seri) e.append(el('strong', '', a.seri), a.alt || '');
+      if (a.tas) e.append(el('strong', '', 'Kilometre taşı'), a.tas);
+      if (a.ekip) e.append(el('strong', '', 'Ekip hedefi tuttu'), a.ekip);
+      if (a.kilavuz) e.append(el('strong', '', 'Kılavuzuna yeni sayfa'), a.kilavuz);
+      if (DURAKLAR[durak].hazir) { e.append(el('br'), etiket(false)); }
+    }
+    return e;
+  }
+
+  function dosyaCiz(yeni) {
+    var seri = 'Henüz başlamadı', is = '', guclu = '', konu = '', kayit = [], taslar = [], sayfalar = [];
+    for (var i = 0; i <= durak; i++) {
+      DURAKLAR[i].adim.slice(0, i < durak ? undefined : adim).forEach(function (a) {
+        if (a.seri) seri = a.seri.replace(/^Seri /, '');
+        if (a.seriDosya) seri = a.seriDosya;
+        if (a.tas) taslar.push([DURAKLAR[i].gun, a.tas]);
+        if (a.kilavuz) sayfalar.push(a.kilavuz);
+        if (!a.d) return;
+        if (a.d[0] === 'Takip edilen iş') is = a.d[1];
+        else if (a.d[0] === 'Güçlü yanı') guclu = a.d[1];
+        else if (a.d[0] === 'Üzerinde çalıştığı konu') konu = a.d[1];
+        else kayit.unshift([DURAKLAR[i].gun, a.d[0], a.d[1]]);
+      });
+    }
+    var k = $('dosya'), s = el('div', 'seri');
+    k.textContent = '';
+    s.append(el('h3', '', 'Haftalık seri'), el('strong', '', seri), etiket(false));
+    if (yeni && (yeni.seri || yeni.seriDosya)) s.classList.add('yeni');
+    k.append(s);
+    function bolum(ad, metin) {
+      if (!metin) return;
+      var p = el('p', yeni && yeni.d && yeni.d[1] === metin ? 'yeni' : '', metin);
+      k.append(el('h3', '', ad), p);
+    }
+    function liste(ad, satirlar) {
+      if (!satirlar.length) return;
+      var ul = el('ul');
+      satirlar.forEach(function (r) {
+        var li = el('li', yeni && (r[1] === yeni.tas || r[1] === yeni.kilavuz || (yeni.d && r[1] === yeni.d[1])) ? 'yeni' : '');
+        if (r[0]) li.append(el('small', '', r[0]));
+        li.append(r[1]);
+        ul.append(li);
+      });
+      k.append(el('h3', '', ad), ul);
+    }
+    bolum('Üzerinde çalıştığı konu', konu);
+    liste('Kilometre taşları', taslar.map(function (t) { return [t[0] + '. gün', t[1]]; }));
+    liste('Kendi satış taktikleri kılavuzu', sayfalar.map(function (t) { return ['', t]; }));
+    liste('Kayıtlar', kayit.map(function (r) { return [r[0] + '. gün · ' + r[1], r[2]]; }));
+    bolum('Güçlü yanı', guclu);
+    bolum('Takip edilen iş', is);
+    if (!is && !kayit.length && !konu) k.append(el('p', 'dosya-alt', 'Yazışma ilerledikçe dolacak.'));
+  }
+
+  function baslikCiz() {
+    var d = DURAKLAR[durak];
+    $('baslik').textContent = d.ad;
+    $('gun').textContent = d.gun + '. gün';
+    var e = $('etiket');
+    e.className = 'etiket' + (d.hazir ? ' hazir' : '');
+    e.textContent = d.hazir ? HAZIR : YOLDA;
+    [].forEach.call(duraklar.querySelectorAll('button'), function (b, i) {
+      b.classList.toggle('gecti', i < durak);
+      if (i === durak) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    var li = duraklar.children[durak];
+    cizelge.scrollLeft = li.offsetLeft - (cizelge.clientWidth - li.offsetWidth) / 2;
+    yolCiz();
+  }
+  function yolCiz() {
+    var oran = adim / DURAKLAR[durak].adim.length;
+    duraklar.style.setProperty('--yol', Math.min(1, (durak + (durak < DURAKLAR.length - 1 ? oran * 0.7 : 0)) / (DURAKLAR.length - 1)));
+  }
+
+  function yaziyorSil() { if (bekleyen) { bekleyen.remove(); bekleyen = null; } simge.classList.remove('konusuyor'); }
+  function ekle(e) {
+    var altta = akis.scrollHeight - akis.scrollTop - akis.clientHeight < 60;
+    akis.append(e);
+    if (altta) akis.scrollTop = akis.scrollHeight;
+  }
+
+  function git(i) {
+    clearTimeout(sayac);
+    yaziyorSil();
+    durak = i; adim = 0; bitti = false;
+    akis.textContent = '';
+    simge.classList.remove('eureka');
+    baslikCiz();
+    dosyaCiz();
+    goster();
+  }
+
+  // Sıradaki mesajı yazar; durak bittiyse sonrakine geçer. Yazacak bir şey kalmadıysa false döner.
+  function goster() {
+    yaziyorSil();
+    var d = DURAKLAR[durak];
+    if (adim >= d.adim.length) {
+      if (durak === DURAKLAR.length - 1) return false;
+      git(durak + 1);
+      return true;
+    }
+    var a = d.adim[adim++];
+    ekle(ciz(a));
+    simge.classList.toggle('eureka', !!a.eureka || (simge.classList.contains('eureka') && !a.s));
+    if (a.d) ekle(el('p', 'dosyaya', 'Dosyaya yazıldı: ' + a.d[1]));
+    if (a.d || a.seri || a.seriDosya || a.tas || a.kilavuz) dosyaCiz(a);
+    yolCiz();
+    if (durak === DURAKLAR.length - 1 && adim === d.adim.length) { bitti = true; oynat(false); }
+    return true;
+  }
+
+  function uzunluk(a) {
+    return (a.s || a.g || a.sahne || a.tas || a.ekip || a.kilavuz || a.seri || a.saat || '').length + (a.alinti || a.alt || '').length + (a.mektup || []).join('').length + (a.tablo ? 110 : 0);
+  }
+  // Son gösterilen mesajın okunma süresi kadar bekler, sonra sıradakini yazar.
+  function sirala() {
+    clearTimeout(sayac);
+    if (!oynuyor) return;
+    var d = DURAKLAR[durak], son = d.adim[adim - 1], oku = 700 + uzunluk(son) * 38, sira = d.adim[adim];
+    if (!sira) { sayac = setTimeout(ilerle, (oku + 1200) / hiz); return; }
+    var yaz = sira.s || sira.g ? 900 : 0;
+    sayac = setTimeout(function () {
+      if (!yaz) { ilerle(); return; }
+      bekleyen = el('div', 'yaziyor' + (sira.g ? ' satici' : ''));
+      bekleyen.setAttribute('aria-hidden', 'true');
+      bekleyen.append(el('i'), el('i'), el('i'));
+      ekle(bekleyen);
+      simge.classList.toggle('konusuyor', !!sira.s);
+      sayac = setTimeout(ilerle, yaz / hiz);
+    }, oku / hiz);
+  }
+  function ilerle() { if (goster()) sirala(); }
+
+  // Oynatıcı ekrana sığmıyorsa üst kenarına kaydırır.
+  function gorunur() {
+    var k = $('oynatici').getBoundingClientRect(), g = akis.getBoundingClientRect();
+    if (k.top < 0 || g.bottom > innerHeight) $('oynatici').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  function oynat(ac) {
+    oynuyor = ac;
+    clearTimeout(sayac);
+    if (!ac) yaziyorSil();
+    $('oynat-yazi').textContent = ac ? 'Duraklat' : bitti ? 'Baştan oynat' : 'Oynat';
+    $('oynat-im').setAttribute('d', ac ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4l13 8-13 8z');
+    $('ileri').disabled = bitti;
+    if (ac) sirala();
+  }
+
+  $('oynat').addEventListener('click', function () {
+    if (bitti) git(0);
+    oynat(!oynuyor);
+    if (oynuyor) gorunur();
+  });
+  $('ileri').addEventListener('click', function () { goster(); if (!bitti) oynat(oynuyor); });
+  [].forEach.call(document.querySelectorAll('input[name=hiz]'), function (r) {
+    if (r.checked) hiz = +r.value;
+    r.addEventListener('change', function () { hiz = +r.value; if (oynuyor) { yaziyorSil(); sirala(); } });
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && oynuyor) oynat(false); });
+
+  $('oynatici').hidden = false;
+  git(0);
+})();
