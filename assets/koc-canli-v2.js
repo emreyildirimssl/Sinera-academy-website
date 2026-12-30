@@ -13,15 +13,15 @@ function hal(h,m){k.classList.toggle("kc-dusunuyor",h);durum.textContent=m}
 function boy(){alan.style.height="auto";alan.style.height=Math.min(alan.scrollHeight+2,110)+"px";dugme.disabled=mesgul||bitti||!alan.value.trim()}
 function basvuru(){var a=document.createElement("a");a.href="#basvuru";a.className="kc-basvur";a.textContent="Başvuru formuna gidin";govde.appendChild(a);govde.scrollTop=govde.scrollHeight}
 function hata(m,geri,son){sohbet.pop();balon(m,"kc-hata");if(son){bitti=true;alan.disabled=true;basvuru()}else if(!alan.value)alan.value=geri}
-function gonder(m){m=m.trim();if(!m||mesgul||bitti)return;
+function gonder(m,secili){m=m.trim();if(!m||mesgul||bitti)return;
   mesgul=true;hazir.hidden=true;alan.value="";boy();balon(m,"kc-z");sohbet.push({rol:"ziyaretci",metin:m});hal(true,"yazıyor…");
   iste({sohbet:sohbet}).then(function(c){
-    if(c.metin){sohbet.push({rol:"koc",metin:c.metin});balon(c.metin,"kc-k");if(sohbet.length>=24){bitti=true;alan.disabled=true;basvuru()}else if(!onerildi&&/başvuru form/i.test(c.metin)){onerildi=true;basvuru()}}
+    if(c.metin){sohbet.push({rol:"koc",metin:c.metin});balon(c.metin,"kc-k");if(sohbet.length>=24){bitti=true;alan.disabled=true;basvuru()}else if(!onerildi&&/başvuru form/i.test(c.metin)){onerildi=true;basvuru()}if(secili&&!bitti&&hazir.querySelector("button:not([hidden])")){govde.appendChild(hazir);hazir.hidden=false;govde.scrollTop=govde.scrollHeight}}
     else hata(c.hata||"Şu anda cevap veremiyorum.",m,c.bitti||c.kapali)
   }).catch(function(){hata("Bağlantı kurulamadı. Lütfen tekrar deneyin.",m)}).then(function(){mesgul=false;hal(false,"yapay zekâ satış koçu");boy()})}
 form.addEventListener("submit",function(e){e.preventDefault();gonder(alan.value)});
 alan.addEventListener("input",boy);
 alan.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();gonder(alan.value)}});
-hazir.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){gonder(b.textContent)})});
+hazir.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){if(mesgul||bitti)return;b.hidden=true;gonder(b.textContent,true)})});
 iste({islem:"durum"}).then(function(c){if(c.acik){k.classList.add("kc-acik");sec(0);boy()}}).catch(function(){});
 })();
