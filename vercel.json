@@ -80,6 +80,18 @@
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/functions/v1/kaynak-indir"
     },
     {
+      "source": "/sb/rest/v1/rpc/soz_ac/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/rpc/soz_ac"
+    },
+    {
+      "source": "/sb/rest/v1/rpc/soz_taslak/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/rpc/soz_taslak"
+    },
+    {
+      "source": "/sb/rest/v1/rpc/soz_gonder/",
+      "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/rest/v1/rpc/soz_gonder"
+    },
+    {
       "source": "/hediye/:kod/",
       "destination": "https://lznuccgxjjonbjbhdzup.supabase.co/functions/v1/kaynak-indir?d=:kod"
     }

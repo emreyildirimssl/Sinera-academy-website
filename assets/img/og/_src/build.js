@@ -13,6 +13,7 @@ const KARTLAR = {
   'muzakere': ['Müzakere', 've <i>Taahhüt</i>', '<i>Alma</i>', 'B2B satış ekipleri için eğitim'],
   'araclar': ['Satış yöneticileri', 'için <i>araçlar</i>', '<i>ve şablonlar</i>', 'sinerasaleslab.academy/kaynaklar'],
   'prizma5': ['<i>PRİZMA 5</i>', 'satıcı karnesi', '', 'Canlı seminer · 20 Ocak 2027 · 12:30 (TR)'],
+  'soz': ['Söz', '<i>Satış</i>', '<i>Yöneticisinde</i>', 'Üç soru, kendi sözlerinizle'],
   'hedef-darbogaz': ['2027 hedefi belli.', '<i>Peki sahada</i>', '<i>tutar mı?</i>', 'Blog · Emre Yıldırım'],
 };
 
