@@ -7,7 +7,7 @@ const KOK = path.resolve(__dirname, '../../../..');
 const b64 = f => fs.readFileSync(path.join(KOK, f)).toString('base64');
 
 const KARTLAR = {
-  'ana': ['Her satıcınızın', 'yanında', '<i>bir satış koçu.</i>', 'Sinera Koç · B2B satış ekipleri için', 'v2'],
+  'ana': ['Satıcınızı <i>ölçen,</i>', '<i>geliştiren</i> ve <i>sahada</i>', '<i>destekleyen</i> koç.', 'Sinera Koç · B2B satış ekipleri için', 'v2'],
   'firsat-degerlendirme': ['Fırsat', 'Değerlendirme ve', '<i>Nitelendirme</i>', 'B2B satış ekipleri için eğitim'],
   'ihtiyac-analizi': ['İhtiyaç Analizi', 've Etkin', '<i>Soru Sorma</i>', 'B2B satış ekipleri için eğitim'],
   'muzakere': ['Müzakere', 've <i>Taahhüt</i>', '<i>Alma</i>', 'B2B satış ekipleri için eğitim'],
