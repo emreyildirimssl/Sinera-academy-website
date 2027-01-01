@@ -1,4 +1,4 @@
--- /demo/ sonundaki isim ve e-posta formu. HENÜZ KURULMADI: demo yayımlanırken uygulanır.
+-- /demo/ sonundaki isim ve e-posta formu. Bildirimi demo-istek-bildir işlevi gönderir.
 -- Ziyaretçi yalnız ekleyebilir, okuyamaz. Zaman ve silinme tarihi sunucuda yazılır.
 create table public.demo_istekleri (
   id uuid primary key default gen_random_uuid(),
