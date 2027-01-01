@@ -150,7 +150,8 @@
         'Müzakerede ilerleme yok. Bu dönem randevu alma ve fırsat değerlendirme çalıştık, müzakere eğitimi açmadık. Randevu alma eğitimine 15 satıcı başladı, 13’ü bitirdi.',
         'Bu tablo satış rakamlarınızı değil, satıcılarınızın görevlerde verdiği kararları gösterir. Kişi kişi görev sonuçları ekte.',
         'Sizden bir kararınızı istiyorum: sonraki dönemin önceliği ne olsun? Benim önerim yine Fırsat Değerlendirme, çünkü 11 satıcı bu konuda henüz Yetkin değil.',
-        'Sinera'], cta: 1, anlat: 'Dönem bitince Tolga Bey ekibin ilk ölçümünü ve bugününü yan yana görüyor. Satıcıların koçla yazıştıkları bu raporda da yer almaz.' }
+        'Sinera'], cta: 1, anlat: 'Dönem bitince Tolga Bey ekibin ilk ölçümünü ve bugününü yan yana görüyor. Satıcıların koçla yazıştıkları bu raporda da yer almaz.' },
+      { son: 1 }
     ] }
   ];
 
@@ -362,7 +363,15 @@
     }, 30) };
   }
 
+  // Demo bitince aynı ekranda açılan kurucu firma daveti. Kapatınca rapor okunmaya devam eder.
+  function bitis(ac) {
+    $('bitis').hidden = !ac;
+    [].forEach.call($('govde').children, function (c) { if (c.id !== 'bitis') c.inert = ac; });
+    if (ac) { $('bitis').scrollTop = 0; $('bitis').focus({ preventScroll: true }); gorunur(); }
+  }
+
   function git(i, hemen) {
+    bitis(false);
     clearTimeout(sayac);
     yaziyorSil();
     durak = i; adim = 0; bitti = false;
@@ -380,7 +389,7 @@
     if (yazi) { yazi.bitir(); return true; }
     var d = DURAKLAR[durak];
     if (adim >= d.adim.length) {
-      if (durak === DURAKLAR.length - 1) return false;
+      if (durak === DURAKLAR.length - 1) { bitis(true); return false; }
       git(durak + 1);
       return true;
     }
@@ -390,6 +399,7 @@
     return true;
   }
   function mesaj(a) {
+    if (a.son) { bitti = true; adim = DURAKLAR[durak].adim.length; yolCiz(); oynat(false); bitis(true); return; }
     adim++;
     ekle(ciz(a), gorevde(a));
     if (a.mektup) akis.scrollTop = 0;
@@ -397,7 +407,6 @@
     if (a.d) ekle(el('p', 'dosyaya', 'Dosyaya yazıldı: ' + a.d[1]));
     if (a.d || a.seri || a.tas || a.kilavuz || a.kart) dosyaCiz(a);
     yolCiz();
-    if (durak === DURAKLAR.length - 1 && adim === DURAKLAR[durak].adim.length) { bitti = true; oynat(false); }
   }
 
   function uzunluk(a) {
@@ -479,6 +488,9 @@
       uyar('Gönderilemedi. Lütfen birazdan tekrar deneyin ya da iletisim@sinerasaleslab.academy adresine yazın.');
     });
   });
+
+  $('bitis-kapat').addEventListener('click', function () { bitis(false); akis.focus(); });
+  $('bitis').addEventListener('keydown', function (e) { if (e.key === 'Escape') { bitis(false); akis.focus(); } });
 
   $('oynatici').hidden = $('kisayol').hidden = false;
   git(0);
